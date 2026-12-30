@@ -194,6 +194,15 @@ export function SiteHeader({
           <div className="header-actions">
             <button
               type="button"
+              className="icon-btn palette-btn"
+              aria-label={t(lang, "Open command palette (Ctrl+K)", "কমান্ড প্যালেট খুলুন (Ctrl+K)")}
+              title="Ctrl/⌘ + K"
+              onClick={() => window.dispatchEvent(new Event("whytrl-open-palette"))}
+            >
+              ⌘K
+            </button>
+            <button
+              type="button"
               className="icon-btn"
               aria-label={t(lang, "Search WHYTRL", "WHYTRL-এ খুঁজুন")}
               aria-expanded={searchOpen}

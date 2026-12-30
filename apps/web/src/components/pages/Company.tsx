@@ -5,6 +5,7 @@ import { t } from "@/lib/i18n";
 import { useLang } from "@/lib/language";
 import { members } from "@/data/members";
 import { CtaBand, PageShell } from "@/components/site/PageShell";
+import { NewsletterForm } from "@/components/widgets/NewsletterForm";
 
 export function CompanyIndex() {
   const { lang } = useLang();
@@ -222,6 +223,10 @@ export function NewsroomPage() {
           </a>
         </article>
       </div>
+      <section className="page-section">
+        <h2>{t(lang, "Get WHYTRL news by email", "ইমেইলে WHYTRL-এর খবর পান")}</h2>
+        <NewsletterForm source="newsroom" />
+      </section>
       <section className="page-section">
         <h2>{t(lang, "Press & media enquiries", "প্রেস ও মিডিয়া জিজ্ঞাসা")}</h2>
         <p>

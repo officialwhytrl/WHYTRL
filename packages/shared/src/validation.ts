@@ -57,3 +57,24 @@ export const enquiryStatusSchema = z.object({
   id: z.string().min(1),
   status: z.enum(["NEW", "IN_PROGRESS", "REPLIED", "CLOSED", "SPAM"]),
 });
+
+/** Newsletter signup (footer / newsroom). Honeypot + Turnstile like enquiries. */
+export const newsletterSchema = z.object({
+  email: z.string().trim().email().max(160),
+  lang: z.enum(["en", "bn"]).default("en"),
+  source: z.enum(["footer", "newsroom", "other"]).default("other"),
+  website: z.string().max(0, "Bot detected").optional().or(z.literal("")),
+  turnstileToken: z.string().min(1, "Human verification is required"),
+});
+export type NewsletterInput = z.infer<typeof newsletterSchema>;
+
+/** "Was this page helpful?" feedback. No Turnstile (low friction), but
+ *  honeypot + rate limit + strict length caps apply server-side. */
+export const feedbackSchema = z.object({
+  path: z.string().trim().min(1).max(200).regex(/^\//, "Path must be site-relative"),
+  helpful: z.boolean(),
+  comment: trimmed(0, 1000).optional().or(z.literal("")),
+  lang: z.enum(["en", "bn"]).default("en"),
+  website: z.string().max(0, "Bot detected").optional().or(z.literal("")),
+});
+export type FeedbackInput = z.infer<typeof feedbackSchema>;

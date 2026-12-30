@@ -1,0 +1,73 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
+import { t } from "@/lib/i18n";
+import { useLang } from "@/lib/language";
+import { CommandPalette } from "./CommandPalette";
+import { AssistantWidget } from "./AssistantWidget";
+import { CookieNotice } from "./CookieNotice";
+import { applyA11y, readA11y } from "./AccessibilitySettings";
+
+interface BeforeInstallPromptEvent extends Event {
+  prompt: () => Promise<void>;
+  userChoice: Promise<{ outcome: "accepted" | "dismissed" }>;
+}
+
+/**
+ * Site-wide widgets mounted once in the root layout: command palette
+ * (Ctrl/Cmd+K), site assistant, cookie notice, PWA service-worker
+ * registration + install prompt, saved accessibility settings.
+ * Hidden inside the admin panel to keep it clean.
+ */
+export function GlobalWidgets() {
+  const { lang } = useLang();
+  const pathname = usePathname();
+  const [installEvent, setInstallEvent] = useState<BeforeInstallPromptEvent | null>(null);
+  const [installDismissed, setInstallDismissed] = useState(false);
+
+  useEffect(() => {
+    applyA11y(readA11y());
+    if ("serviceWorker" in navigator && process.env.NODE_ENV === "production") {
+      navigator.serviceWorker.register("/sw.js").catch(() => {
+        // PWA is progressive enhancement; failure must not break the site.
+      });
+    }
+    const onPrompt = (e: Event) => {
+      e.preventDefault();
+      setInstallEvent(e as BeforeInstallPromptEvent);
+    };
+    window.addEventListener("beforeinstallprompt", onPrompt);
+    return () => window.removeEventListener("beforeinstallprompt", onPrompt);
+  }, []);
+
+  if (pathname.startsWith("/admin")) return null;
+
+  return (
+    <>
+      <CommandPalette />
+      <AssistantWidget />
+      <CookieNotice />
+      {installEvent && !installDismissed && (
+        <div className="install-prompt" role="region" aria-label={t(lang, "Install WHYTRL app", "WHYTRL অ্যাপ ইনস্টল করুন")}>
+          <span>{t(lang, "Install WHYTRL on this device for quick access and offline reading.", "দ্রুত অ্যাক্সেস ও অফলাইন পড়ার জন্য এই ডিভাইসে WHYTRL ইনস্টল করুন।")}</span>
+          <button
+            type="button"
+            className="btn small primary"
+            onClick={async () => {
+              await installEvent.prompt();
+              const choice = await installEvent.userChoice;
+              if (choice.outcome === "accepted") setInstallEvent(null);
+              else setInstallDismissed(true);
+            }}
+          >
+            {t(lang, "Install", "ইনস্টল")}
+          </button>
+          <button type="button" className="btn small" onClick={() => setInstallDismissed(true)}>
+            {t(lang, "Not now", "এখন নয়")}
+          </button>
+        </div>
+      )}
+    </>
+  );
+}

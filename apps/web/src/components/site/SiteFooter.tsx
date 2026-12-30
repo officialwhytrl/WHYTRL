@@ -4,6 +4,7 @@ import Link from "next/link";
 import { t, type Lang } from "@/lib/i18n";
 import { useLang } from "@/lib/language";
 import { products } from "@/data/products";
+import { NewsletterForm } from "@/components/widgets/NewsletterForm";
 
 interface FootCol {
   en: string;
@@ -38,6 +39,8 @@ export function SiteFooter({ lang: langProp }: { lang?: Lang } = {}) {
         { href: "/company/team", en: "Team", bn: "টিম" },
         { href: "/company/careers", en: "Careers", bn: "ক্যারিয়ার" },
         { href: "/company/newsroom", en: "Newsroom", bn: "নিউজরুম" },
+        { href: "/insights", en: "Insights", bn: "ইনসাইটস" },
+        { href: "/changelog", en: "Changelog", bn: "Changelog" },
       ],
     },
     {
@@ -49,6 +52,8 @@ export function SiteFooter({ lang: langProp }: { lang?: Lang } = {}) {
         { href: "/developers", en: "Developers", bn: "ডেভেলপার" },
         { href: "/security", en: "Security", bn: "নিরাপত্তা" },
         { href: "/search", en: "Search", bn: "খুঁজুন" },
+        { href: "/saved", en: "Saved", bn: "সেভ করা" },
+        { href: "/sitemap", en: "Sitemap", bn: "সাইটম্যাপ" },
       ],
     },
     {
@@ -58,6 +63,8 @@ export function SiteFooter({ lang: langProp }: { lang?: Lang } = {}) {
         { href: "/support", en: "Support & FAQ", bn: "সাপোর্ট ও সাধারণ প্রশ্ন" },
         { href: "/contact", en: "Contact", bn: "যোগাযোগ" },
         { href: "/login", en: "Sign in", bn: "সাইন ইন" },
+        { href: "/account", en: "My account", bn: "আমার অ্যাকাউন্ট" },
+        { href: "/status", en: "Status", bn: "স্ট্যাটাস" },
         {
           href: "https://urdho-official-team-website-portfol.vercel.app/",
           en: "URDHO ↗",
@@ -72,6 +79,7 @@ export function SiteFooter({ lang: langProp }: { lang?: Lang } = {}) {
       links: [
         { href: "/privacy", en: "Privacy Policy", bn: "গোপনীয়তা নীতি" },
         { href: "/terms", en: "Terms of Use", bn: "ব্যবহারের শর্ত" },
+        { href: "/accessibility", en: "Accessibility", bn: "অ্যাক্সেসিবিলিটি" },
       ],
     },
   ];
@@ -117,6 +125,9 @@ export function SiteFooter({ lang: langProp }: { lang?: Lang } = {}) {
               </div>
             </nav>
           ))}
+        </div>
+        <div className="foot-newsletter">
+          <NewsletterForm source="footer" />
         </div>
         <div className="foot-bottom">
           <span>© 2026 WHYTRL</span>

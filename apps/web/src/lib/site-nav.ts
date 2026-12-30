@@ -140,6 +140,20 @@ export const NAV_GROUPS: NavGroup[] = [
         descBn: "প্ল্যাটফর্ম, আর্কিটেকচার ও GitHub",
       },
       {
+        href: "/insights",
+        en: "Insights",
+        bn: "ইনসাইটস",
+        descEn: "How WHYTRL thinks and builds",
+        descBn: "WHYTRL কীভাবে ভাবে ও বানায়",
+      },
+      {
+        href: "/saved",
+        en: "Saved",
+        bn: "সেভ করা",
+        descEn: "Your bookmarked courses and products",
+        descBn: "আপনার বুকমার্ক করা কোর্স ও প্রোডাক্ট",
+      },
+      {
         href: "/contact",
         en: "Contact",
         bn: "যোগাযোগ",
@@ -175,6 +189,13 @@ const PAGE_ENTRIES: SearchEntry[] = [
   { title: "Developers", titleBn: "ডেভেলপার", href: "/developers", kind: "page", desc: "Platform architecture and GitHub", descBn: "প্ল্যাটফর্ম আর্কিটেকচার ও GitHub", keywords: "developers github platform architecture api" },
   { title: "Privacy Policy", titleBn: "গোপনীয়তা নীতি", href: "/privacy", kind: "page", desc: "What data we collect and why", descBn: "কী ডেটা সংগ্রহ করি ও কেন", keywords: "privacy policy data cookies" },
   { title: "Terms of Use", titleBn: "ব্যবহারের শর্ত", href: "/terms", kind: "page", desc: "Terms for using WHYTRL services", descBn: "WHYTRL সেবা ব্যবহারের শর্ত", keywords: "terms legal conditions" },
+  { title: "Insights", titleBn: "ইনসাইটস", href: "/insights", kind: "page", desc: "How WHYTRL thinks and builds", descBn: "WHYTRL কীভাবে ভাবে ও বানায়", keywords: "insights blog articles method research" },
+  { title: "Accessibility", titleBn: "অ্যাক্সেসিবিলিটি", href: "/accessibility", kind: "page", desc: "WCAG target and reading settings", descBn: "WCAG লক্ষ্য ও পড়ার সেটিংস", keywords: "accessibility wcag text size contrast motion" },
+  { title: "Saved", titleBn: "সেভ করা", href: "/saved", kind: "page", desc: "Bookmarked courses and products", descBn: "বুকমার্ক করা কোর্স ও প্রোডাক্ট", keywords: "saved bookmarks favourites" },
+  { title: "My account", titleBn: "আমার অ্যাকাউন্ট", href: "/account", kind: "page", desc: "Profile, role and enquiries", descBn: "প্রোফাইল, ভূমিকা ও জিজ্ঞাসা", keywords: "account profile role enquiries" },
+  { title: "Status", titleBn: "স্ট্যাটাস", href: "/status", kind: "page", desc: "Live platform status", descBn: "লাইভ প্ল্যাটফর্ম স্ট্যাটাস", keywords: "status health uptime operational" },
+  { title: "Changelog", titleBn: "Changelog", href: "/changelog", kind: "page", desc: "WHYTRL platform milestones", descBn: "WHYTRL প্ল্যাটফর্মের মাইলফলক", keywords: "changelog updates whats new releases" },
+  { title: "Sitemap", titleBn: "সাইটম্যাপ", href: "/sitemap", kind: "page", desc: "All WHYTRL pages", descBn: "WHYTRL-এর সব পেজ", keywords: "sitemap all pages" },
   { title: "Log in", titleBn: "লগইন", href: "/login", kind: "page", desc: "Sign in with Google or Microsoft", descBn: "Google বা Microsoft দিয়ে সাইন ইন", keywords: "login sign in account google microsoft" },
 ];
 

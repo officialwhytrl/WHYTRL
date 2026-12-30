@@ -9,6 +9,7 @@ import {
   type CourseCategory,
 } from "@/data/courses";
 import { t, type Lang } from "@/lib/i18n";
+import { SavedButton } from "@/components/widgets/SavedButton";
 
 const COURSE_PREVIEW = 24;
 
@@ -196,6 +197,7 @@ function CourseCard({
   const showLogo = Boolean(course.logo) && !logoFailed;
 
   return (
+    <div className="course-card-wrap">
     <button
       type="button"
       className="course-card"
@@ -250,5 +252,9 @@ function CourseCard({
       </span>
       <span className="course-name">{course.name}</span>
     </button>
+    <SavedButton
+      item={{ kind: "course", id: course.name, title: course.name, href: "/courses" }}
+    />
+    </div>
   );
 }

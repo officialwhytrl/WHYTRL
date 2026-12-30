@@ -99,6 +99,29 @@ each missing piece is reported clearly instead of failing silently.
 
 Full details: [docs/SECURITY.md](docs/SECURITY.md).
 
+## Phase 2 features
+
+- **Command palette** (Ctrl/Cmd+K): search pages/products/services/courses
+  plus quick actions (theme, language, contact, login, admin, saved).
+- **Site assistant**: floating help widget answering from real site data
+  (FAQ, products, services, courses, contact/login) in EN/বাংলা. It is
+  honestly labelled and routes unknown questions to WhatsApp/email. To
+  plug in a real AI provider later, set `AI_PROVIDER_API_KEY` (and
+  optionally `AI_PROVIDER_MODEL`) and implement the provider call in
+  `apps/web/src/lib/assistant.ts` — the widget and site-knowledge
+  fallback stay unchanged. No key = site-knowledge answers only.
+- **PWA**: manifest + service worker with `/offline` fallback and install
+  prompt. `/admin`, `/api`, `/login`, `/account` are never cached. Icons
+  currently reference the existing 601x480 logo; square 192/512 PNG icons
+  are still needed for full installability everywhere.
+- **Account page** (`/account`), **newsletter** (footer/newsroom signup,
+  stored subscribers, hashed-token unsubscribe, admin list — sending needs
+  an email provider later), **insights** articles, **accessibility**
+  statement + reading settings, **cookie notice** (essential cookies
+  only), **page feedback** with admin list, **saved** courses/products
+  (localStorage), **status**, **changelog** and human **sitemap** pages,
+  share buttons and print styles.
+
 ## Deployment (summary)
 
 - **Vercel:** import the repo, set Root Directory to `apps/web`, add env

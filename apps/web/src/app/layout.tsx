@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { env } from "@/lib/env";
 import { LanguageProvider } from "@/lib/language";
+import { GlobalWidgets } from "@/components/widgets/GlobalWidgets";
 import "./globals.css";
 import "./platform.css";
 import "./pages.css";
@@ -15,6 +16,7 @@ export const metadata: Metadata = {
   description:
     "WHYTRL (Why Technology And Research Labs) is a technology and research company building websites, software and digital products — including Cyberlocked, FIDARAR AI and FIDARAR Business. Ask কেন, build কীভাবে. Email officialwhytrl@gmail.com, WhatsApp 01595-163116.",
   icons: { icon: "/assets/brand/whytrl-logo.jpg" },
+  manifest: "/manifest.webmanifest",
   alternates: { canonical: "/" },
   openGraph: {
     title: "WHYTRL — Why Technology And Research Labs",
@@ -34,7 +36,7 @@ export const metadata: Metadata = {
 };
 
 /** Runs before paint: saved theme wins, otherwise system preference. */
-const THEME_INIT = `(function(){try{var t=localStorage.getItem("whytrl-theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme="light";}})();`;
+const THEME_INIT = `(function(){try{var t=localStorage.getItem("whytrl-theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.dataset.theme=t;var a=JSON.parse(localStorage.getItem("whytrl-a11y")||"{}");document.documentElement.dataset.textSize=a.textSize||"normal";document.documentElement.dataset.reduceMotion=a.reduceMotion?"true":"false";document.documentElement.dataset.contrast=a.highContrast?"high":"normal";}catch(e){document.documentElement.dataset.theme="light";}})();`;
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   const jsonLd = {
@@ -87,7 +89,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         />
       </head>
       <body>
-        <LanguageProvider>{children}</LanguageProvider>
+        <LanguageProvider>{children}<GlobalWidgets /></LanguageProvider>
       </body>
     </html>
   );

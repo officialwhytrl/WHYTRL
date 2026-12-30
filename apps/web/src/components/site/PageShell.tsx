@@ -6,6 +6,7 @@ import { t } from "@/lib/i18n";
 import { useLang } from "@/lib/language";
 import { SiteHeader } from "./SiteHeader";
 import { SiteFooter } from "./SiteFooter";
+import { PageFeedback } from "@/components/widgets/PageFeedback";
 
 export interface Crumb {
   href?: string;
@@ -89,6 +90,7 @@ export function PageShell({
             )}
           </div>
           {children}
+          <PageFeedback />
         </div>
       </main>
       <SiteFooter />

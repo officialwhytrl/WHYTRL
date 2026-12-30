@@ -155,3 +155,41 @@ model SecurityEvent {
   @@index([type, createdAt])
   @@index([createdAt])
 }
+
+enum SubscriberStatus {
+  ACTIVE
+  UNSUBSCRIBED
+}
+
+/// Newsletter subscribers. Signups are stored only — sending email needs
+/// an email provider to be configured later (see docs/DEPLOYMENT.md).
+/// `tokenHash` is the SHA-256 of the unsubscribe token; the raw token is
+/// never stored.
+model NewsletterSubscriber {
+  id          String           @id @default(cuid())
+  email       String           @unique
+  lang        String           @default("en")
+  source      String           @default("other")
+  status      SubscriberStatus @default(ACTIVE)
+  tokenHash   String           @unique
+  ipHash      String?
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+  unsubscribedAt DateTime?
+
+  @@index([status, createdAt])
+}
+
+/// "Was this page helpful?" votes from inner pages.
+model PageFeedback {
+  id        String   @id @default(cuid())
+  path      String
+  helpful   Boolean
+  comment   String?  @db.Text
+  lang      String   @default("en")
+  ipHash    String?
+  createdAt DateTime @default(now())
+
+  @@index([path, createdAt])
+  @@index([createdAt])
+}

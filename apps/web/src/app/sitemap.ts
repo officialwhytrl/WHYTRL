@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { env } from "@/lib/env";
 import { products } from "@/data/products";
+import { insights } from "@/data/insights";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = env.siteUrl.replace(/\/$/, "");
@@ -22,6 +23,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/terms",
     "/search",
     "/login",
+    "/insights",
+    ...insights.map((a) => `/insights/${a.slug}`),
+    "/accessibility",
+    "/status",
+    "/changelog",
+    "/sitemap",
   ];
   return routes.map((route) => ({
     url: `${base}${route}`,

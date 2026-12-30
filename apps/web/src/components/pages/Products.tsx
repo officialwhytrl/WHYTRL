@@ -5,6 +5,8 @@ import { t } from "@/lib/i18n";
 import { useLang } from "@/lib/language";
 import { products, type Product } from "@/data/products";
 import { CtaBand, PageShell } from "@/components/site/PageShell";
+import { ShareButtons } from "@/components/widgets/ShareButtons";
+import { SavedButton } from "@/components/widgets/SavedButton";
 
 function ProductLogo({ product, large = false }: { product: Product; large?: boolean }) {
   if (product.logo) {
@@ -96,7 +98,16 @@ export function ProductDetail({ product }: { product: Product }) {
             >
               WhatsApp · 01595-163116
             </a>
+            <SavedButton
+              item={{
+                kind: "product",
+                id: product.slug,
+                title: product.name,
+                href: `/products/${product.slug}`,
+              }}
+            />
           </div>
+          <ShareButtons title={`${product.name} — WHYTRL`} />
         </div>
         <div className="product-logo-plate">
           <ProductLogo product={product} large />
