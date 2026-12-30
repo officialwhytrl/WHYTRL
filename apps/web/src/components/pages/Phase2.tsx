@@ -11,7 +11,18 @@ import { PageShell, CtaBand } from "@/components/site/PageShell";
 import { AccessibilitySettings } from "@/components/widgets/AccessibilitySettings";
 import { ShareButtons } from "@/components/widgets/ShareButtons";
 
-export function InsightsIndex() {
+export interface DbInsightCard {
+  slug: string;
+  titleEn: string;
+  titleBn: string;
+  summaryEn: string;
+  summaryBn: string;
+  bodyEn: string;
+  bodyBn: string;
+  dateLabel: string;
+}
+
+export function InsightsIndex({ posts = [] }: { posts?: DbInsightCard[] }) {
   const { lang } = useLang();
   return (
     <PageShell
@@ -24,6 +35,13 @@ export function InsightsIndex() {
       leadBn="WHYTRL কীভাবে ভাবে ও বানায় — আমাদের পদ্ধতি, প্রোডাক্ট পরিবার, আর প্রকাশ্যে শেখা।"
     >
       <div className="card-grid">
+        {posts.map((post) => (
+          <article key={post.slug} className="info-card">
+            <p className="launcher-status">{post.dateLabel}</p>
+            <h3>{lang === "bn" && post.titleBn ? post.titleBn : post.titleEn}</h3>
+            <p>{lang === "bn" && (post.summaryBn || post.bodyBn) ? post.summaryBn || post.bodyBn : post.summaryEn || post.bodyEn}</p>
+          </article>
+        ))}
         {insights.map((a) => {
           const copy = lang === "bn" ? a.bn : a.en;
           return (

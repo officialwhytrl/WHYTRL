@@ -31,7 +31,14 @@ export default async function AccountPage() {
     createdAt: Date;
   }[] = [];
   const db = getDb();
+  let tickets: { id: string; reference: string; subject: string; status: string; createdAt: Date }[] = [];
   if (user?.email && db) {
+    tickets = await db.supportTicket.findMany({
+      where: { OR: [{ email: user.email.toLowerCase() }, { userId: user.id }] },
+      orderBy: { createdAt: "desc" },
+      take: 20,
+      select: { id: true, reference: true, subject: true, status: true, createdAt: true },
+    }).catch(() => []);
     enquiries = await db.enquiry.findMany({
       where: { email: user.email },
       orderBy: { createdAt: "desc" },
@@ -107,6 +114,10 @@ export default async function AccountPage() {
                     <li><Link href="/courses">Our Courses</Link></li>
                     <li><Link href="/products">Products</Link></li>
                     <li><Link href="/contact">Start a project</Link></li>
+                    <li><Link href="/support/tickets">Support tickets</Link></li>
+                    <li><Link href="/book">Book a consultation</Link></li>
+                    <li><Link href="/account/privacy">Privacy center</Link></li>
+                    <li><Link href="/account/sessions">Sessions</Link></li>
                     {hasRole(user.role, "ADMIN") && (
                       <li><Link href="/admin">Admin panel</Link></li>
                     )}
@@ -130,6 +141,22 @@ export default async function AccountPage() {
                         <p>
                           <small>{e.createdAt.toLocaleDateString()}</small>
                         </p>
+                      </article>
+                    ))}
+                  </div>
+                )}
+              </section>
+              <section className="page-section">
+                <h2>Your support tickets</h2>
+                {tickets.length === 0 ? (
+                  <p>No tickets yet. Open one from the <Link href="/support/tickets">support tickets page</Link>.</p>
+                ) : (
+                  <div className="card-grid">
+                    {tickets.map((ticket) => (
+                      <article key={ticket.id} className="info-card">
+                        <p className="launcher-status">{ticket.status} · {ticket.reference}</p>
+                        <h3>{ticket.subject}</h3>
+                        <p><small>{ticket.createdAt.toLocaleDateString()}</small></p>
                       </article>
                     ))}
                   </div>

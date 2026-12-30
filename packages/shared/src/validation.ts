@@ -78,3 +78,76 @@ export const feedbackSchema = z.object({
   website: z.string().max(0, "Bot detected").optional().or(z.literal("")),
 });
 export type FeedbackInput = z.infer<typeof feedbackSchema>;
+
+// ---- Phase 3 ----
+
+export const TICKET_CATEGORIES = [
+  "General question",
+  "Product support",
+  "Course question",
+  "Account & login",
+  "Website / project",
+  "Something else",
+] as const;
+
+export const ticketSchema = z.object({
+  name: trimmed(2, 80),
+  email: z.string().trim().email().max(160),
+  category: z.enum(TICKET_CATEGORIES),
+  subject: trimmed(3, 140),
+  message: trimmed(10, 4000),
+  lang: z.enum(["en", "bn"]).default("en"),
+  website: z.string().max(0, "Bot detected").optional().or(z.literal("")),
+  turnstileToken: z.string().min(1, "Human verification is required"),
+});
+export type TicketInput = z.infer<typeof ticketSchema>;
+
+export const ticketLookupSchema = z.object({
+  reference: z.string().trim().min(6).max(24),
+  email: z.string().trim().email().max(160),
+});
+
+export const BOOKING_TOPICS = [
+  "New website / project",
+  "Product enquiry (Cyberlocked / FIDARAR)",
+  "Course guidance",
+  "Partnership",
+  "Something else",
+] as const;
+
+export const bookingSchema = z.object({
+  name: trimmed(2, 80),
+  email: z.string().trim().email().max(160),
+  topic: z.enum(BOOKING_TOPICS),
+  preferredAt: trimmed(3, 120),
+  message: trimmed(5, 2000),
+  lang: z.enum(["en", "bn"]).default("en"),
+  website: z.string().max(0, "Bot detected").optional().or(z.literal("")),
+  turnstileToken: z.string().min(1, "Human verification is required"),
+});
+export type BookingInput = z.infer<typeof bookingSchema>;
+
+export const contentPostSchema = z.object({
+  id: z.string().min(1).optional(),
+  kind: z.enum(["NEWS", "INSIGHT"]).default("NEWS"),
+  slug: z
+    .string()
+    .trim()
+    .toLowerCase()
+    .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "Slug: lowercase letters, numbers and hyphens")
+    .max(120),
+  titleEn: trimmed(3, 200),
+  titleBn: trimmed(0, 200).default(""),
+  summaryEn: trimmed(0, 500).default(""),
+  summaryBn: trimmed(0, 500).default(""),
+  bodyEn: trimmed(0, 20000).default(""),
+  bodyBn: trimmed(0, 20000).default(""),
+  status: z.enum(["DRAFT", "PUBLISHED"]).default("DRAFT"),
+  publishAt: z.string().trim().max(40).optional().or(z.literal("")),
+});
+export type ContentPostInput = z.infer<typeof contentPostSchema>;
+
+export const searchLogSchema = z.object({
+  query: z.string().trim().min(2).max(80),
+  zeroResult: z.boolean().default(false),
+});

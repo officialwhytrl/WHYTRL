@@ -176,7 +176,18 @@ export function CareersPage() {
   );
 }
 
-export function NewsroomPage() {
+export interface DbPostCard {
+  slug: string;
+  titleEn: string;
+  titleBn: string;
+  summaryEn: string;
+  summaryBn: string;
+  bodyEn: string;
+  bodyBn: string;
+  dateLabel: string;
+}
+
+export function NewsroomPage({ posts = [] }: { posts?: DbPostCard[] }) {
   const { lang } = useLang();
   return (
     <PageShell
@@ -192,6 +203,13 @@ export function NewsroomPage() {
       leadBn="WHYTRL-এর ঘোষণা — ঘোষণা করার মতো বাস্তব কিছু থাকলেই এখানে প্রকাশ হবে, তার আগে নয়।"
     >
       <div className="card-grid">
+        {posts.map((post) => (
+          <article key={post.slug} className="info-card">
+            <p className="launcher-status">{post.dateLabel}</p>
+            <h3>{lang === "bn" && post.titleBn ? post.titleBn : post.titleEn}</h3>
+            <p>{lang === "bn" && (post.summaryBn || post.bodyBn) ? post.summaryBn || post.bodyBn : post.summaryEn || post.bodyEn}</p>
+          </article>
+        ))}
         <article className="info-card">
           <p className="launcher-status">December 2026</p>
           <h3>{t(lang, "WHYTRL platform takes shape", "WHYTRL প্ল্যাটফর্ম রূপ নিচ্ছে")}</h3>

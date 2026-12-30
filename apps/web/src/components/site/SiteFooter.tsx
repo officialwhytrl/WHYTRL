@@ -40,6 +40,7 @@ export function SiteFooter({ lang: langProp }: { lang?: Lang } = {}) {
         { href: "/company/careers", en: "Careers", bn: "ক্যারিয়ার" },
         { href: "/company/newsroom", en: "Newsroom", bn: "নিউজরুম" },
         { href: "/insights", en: "Insights", bn: "ইনসাইটস" },
+        { href: "/company/press", en: "Press & brand kit", bn: "প্রেস ও ব্র্যান্ড কিট" },
         { href: "/changelog", en: "Changelog", bn: "Changelog" },
       ],
     },
@@ -61,6 +62,9 @@ export function SiteFooter({ lang: langProp }: { lang?: Lang } = {}) {
       bn: "সাপোর্ট",
       links: [
         { href: "/support", en: "Support & FAQ", bn: "সাপোর্ট ও সাধারণ প্রশ্ন" },
+        { href: "/help", en: "Help center", bn: "হেল্প সেন্টার" },
+        { href: "/support/tickets", en: "Support tickets", bn: "সাপোর্ট টিকিট" },
+        { href: "/book", en: "Book a consultation", bn: "পরামর্শের অনুরোধ" },
         { href: "/contact", en: "Contact", bn: "যোগাযোগ" },
         { href: "/login", en: "Sign in", bn: "সাইন ইন" },
         { href: "/account", en: "My account", bn: "আমার অ্যাকাউন্ট" },

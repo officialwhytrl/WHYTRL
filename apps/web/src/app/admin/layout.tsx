@@ -19,6 +19,11 @@ const NAV = [
   { href: "/admin/security", label: "Security & Audit" },
   { href: "/admin/subscribers", label: "Subscribers" },
   { href: "/admin/feedback", label: "Page Feedback" },
+  { href: "/admin/analytics", label: "Analytics" },
+  { href: "/admin/content", label: "Content (CMS)" },
+  { href: "/admin/tickets", label: "Support Tickets" },
+  { href: "/admin/bookings", label: "Bookings" },
+  { href: "/admin/settings", label: "Settings" },
 ] as const;
 
 /**

@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { t } from "@/lib/i18n";
 import { useLang } from "@/lib/language";
 import { searchSite } from "@/lib/site-nav";
+import { logSearch } from "@/lib/search-log-client";
 
 interface Command {
   id: string;
@@ -151,6 +152,8 @@ export function CommandPalette() {
               setActive((i) => Math.max(i - 1, 0));
             } else if (e.key === "Enter") {
               e.preventDefault();
+              if (commands.length === 0) logSearch(query, true);
+              else if (query.trim()) logSearch(query, false);
               commands[active]?.run();
             }
           }}

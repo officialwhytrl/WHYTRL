@@ -105,6 +105,13 @@ export const NAV_GROUPS: NavGroup[] = [
         descBn: "ল্যাবের সাথে কাজ করুন",
       },
       {
+        href: "/company/press",
+        en: "Press & brand kit",
+        bn: "প্রেস ও ব্র্যান্ড কিট",
+        descEn: "Logos, facts and media contact",
+        descBn: "লোগো, তথ্য ও মিডিয়া যোগাযোগ",
+      },
+      {
         href: "/company/newsroom",
         en: "Newsroom",
         bn: "নিউজরুম",
@@ -124,6 +131,27 @@ export const NAV_GROUPS: NavGroup[] = [
         bn: "সাপোর্ট",
         descEn: "Answers and ways to reach us",
         descBn: "উত্তর ও যোগাযোগের উপায়",
+      },
+      {
+        href: "/help",
+        en: "Help center",
+        bn: "হেল্প সেন্টার",
+        descEn: "Guides and answers by topic",
+        descBn: "বিষয় অনুযায়ী গাইড ও উত্তর",
+      },
+      {
+        href: "/support/tickets",
+        en: "Support tickets",
+        bn: "সাপোর্ট টিকিট",
+        descEn: "Open a ticket and track it with a reference code",
+        descBn: "টিকিট খুলুন, রেফারেন্স কোড দিয়ে খোঁজ রাখুন",
+      },
+      {
+        href: "/book",
+        en: "Book a consultation",
+        bn: "পরামর্শের অনুরোধ",
+        descEn: "Request a call with the lab",
+        descBn: "ল্যাবের সাথে কলের অনুরোধ করুন",
       },
       {
         href: "/security",
@@ -196,6 +224,11 @@ const PAGE_ENTRIES: SearchEntry[] = [
   { title: "Status", titleBn: "স্ট্যাটাস", href: "/status", kind: "page", desc: "Live platform status", descBn: "লাইভ প্ল্যাটফর্ম স্ট্যাটাস", keywords: "status health uptime operational" },
   { title: "Changelog", titleBn: "Changelog", href: "/changelog", kind: "page", desc: "WHYTRL platform milestones", descBn: "WHYTRL প্ল্যাটফর্মের মাইলফলক", keywords: "changelog updates whats new releases" },
   { title: "Sitemap", titleBn: "সাইটম্যাপ", href: "/sitemap", kind: "page", desc: "All WHYTRL pages", descBn: "WHYTRL-এর সব পেজ", keywords: "sitemap all pages" },
+  { title: "Help center", titleBn: "হেল্প সেন্টার", href: "/help", kind: "page", desc: "Guides by topic", descBn: "বিষয় অনুযায়ী গাইড", keywords: "help guides knowledge base articles" },
+  { title: "Press & brand kit", titleBn: "প্রেস ও ব্র্যান্ড কিট", href: "/company/press", kind: "page", desc: "Logos, facts, media contact", descBn: "লোগো, তথ্য, মিডিয়া যোগাযোগ", keywords: "press media brand logos kit fact sheet" },
+  { title: "Book a consultation", titleBn: "পরামর্শের অনুরোধ", href: "/book", kind: "page", desc: "Request a consultation", descBn: "পরামর্শের অনুরোধ করুন", keywords: "book consultation call meeting appointment" },
+  { title: "Support tickets", titleBn: "সাপোর্ট টিকিট", href: "/support/tickets", kind: "page", desc: "Open and track a support ticket", descBn: "সাপোর্ট টিকিট খুলুন ও খোঁজ রাখুন", keywords: "ticket support reference track issue" },
+  { title: "Privacy center", titleBn: "প্রাইভেসি সেন্টার", href: "/account/privacy", kind: "page", desc: "Export or delete your data", descBn: "আপনার ডেটা export বা মুছুন", keywords: "privacy export delete my data gdpr" },
   { title: "Log in", titleBn: "লগইন", href: "/login", kind: "page", desc: "Sign in with Google or Microsoft", descBn: "Google বা Microsoft দিয়ে সাইন ইন", keywords: "login sign in account google microsoft" },
 ];
 

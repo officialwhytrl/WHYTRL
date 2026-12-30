@@ -6,6 +6,10 @@ import { GlobalWidgets } from "@/components/widgets/GlobalWidgets";
 import "./globals.css";
 import "./platform.css";
 import "./pages.css";
+import "./phase3.css";
+import "./phase3-admin.css";
+import { announcementBanner } from "@/lib/phase3";
+import { AnnouncementBanner } from "@/components/pages/Phase3Public";
 
 export const metadata: Metadata = {
   metadataBase: new URL(env.siteUrl),
@@ -17,7 +21,7 @@ export const metadata: Metadata = {
     "WHYTRL (Why Technology And Research Labs) is a technology and research company building websites, software and digital products — including Cyberlocked, FIDARAR AI and FIDARAR Business. Ask কেন, build কীভাবে. Email officialwhytrl@gmail.com, WhatsApp 01595-163116.",
   icons: { icon: "/assets/brand/whytrl-logo.jpg" },
   manifest: "/manifest.webmanifest",
-  alternates: { canonical: "/" },
+  alternates: { canonical: "/", types: { "application/rss+xml": "/feed.xml" } },
   openGraph: {
     title: "WHYTRL — Why Technology And Research Labs",
     description:
@@ -38,7 +42,8 @@ export const metadata: Metadata = {
 /** Runs before paint: saved theme wins, otherwise system preference. */
 const THEME_INIT = `(function(){try{var t=localStorage.getItem("whytrl-theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.dataset.theme=t;var a=JSON.parse(localStorage.getItem("whytrl-a11y")||"{}");document.documentElement.dataset.textSize=a.textSize||"normal";document.documentElement.dataset.reduceMotion=a.reduceMotion?"true":"false";document.documentElement.dataset.contrast=a.highContrast?"high":"normal";}catch(e){document.documentElement.dataset.theme="light";}})();`;
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+export default async function RootLayout({ children }: { children: ReactNode }) {
+  const banner = await announcementBanner();
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -89,7 +94,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         />
       </head>
       <body>
-        <LanguageProvider>{children}<GlobalWidgets /></LanguageProvider>
+        <LanguageProvider>{banner && <AnnouncementBanner textEn={banner.textEn} textBn={banner.textBn} href={banner.href} />}{children}<GlobalWidgets /></LanguageProvider>
       </body>
     </html>
   );

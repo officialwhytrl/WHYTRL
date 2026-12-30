@@ -41,6 +41,9 @@ model User {
   sessions     Session[]
   auditLogs    AuditLog[]
   enquiries    Enquiry[] @relation("EnquiryAssignee")
+  posts        ContentPost[] @relation("PostAuthor")
+  tickets      SupportTicket[] @relation("TicketUser")
+  deletionRequests AccountDeletionRequest[]
 }
 
 model Account {
@@ -192,4 +195,148 @@ model PageFeedback {
 
   @@index([path, createdAt])
   @@index([createdAt])
+}
+
+
+// ---- Phase 3 ----
+
+enum ContentKind {
+  NEWS
+  INSIGHT
+}
+enum ContentStatus {
+  DRAFT
+  PUBLISHED
+}
+
+/// CMS-lite posts managed from /admin/content. Public pages merge
+/// published posts with the static, already-true items.
+model ContentPost {
+  id          String        @id @default(cuid())
+  kind        ContentKind   @default(NEWS)
+  slug        String        @unique
+  titleEn     String
+  titleBn     String        @default("")
+  summaryEn   String        @default("") @db.Text
+  summaryBn   String        @default("") @db.Text
+  bodyEn      String        @default("") @db.Text
+  bodyBn      String        @default("") @db.Text
+  status      ContentStatus @default(DRAFT)
+  publishAt   DateTime?
+  authorId    String?
+  author      User?         @relation("PostAuthor", fields: [authorId], references: [id], onDelete: SetNull)
+  revision    Int           @default(1)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  revisions   ContentRevision[]
+  @@index([kind, status, publishAt])
+}
+
+model ContentRevision {
+  id        String      @id @default(cuid())
+  postId    String
+  post      ContentPost @relation(fields: [postId], references: [id], onDelete: Cascade)
+  revision  Int
+  titleEn   String
+  bodyEn    String      @db.Text
+  editorId  String?
+  createdAt DateTime    @default(now())
+  @@index([postId, revision])
+}
+
+enum TicketStatus {
+  OPEN
+  IN_PROGRESS
+  WAITING
+  RESOLVED
+  CLOSED
+}
+enum TicketPriority {
+  LOW
+  NORMAL
+  HIGH
+  URGENT
+}
+
+model SupportTicket {
+  id          String         @id @default(cuid())
+  reference   String         @unique
+  name        String
+  email       String
+  category    String
+  subject     String
+  message     String         @db.Text
+  lang        String         @default("en")
+  status      TicketStatus   @default(OPEN)
+  priority    TicketPriority @default(NORMAL)
+  replyNote   String?        @db.Text
+  userId      String?
+  user        User?          @relation("TicketUser", fields: [userId], references: [id], onDelete: SetNull)
+  ipHash      String?
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+  @@index([status, priority, createdAt])
+  @@index([email])
+}
+
+enum BookingStatus {
+  REQUESTED
+  CONFIRMED
+  DECLINED
+  DONE
+  CANCELLED
+}
+
+/// Consultation requests — a request, never a confirmed booking.
+model BookingRequest {
+  id          String        @id @default(cuid())
+  name        String
+  email       String
+  topic       String
+  preferredAt String
+  message     String        @db.Text
+  lang        String        @default("en")
+  status      BookingStatus @default(REQUESTED)
+  adminNote   String?       @db.Text
+  ipHash      String?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  @@index([status, createdAt])
+}
+
+/// Privacy-first search analytics: aggregate counts only.
+/// No IP, user, session or timestamp-per-search is stored.
+model SearchAggregate {
+  id         String   @id @default(cuid())
+  query      String   @unique
+  count      Int      @default(1)
+  zeroResult Int      @default(0)
+  lastSeenAt DateTime @default(now()) @updatedAt
+  @@index([count])
+}
+
+/// Key/value site settings (announcement banner etc.), admin-managed.
+model SiteSetting {
+  key       String   @id
+  value     Json
+  updatedAt DateTime @updatedAt
+  updatedBy String?
+}
+
+enum DeletionStatus {
+  REQUESTED
+  DONE
+  REJECTED
+}
+
+model AccountDeletionRequest {
+  id        String         @id @default(cuid())
+  userId    String
+  user      User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  email     String
+  reason    String?        @db.Text
+  status    DeletionStatus @default(REQUESTED)
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @updatedAt
+  @@index([status, createdAt])
 }

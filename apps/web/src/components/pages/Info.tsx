@@ -8,6 +8,8 @@ import { useLang } from "@/lib/language";
 import { services } from "@/data/services";
 import { faqs } from "@/data/faqs";
 import { searchSite } from "@/lib/site-nav";
+import { logSearch } from "@/lib/search-log-client";
+import { DevelopersExplorer } from "./Phase3Public";
 import { CtaBand, PageShell } from "@/components/site/PageShell";
 import { CoursesSection } from "@/components/site/CoursesSection";
 import {
@@ -310,14 +312,15 @@ export function DevelopersPage() {
         </article>
       </div>
       <section className="page-section">
-        <h2>{t(lang, "APIs & documentation", "API ও ডকুমেন্টেশন")}</h2>
+        <h2>{t(lang, "Public API v1", "পাবলিক API v1")}</h2>
         <p>
           {t(
             lang,
-            "WHYTRL does not offer a public API yet, so there are no API keys or developer docs to publish — and we will not pretend otherwise. When Cyberlocked, FIDARAR AI or FIDARAR Business open developer access, it will be announced here and in the newsroom.",
-            "WHYTRL এখনো পাবলিক API দেয় না, তাই প্রকাশ করার মতো API key বা ডেভেলপার ডক নেই — আর আমরা ভানও করব না। Cyberlocked, FIDARAR AI বা FIDARAR Business ডেভেলপার অ্যাক্সেস খুললে এখানে ও নিউজরুমে ঘোষণা হবে।",
+            "A free, read-only public API for WHYTRL products and courses — no API key needed, rate-limited to 120 requests per minute per IP. Try it live below; the full OpenAPI description is at /api/openapi.json. Product APIs for Cyberlocked, FIDARAR AI and FIDARAR Business will be announced here when they exist.",
+            "WHYTRL প্রোডাক্ট ও কোর্সের জন্য ফ্রি, read-only পাবলিক API — API key লাগবে না, প্রতি IP-তে মিনিটে ১২০ request সীমা। নিচে সরাসরি চেষ্টা করুন; সম্পূর্ণ OpenAPI বিবরণ /api/openapi.json-এ। Cyberlocked, FIDARAR AI ও FIDARAR Business-এর প্রোডাক্ট API এলে এখানে ঘোষণা হবে।",
           )}
         </p>
+        <DevelopersExplorer />
       </section>
       <CtaBand
         titleEn="Want to build together?"
@@ -350,13 +353,16 @@ export function PrivacyPage() {
               <li><strong>অ্যাকাউন্ট:</strong> Google বা Microsoft দিয়ে সাইন ইন করলে, সেই প্রোভাইডার থেকে আপনার নাম, ইমেইল ও প্রোফাইল ছবি (থাকলে) পাই। আপনার পাসওয়ার্ড আমরা কখনো দেখি না।</li>
               <li><strong>নিরাপত্তা লগ:</strong> সাইন-ইন ও জমার ঘটনা, হ্যাশ করা IP ঠিকানাসহ, অপব্যবহার শনাক্ত করতে।</li>
               <li><strong>আপনার ডিভাইসে:</strong> ভাষা (EN/বাংলা) ও থিম (লাইট/ডার্ক) পছন্দ আপনার ব্রাউজারেই সংরক্ষিত থাকে।</li>
+              <li><strong>সাপোর্ট টিকিট ও পরামর্শের অনুরোধ:</strong> আপনি যা জমা দেন, যাতে উত্তর দিতে পারি এবং রেফারেন্স কোড দিয়ে অবস্থা দেখতে পারেন।</li>
+              <li><strong>সার্চ অ্যানালিটিক্স:</strong> শুধু খোঁজা শব্দের মোট সংখ্যা — IP, অ্যাকাউন্ট বা সেশন সংরক্ষণ করা হয় না, তাই এতে আপনাকে শনাক্ত করা যায় না।</li>
+              <li><strong>নিউজলেটার:</strong> আপনার ইমেইল ও ভাষা, unsubscribe না করা পর্যন্ত।</li>
             </ul>
             <h2>কুকি</h2>
             <p>আমরা শুধু প্রয়োজনীয় কুকি ব্যবহার করি: সাইন-ইন সেশন ও মানব যাচাইয়ের (Turnstile) জন্য। বিজ্ঞাপন বা ট্র্যাকিং কুকি ব্যবহার করি না, আর আপনার ডেটা বিক্রি করি না।</p>
             <h2>তৃতীয় পক্ষ</h2>
             <p>সাইন-ইনের জন্য Google ও Microsoft, মানব যাচাইয়ের জন্য Cloudflare Turnstile, এবং হোস্টিং/ডেটাবেস প্রোভাইডার আপনার ডেটা প্রক্রিয়া করতে পারে তাদের নিজস্ব নীতিমালা অনুযায়ী। WhatsApp বা ইমেইল বাটনে ক্লিক করলে সেই সেবার নিয়ম প্রযোজ্য হয়।</p>
             <h2>আপনার অধিকার</h2>
-            <p>আপনার ডেটা দেখতে, ঠিক করতে বা মুছতে চাইলে officialwhytrl@gmail.com-এ লিখুন। আমরা যুক্তিসংগত সময়ে উত্তর দেব।</p>
+            <p>সাইন-ইন করা ব্যবহারকারীরা যেকোনো সময় <Link href="/account/privacy">প্রাইভেসি সেন্টার</Link> থেকে ডেটা export বা মুছতে পারেন। officialwhytrl@gmail.com-এও লিখতে পারেন।</p>
             <h2>যোগাযোগ</h2>
             <p>WHYTRL — Why Technology And Research Labs, ঢাকা, বাংলাদেশ। ইমেইল: officialwhytrl@gmail.com · WhatsApp: 01595-163116।</p>
           </>
@@ -368,13 +374,16 @@ export function PrivacyPage() {
               <li><strong>Accounts:</strong> when you sign in with Google or Microsoft, we receive your name, email and profile image (if any) from that provider. We never see your password.</li>
               <li><strong>Security logs:</strong> sign-in and submission events, with hashed IP addresses, to detect abuse.</li>
               <li><strong>On your device:</strong> your language (EN/বাংলা) and theme (light/dark) preferences are stored in your own browser.</li>
+              <li><strong>Support tickets & consultation requests:</strong> what you submit, so we can respond and you can track status with your reference code.</li>
+              <li><strong>Search analytics:</strong> aggregate counts of search terms only — no IP, account or session is stored with them, so they cannot identify you. We keep aggregates to improve navigation and delete them when no longer useful.</li>
+              <li><strong>Newsletter:</strong> your email and language, until you unsubscribe.</li>
             </ul>
             <h2>Cookies</h2>
             <p>We use only essential cookies: for your sign-in session and human verification (Turnstile). We do not use advertising or tracking cookies, and we do not sell your data.</p>
             <h2>Third parties</h2>
             <p>Google and Microsoft (sign-in), Cloudflare Turnstile (human verification), and our hosting/database providers may process your data under their own policies. If you use the WhatsApp or email buttons, those services&apos; terms apply.</p>
             <h2>Your rights</h2>
-            <p>To see, correct or delete your data, write to officialwhytrl@gmail.com. We will respond within a reasonable time.</p>
+            <p>Signed-in users can export or delete their data anytime in the <Link href="/account/privacy">privacy center</Link>. You can also write to officialwhytrl@gmail.com; we respond within a reasonable time.</p>
             <h2>Contact</h2>
             <p>WHYTRL — Why Technology And Research Labs, Dhaka, Bangladesh. Email: officialwhytrl@gmail.com · WhatsApp: 01595-163116.</p>
           </>
@@ -438,6 +447,16 @@ function SearchInner() {
   const params = useSearchParams();
   const [query, setQuery] = useState(params.get("q") ?? "");
   const results = useMemo(() => searchSite(query, 30), [query]);
+  useEffect(() => {
+    const initial = params.get("q");
+    if (initial) logSearch(initial, searchSite(initial, 1).length === 0);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  useEffect(() => {
+    if (!query.trim() || results.length > 0) return;
+    const timer = setTimeout(() => logSearch(query, true), 1200);
+    return () => clearTimeout(timer);
+  }, [query, results.length]);
 
   const kindLabel = (kind: string) =>
     t(

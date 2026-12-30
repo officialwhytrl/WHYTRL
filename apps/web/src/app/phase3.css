@@ -1,0 +1,248 @@
+/*
+ * Phase 3 public pages (help, press, book, tickets, developers explorer,
+ * announcement banner). All classes are prefixed p3-.
+ * Colours come from the existing design-system variables in globals.css /
+ * pages.css (--paper, --card, --ink, --muted, --blue, --line, --line2, …),
+ * which already switch under html[data-theme="dark"], so no separate dark
+ * rules are needed here. No hard-coded white/black neutral surfaces.
+ */
+
+.p3-muted {
+  color: var(--muted, currentColor);
+  font-weight: 500;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- forms (book / tickets / explorer) ---------- */
+.p3-form {
+  display: grid;
+  gap: 16px;
+  max-width: 760px;
+}
+
+.p3-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.p3-field {
+  display: grid;
+  gap: 8px;
+  font-weight: 700;
+}
+
+.p3-field > span {
+  font-size: 0.95rem;
+}
+
+.p3-field input,
+.p3-field select,
+.p3-field textarea {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid var(--line2, currentColor);
+  border-radius: 10px;
+  background: var(--card, transparent);
+  color: var(--ink, currentColor);
+  font: inherit;
+  font-weight: 500;
+}
+
+.p3-field textarea {
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.p3-field input:focus-visible,
+.p3-field select:focus-visible,
+.p3-field textarea:focus-visible,
+.p3-search input:focus-visible {
+  outline: 2px solid var(--blue, currentColor);
+  outline-offset: 2px;
+}
+
+.p3-form .btn {
+  justify-self: start;
+}
+
+.p3-form .btn:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+/* ---------- success / ticket reference ---------- */
+.p3-success,
+.p3-ticket-result {
+  max-width: 760px;
+  background: var(--card, transparent);
+  border: 1.5px solid var(--line2, currentColor);
+  border-radius: 20px;
+  padding: 26px;
+}
+
+.p3-success h2,
+.p3-success h3,
+.p3-ticket-result h3 {
+  margin-top: 0;
+}
+
+.p3-success p,
+.p3-ticket-result p {
+  color: var(--muted, currentColor);
+  font-weight: 500;
+  line-height: 1.65;
+}
+
+.p3-reference {
+  display: inline-block;
+  font-size: clamp(1.4rem, 4vw, 2rem);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--ink, currentColor);
+  background: var(--paper2, transparent);
+  border: 1.5px dashed var(--line2, currentColor);
+  border-radius: 14px;
+  padding: 12px 20px;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
+.p3-ticket-result {
+  margin-top: 20px;
+}
+
+/* ---------- help search ---------- */
+.p3-search {
+  display: grid;
+  gap: 8px;
+  max-width: 640px;
+  font-weight: 700;
+}
+
+.p3-search input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid var(--line2, currentColor);
+  border-radius: 999px;
+  background: var(--card, transparent);
+  color: var(--ink, currentColor);
+  font: inherit;
+  font-weight: 500;
+}
+
+/* ---------- press ---------- */
+.p3-logo-card img {
+  display: block;
+  width: 100%;
+  max-height: 180px;
+  object-fit: contain;
+  /* Logo artwork is shown exactly as provided, on a plain plate so it
+     stays readable in both themes without altering the image itself. */
+  background: #fff;
+  border: 1px solid var(--line, currentColor);
+  border-radius: 14px;
+  padding: 14px;
+  margin-bottom: 16px;
+}
+
+.p3-download {
+  margin-top: 16px;
+}
+
+.p3-swatch-card .p3-swatch {
+  display: block;
+  height: 72px;
+  border-radius: 14px;
+  border: 1px solid var(--line, currentColor);
+  margin-bottom: 14px;
+}
+
+/* ---------- developers explorer ---------- */
+.p3-explorer .card-grid {
+  margin-bottom: 28px;
+}
+
+.p3-explorer-form {
+  background: var(--card, transparent);
+  border: 1.5px solid var(--line2, currentColor);
+  border-radius: 20px;
+  padding: 26px;
+  max-width: none;
+}
+
+.p3-explorer-pre {
+  margin: 0;
+  max-height: 520px;
+  overflow: auto;
+  background: var(--dark, transparent);
+  color: var(--on-dark, currentColor);
+  border: 1px solid var(--line2, currentColor);
+  border-radius: 14px;
+  padding: 18px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- announcement banner ---------- */
+.p3-banner {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--dark2, var(--card, transparent));
+  color: var(--on-dark, currentColor);
+  border-bottom: 1px solid var(--line2, currentColor);
+  padding: 10px 22px;
+}
+
+.p3-banner-text {
+  flex: 1;
+  margin: 0;
+  text-align: center;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.p3-banner-link {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.p3-banner-close {
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line2, currentColor);
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.p3-banner-close:focus-visible,
+.p3-banner-link:focus-visible {
+  outline: 2px solid var(--sky, currentColor);
+  outline-offset: 2px;
+}
+
+@media (max-width: 560px) {
+  .p3-success,
+  .p3-ticket-result,
+  .p3-explorer-form {
+    padding: 20px;
+  }
+
+  .p3-banner {
+    padding: 8px 14px;
+  }
+
+  .p3-banner-text {
+    text-align: left;
+  }
+}

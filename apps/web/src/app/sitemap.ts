@@ -29,6 +29,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/status",
     "/changelog",
     "/sitemap",
+    "/help",
+    "/company/press",
+    "/book",
+    "/support/tickets",
   ];
   return routes.map((route) => ({
     url: `${base}${route}`,

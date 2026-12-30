@@ -9,6 +9,8 @@ to **Vercel** or **Render** from the same code.
 
 > Ask কেন? Build কীভাবে।
 
+CI: https://github.com/officialwhytrl/WHYTRL/actions/workflows/ci.yml
+
 ## What's inside
 
 | Area | Details |
@@ -121,6 +123,32 @@ Full details: [docs/SECURITY.md](docs/SECURITY.md).
   only), **page feedback** with admin list, **saved** courses/products
   (localStorage), **status**, **changelog** and human **sitemap** pages,
   share buttons and print styles.
+
+## Phase 3 features
+
+- **Admin analytics** (`/admin/analytics`): KPI cards, 30-day SVG charts
+  with table fallbacks, top feedback pages, aggregate search terms,
+  config status, CSV exports (enquiries/subscribers/feedback/tickets/
+  bookings, formula-injection-safe, audited).
+- **CMS-lite** (`/admin/content`): news/insight posts with EN/বাংলা
+  fields, draft/published, scheduled publishing, revision history;
+  published posts merge into `/company/newsroom` and `/insights`.
+- **Support tickets** (`/support/tickets`): reference-code tickets with
+  status lookup, admin queue (`/admin/tickets`) with priority/reply notes.
+- **Consultation requests** (`/book` + `/admin/bookings`): honest
+  request flow, never a fake confirmed booking.
+- **Privacy center** (`/account/privacy`): JSON data export, delete own
+  enquiries/tickets, account-deletion request (admin-reviewed), consent
+  summary. **Sessions** (`/account/sessions`): list/revoke DB sessions.
+- **Public API v1**: `GET /api/v1/health`, `/api/v1/products`,
+  `/api/v1/courses` (search/category/pagination), OpenAPI at
+  `/api/openapi.json`, interactive explorer on `/developers`.
+  Read-only, no API key, 120 req/min/IP.
+- **Discovery**: RSS `/feed.xml`, `/llms.txt`, `/humans.txt`,
+  `/.well-known/security.txt`, help center `/help`, press & brand kit
+  `/company/press`.
+- **Announcement banner** managed in `/admin/settings`;
+  **privacy-first search analytics** (aggregate counts only, no identity).
 
 ## Deployment (summary)
 
