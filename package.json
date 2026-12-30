@@ -1,0 +1,26 @@
+{
+  "description": "WHYTRL \u2014 Why Technology And Research Labs. Official website, admin panel and platform codebase.",
+  "engines": {
+    "node": ">=20"
+  },
+  "name": "whytrl-platform",
+  "private": true,
+  "scripts": {
+    "build": "npm run build --workspace=@whytrl/web",
+    "db:deploy": "npm run db:deploy --workspace=@whytrl/web",
+    "db:generate": "npm run db:generate --workspace=@whytrl/web",
+    "db:migrate": "npm run db:migrate --workspace=@whytrl/web",
+    "db:seed": "npm run db:seed --workspace=@whytrl/web",
+    "db:studio": "npm run db:studio --workspace=@whytrl/web",
+    "dev": "npm run dev --workspace=@whytrl/web",
+    "lint": "npm run lint --workspace=@whytrl/web",
+    "start": "npm run start --workspace=@whytrl/web",
+    "test": "npm run test --workspace=@whytrl/web",
+    "typecheck": "npm run typecheck --workspace=@whytrl/web"
+  },
+  "version": "1.0.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ]
+}

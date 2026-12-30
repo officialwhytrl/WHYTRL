@@ -1,1 +1,119 @@
-# WHYTRL
+# WHYTRL Platform
+
+**WHYTRL — Why Technology And Research Labs**
+
+The official WHYTRL website and platform codebase: a bilingual (EN / বাংলা)
+company site with an admin panel, Google + Microsoft login, and
+human-vs-bot protection — built as a professional monorepo that deploys
+to **Vercel** or **Render** from the same code.
+
+> Ask কেন? Build কীভাবে।
+
+## What's inside
+
+| Area | Details |
+| --- | --- |
+| Public website | Hero with subtle ambient animation, About, How We Work, Team, Work (URDHO, Cyberlocked, FIDARAR AI, FIDARAR Business, Encrypter), Services, **Our Courses** (146 subjects, search + filters, 114 real logos), Roadmap, FAQ, Contact with Project Brief Builder |
+| Languages | English / বাংলা toggle with equal-size segments |
+| Login | Google and Microsoft Entra ID via Auth.js — WHYTRL never stores passwords |
+| Admin panel | `/admin` — dashboard, enquiries, users & roles, courses, security & audit logs |
+| Roles | `USER` → `ADMIN` → `SUPER_ADMIN`, enforced server-side on every page/API |
+| Bot protection | Cloudflare Turnstile (server-verified) on login + enquiry form, honeypot, rate limiting |
+| Database | PostgreSQL via Prisma (users, sessions, enquiries, courses, audit logs, security events) |
+| Deployment | Vercel (`apps/web` root) or Render Blueprint (`render.yaml` + PostgreSQL) |
+
+## Repository structure
+
+```text
+whytrl-platform/
+├── apps/
+│   └── web/                  # Next.js 15 (App Router, TypeScript)
+│       ├── prisma/           # schema, migrations, seed (course catalogue)
+│       ├── public/assets/    # brand logos + 114 course logos (real files)
+│       └── src/
+│           ├── app/          # routes: /, /login, /admin/*, /api/*
+│           ├── components/   # site sections, auth, admin controls
+│           ├── data/         # team, services, courses, roadmap, FAQs
+│           └── lib/          # auth, authz, db, env, security/*
+├── packages/
+│   └── shared/               # RBAC roles + Zod validation schemas
+├── docs/
+│   ├── DEPLOYMENT.md         # exact Vercel / Render / OAuth / Turnstile steps
+│   └── SECURITY.md           # security model and operations
+├── render.yaml               # Render Blueprint (web service + PostgreSQL)
+├── Dockerfile                # optional container image
+└── .env.example              # every environment variable, documented
+```
+
+## Quick start (local)
+
+```bash
+npm install
+cp .env.example apps/web/.env.local   # then fill in values (see docs)
+npm run db:migrate                    # needs DATABASE_URL
+npm run db:seed                       # loads the 146-course catalogue
+npm run dev                           # http://localhost:3000
+```
+
+The public site runs without any secrets. Login, the admin panel and
+enquiry storage activate as you configure the environment variables —
+each missing piece is reported clearly instead of failing silently.
+
+### Scripts (from repo root)
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Start the web app in development |
+| `npm run build` | Production build (includes `prisma generate`) |
+| `npm run start` | Start the production server |
+| `npm run lint` | ESLint (Next.js rules) |
+| `npm run typecheck` | TypeScript, no emit |
+| `npm test` | Vitest unit tests (RBAC, validation, Turnstile, rate limit, login gate) |
+| `npm run db:migrate` | Create/apply a dev migration |
+| `npm run db:deploy` | Apply migrations in production |
+| `npm run db:seed` | Seed the course catalogue |
+| `npm run db:studio` | Open Prisma Studio |
+
+## Becoming the first admin
+
+1. Set `ADMIN_EMAILS=officialwhytrl@gmail.com` (comma-separated for more).
+2. Deploy with Google and/or Microsoft OAuth configured.
+3. Sign in once at `/login` with that account — it is promoted to
+   `SUPER_ADMIN` automatically. Then open `/admin`.
+
+## Security model (summary)
+
+- **Auth:** Auth.js database sessions, HttpOnly/Secure/SameSite cookies,
+  OAuth only (Google/Microsoft) — no password database to leak.
+- **Authorization:** middleware redirects anonymous visitors; every admin
+  page and API route re-checks session + role on the server.
+- **Human verification:** Turnstile tokens are verified server-side with
+  Cloudflare before login can start and before an enquiry is stored.
+  The login flow additionally requires a short-lived signed gate cookie,
+  so bots cannot call the OAuth endpoints directly.
+- **Abuse controls:** per-IP rate limiting, honeypot field, payload size
+  guard, Zod validation, same-origin checks on custom POST routes.
+- **Headers:** CSP, HSTS, frame denial, referrer/permissions policies.
+- **Audit:** sign-ins, role changes, enquiry events and security events
+  are logged (IPs only as one-way hashes).
+
+Full details: [docs/SECURITY.md](docs/SECURITY.md).
+
+## Deployment (summary)
+
+- **Vercel:** import the repo, set Root Directory to `apps/web`, add env
+  vars, deploy. Database: Neon/Supabase Postgres.
+- **Render:** New → Blueprint → this repo (`render.yaml` creates the web
+  service + PostgreSQL), fill the `sync: false` env vars, deploy.
+
+Exact step-by-step instructions, OAuth redirect URIs and the env var
+table: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
+
+## Contact
+
+- Email: officialwhytrl@gmail.com
+- WhatsApp / phone: 01595-163116
+- Dhaka, Bangladesh
+
+All product names and logos in the course catalogue belong to their
+respective owners.

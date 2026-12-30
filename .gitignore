@@ -1,0 +1,34 @@
+# dependencies
+node_modules/
+
+# Next.js build output
+.next/
+out/
+dist/
+build/
+
+# environment — NEVER commit real secrets
+.env
+.env.*
+!.env.example
+
+# local databases / prisma
+*.db
+*.db-journal
+
+# logs & misc
+*.log
+npm-debug.log*
+.DS_Store
+coverage/
+.turbo/
+.vercel/
+.render/
+
+# editor
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# typescript incremental
+*.tsbuildinfo

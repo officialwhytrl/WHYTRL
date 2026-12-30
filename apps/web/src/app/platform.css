@@ -1,0 +1,80 @@
+/*
+ * WHYTRL platform UI — login, admin panel, forms and security widgets.
+ * Uses the same design tokens as globals.css.
+ */
+
+/* ---------- login / auth ---------- */
+.auth-shell{min-height:100dvh;display:grid;place-items:center;padding:32px 18px;
+  background:
+    radial-gradient(720px 420px at 85% -10%, rgba(46,163,242,.22), transparent 60%),
+    radial-gradient(640px 420px at -10% 110%, rgba(11,111,196,.18), transparent 60%),
+    var(--paper)}
+.auth-card{width:min(440px,100%);background:var(--card);border:1.5px solid var(--line2);
+  border-radius:22px;padding:34px 30px;box-shadow:var(--shadow)}
+.auth-card .brand{margin-bottom:18px}
+.auth-card h1{font-family:"Bricolage Grotesque","Hind Siliguri",sans-serif;
+  font-size:1.7rem;margin:0 0 8px;line-height:1.15}
+.auth-card p{color:var(--muted);margin:0 0 20px}
+.auth-providers{display:grid;gap:12px;margin-top:18px}
+.auth-provider{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;
+  min-height:52px;border-radius:14px;border:1.5px solid var(--line2);background:#fff;
+  font-weight:800;color:var(--ink);transition:border-color .15s,transform .15s}
+.auth-provider:hover:not(:disabled){border-color:var(--ink);transform:translateY(-1px)}
+.auth-provider:disabled{opacity:.45;cursor:not-allowed}
+.auth-note{font-size:.85rem;color:var(--faint);margin-top:18px}
+.auth-error{background:#fdecec;border:1px solid #f3b8b8;color:#8c1d1d;
+  border-radius:12px;padding:12px 14px;font-weight:600;margin-bottom:16px}
+.auth-setup{background:#fff7e0;border:1px solid #ecd28a;color:#6b5310;
+  border-radius:12px;padding:12px 14px;font-weight:600;margin-bottom:16px}
+.turnstile-box{min-height:65px;display:grid;place-items:center;margin:6px 0 2px}
+.turnstile-missing{font-size:.85rem;color:var(--faint);text-align:center;padding:10px}
+
+/* ---------- enquiry form extras ---------- */
+.hp-field{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0}
+.form-status{border-radius:12px;padding:12px 14px;font-weight:700;margin-top:14px}
+.form-status.ok{background:#e6f6ec;border:1px solid #9fd8b4;color:#14532d}
+.form-status.err{background:#fdecec;border:1px solid #f3b8b8;color:#8c1d1d}
+form.brief .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:560px){form.brief .row2{grid-template-columns:1fr}}
+
+/* ---------- admin panel ---------- */
+.admin-shell{min-height:100dvh;display:grid;grid-template-columns:248px 1fr;background:var(--paper)}
+.admin-side{background:var(--dark);color:var(--on-dark);padding:24px 18px;
+  display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100dvh}
+.admin-side .brand{color:#fff;margin-bottom:22px}
+.admin-side .brand .bsub{color:var(--on-dark-mut)}
+.admin-nav{display:grid;gap:4px}
+.admin-nav a{color:var(--on-dark);text-decoration:none;font-weight:700;
+  padding:11px 13px;border-radius:11px}
+.admin-nav a:hover{background:rgba(255,255,255,.08)}
+.admin-user{margin-top:auto;border-top:1px solid rgba(255,255,255,.16);padding-top:16px;
+  font-size:.9rem;color:var(--on-dark-mut)}
+.admin-user b{color:#fff;display:block}
+.admin-signout{margin-top:12px;width:100%;min-height:44px;border-radius:11px;
+  border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font-weight:800}
+.admin-main{padding:34px clamp(18px,4vw,44px);min-width:0}
+.admin-main h1{font-family:"Bricolage Grotesque","Hind Siliguri",sans-serif;
+  font-size:2rem;margin:0 0 6px}
+.admin-sub{color:var(--muted);margin:0 0 26px}
+.admin-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-bottom:28px}
+.admin-card{background:var(--card);border:1.5px solid var(--line2);border-radius:18px;padding:20px}
+.admin-card b{font-family:"Bricolage Grotesque",sans-serif;font-size:2rem;display:block;line-height:1}
+.admin-card span{color:var(--muted);font-weight:700;font-size:.9rem}
+.admin-panel{background:var(--card);border:1.5px solid var(--line2);border-radius:18px;
+  padding:8px 20px 20px;overflow-x:auto}
+.admin-table{width:100%;border-collapse:collapse;font-size:.93rem}
+.admin-table th{text-align:left;color:var(--muted);font-size:.78rem;text-transform:uppercase;
+  letter-spacing:.06em;padding:14px 10px 10px;border-bottom:1.5px solid var(--line2)}
+.admin-table td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.admin-table tr:last-child td{border-bottom:0}
+.role-pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.78rem;
+  font-weight:800;background:rgba(11,111,196,.12);color:var(--blue)}
+.role-pill.super{background:var(--ink);color:#fff}
+.admin-select{min-height:40px;border:1.5px solid var(--line2);border-radius:10px;
+  background:#fff;padding:6px 10px;font:inherit;font-weight:700}
+.admin-empty{color:var(--muted);padding:22px 4px}
+@media (max-width:860px){
+  .admin-shell{grid-template-columns:1fr}
+  .admin-side{position:static;height:auto}
+  .admin-nav{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
+}

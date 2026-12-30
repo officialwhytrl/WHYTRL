@@ -1,0 +1,157 @@
+// WHYTRL platform — Prisma schema (PostgreSQL)
+// Auth.js models follow the official Prisma adapter schema, extended with
+// a Role enum. Enquiries, courses, audit logs and security events power the
+// admin panel and the security system.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum Role {
+  USER
+  ADMIN
+  SUPER_ADMIN
+}
+
+enum EnquiryStatus {
+  NEW
+  IN_PROGRESS
+  REPLIED
+  CLOSED
+  SPAM
+}
+
+model User {
+  id            String    @id @default(cuid())
+  name          String?
+  email         String?   @unique
+  emailVerified DateTime?
+  image         String?
+  role          Role      @default(USER)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  accounts     Account[]
+  sessions     Session[]
+  auditLogs    AuditLog[]
+  enquiries    Enquiry[] @relation("EnquiryAssignee")
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+  @@index([userId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
+/// Public contact / course enquiries submitted through the website.
+/// Turnstile verification, honeypot and rate limiting run before insert.
+model Enquiry {
+  id         String        @id @default(cuid())
+  name       String
+  email      String?
+  phone      String?
+  type       String
+  timeline   String        @default("No fixed deadline")
+  message    String        @db.Text
+  courseName String?
+  lang       String        @default("en")
+  status     EnquiryStatus @default(NEW)
+  ipHash     String?
+  userAgent  String?       @db.Text
+  assignedTo String?
+  assignee   User?         @relation("EnquiryAssignee", fields: [assignedTo], references: [id], onDelete: SetNull)
+  createdAt  DateTime      @default(now())
+  updatedAt  DateTime      @updatedAt
+
+  @@index([status, createdAt])
+  @@index([createdAt])
+}
+
+/// Course catalogue mirrored from src/data/courses.ts by the seed script,
+/// so the admin panel can report on it and future features can edit it.
+model Course {
+  id         String   @id @default(cuid())
+  slug       String   @unique
+  name       String
+  symbol     String
+  color      String
+  category   String
+  logoPath   String?
+  lightPlate Boolean  @default(false)
+  iconKey    String?
+  sortOrder  Int      @default(0)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([category, sortOrder])
+}
+
+/// Who did what in the admin panel / auth system.
+model AuditLog {
+  id        String   @id @default(cuid())
+  actorId   String?
+  actor     User?    @relation(fields: [actorId], references: [id], onDelete: SetNull)
+  action    String
+  target    String?
+  metadata  Json?
+  ipHash    String?
+  createdAt DateTime @default(now())
+
+  @@index([action, createdAt])
+  @@index([createdAt])
+}
+
+/// Security-relevant events: failed Turnstile checks, rate-limit hits,
+/// denied admin access, login-gate failures, honeypot triggers.
+model SecurityEvent {
+  id        String   @id @default(cuid())
+  type      String
+  severity  String   @default("info")
+  ipHash    String?
+  userAgent String?  @db.Text
+  path      String?
+  metadata  Json?
+  createdAt DateTime @default(now())
+
+  @@index([type, createdAt])
+  @@index([createdAt])
+}
