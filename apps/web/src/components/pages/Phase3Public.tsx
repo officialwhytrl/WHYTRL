@@ -139,9 +139,9 @@ const HELP_ARTICLES: HelpArticle[] = [
     titleEn: "WHYTRL products and their honest status",
     titleBn: "WHYTRL প্রোডাক্ট ও তাদের প্রকৃত অবস্থা",
     bodyEn:
-      "The WHYTRL product family includes Cyberlocked (an advanced security system platform), FIDARAR AI (an artificial intelligence project), FIDARAR Business (a chat-first business communication platform), and URDHO as a partner. We do not publish feature lists, prices or launch dates until a product is ready to be judged on what it actually does — each product page states its current status honestly.",
+      "The WHYTRL product family includes Cyberlocked (an advanced security system platform), FIDARAR AI (an artificial intelligence project), FIDARAR Business (a chat-first business communication platform), WHYTRL Code (a code editor for the web), and URDHO as a partner. We do not publish feature lists, prices or launch dates until a product is ready to be judged on what it actually does — each product page states its current status honestly.",
     bodyBn:
-      "WHYTRL প্রোডাক্ট পরিবারে আছে Cyberlocked (অ্যাডভান্সড সিকিউরিটি সিস্টেম প্ল্যাটফর্ম), FIDARAR AI (কৃত্রিম বুদ্ধিমত্তা প্রজেক্ট), FIDARAR Business (চ্যাট-ফার্স্ট বিজনেস কমিউনিকেশন প্ল্যাটফর্ম) এবং পার্টনার হিসেবে URDHO। কোনো প্রোডাক্ট আসলে কী করতে পারে তার ভিত্তিতে বিচার করার মতো প্রস্তুত না হওয়া পর্যন্ত আমরা ফিচারের তালিকা, দাম বা লঞ্চের তারিখ প্রকাশ করি না — প্রতিটি প্রোডাক্ট পেজে তার বর্তমান অবস্থা সৎভাবে বলা আছে।",
+      "WHYTRL প্রোডাক্ট পরিবারে আছে Cyberlocked (অ্যাডভান্সড সিকিউরিটি সিস্টেম প্ল্যাটফর্ম), FIDARAR AI (কৃত্রিম বুদ্ধিমত্তা প্রজেক্ট), FIDARAR Business (চ্যাট-ফার্স্ট বিজনেস কমিউনিকেশন প্ল্যাটফর্ম), WHYTRL Code (ওয়েবের জন্য কোড এডিটর) এবং পার্টনার হিসেবে URDHO। কোনো প্রোডাক্ট আসলে কী করতে পারে তার ভিত্তিতে বিচার করার মতো প্রস্তুত না হওয়া পর্যন্ত আমরা ফিচারের তালিকা, দাম বা লঞ্চের তারিখ প্রকাশ করি না — প্রতিটি প্রোডাক্ট পেজে তার বর্তমান অবস্থা সৎভাবে বলা আছে।",
     href: "/products",
     linkEn: "See all products →",
     linkBn: "সব প্রোডাক্ট দেখুন →",
@@ -150,8 +150,8 @@ const HELP_ARTICLES: HelpArticle[] = [
     id: "product-enquiry",
     categoryEn: "Products",
     categoryBn: "প্রোডাক্ট",
-    titleEn: "Asking about Cyberlocked, FIDARAR AI or FIDARAR Business",
-    titleBn: "Cyberlocked, FIDARAR AI বা FIDARAR Business সম্পর্কে জিজ্ঞাসা",
+    titleEn: "Asking about Cyberlocked, FIDARAR AI, FIDARAR Business or WHYTRL Code",
+    titleBn: "Cyberlocked, FIDARAR AI, FIDARAR Business বা WHYTRL Code সম্পর্কে জিজ্ঞাসা",
     bodyEn:
       "If a product fits a problem you have, tell us about that problem. Request a consultation with the product enquiry topic, open a ticket under Product support, or email us — we will share where the product currently stands and how it could fit.",
     bodyBn:

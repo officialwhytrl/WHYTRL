@@ -106,6 +106,33 @@ export const products: Product[] = [
     },
   },
   {
+    slug: "whytrl-code",
+    name: "WHYTRL Code",
+    glyph: "</>",
+    en: {
+      tagline: "Code editor for the web",
+      summary:
+        "WHYTRL Code is WHYTRL's code editor — a focused, browser-based workspace for writing, running and previewing code, built the WHYTRL way: ask কেন, build কীভাবে.",
+      body: [
+        "WHYTRL Code brings the essentials of a modern code editor to the browser: a file explorer for creating, renaming, uploading, downloading and deleting files and folders; tabbed editing with syntax highlighting, line numbers, a minimap, auto-indent and bracket auto-close; search and replace across every file; a command palette (Ctrl+K); three themes and settings; and auto-save, so your files stay in your workspace. It opens with a starter project so you can start writing immediately.",
+        "JavaScript runs right in the editor, with results in the Output panel, and HTML and Markdown preview live with their linked CSS and JavaScript. Python and C++ files can be edited today; running them in the browser is not available yet, so those files are downloaded to run on your own computer. We would rather state that plainly than promise what the editor does not do yet.",
+        "WHYTRL Code is currently a web version under active development. There is no public download, price or launch date to announce yet — when there is, it will be announced here. If you want to try it, follow its progress, or tell us what your কেন needs from a code editor, contact WHYTRL.",
+      ],
+      status: "WHYTRL Product · Web version",
+    },
+    bn: {
+      tagline: "ওয়েবের জন্য কোড এডিটর",
+      summary:
+        "WHYTRL Code হলো WHYTRL-এর কোড এডিটর — ব্রাউজারেই কোড লেখা, চালানো ও প্রিভিউ দেখার মনোযোগী ওয়ার্কস্পেস, WHYTRL পদ্ধতিতে তৈরি: আগে কেন, তারপর কীভাবে।",
+      body: [
+        "WHYTRL Code আধুনিক কোড এডিটরের জরুরি সবকিছু ব্রাউজারে নিয়ে এসেছে: ফাইল ও ফোল্ডার তৈরি, rename, upload, download ও delete করার file explorer; syntax highlighting, line number, minimap, auto-indent ও bracket auto-close সহ tab-ভিত্তিক editing; সব ফাইলে search ও replace; command palette (Ctrl+K); তিনটি theme ও settings; আর auto-save — যাতে আপনার ফাইল workspace-এই থেকে যায়। শুরুতে একটি starter project থাকে, যাতে সাথে সাথেই লেখা শুরু করা যায়।",
+        "JavaScript এডিটরের ভেতরেই চলে, ফলাফল দেখা যায় Output panel-এ; HTML ও Markdown linked CSS ও JavaScript সহ live preview হয়। Python ও C++ ফাইল এখন edit করা যায়; ব্রাউজারে সেগুলো চালানো এখনো যায় না, তাই ওই ফাইলগুলো download করে নিজের computer-এ চালাতে হয়। এডিটর যা এখনো করে না, তা প্রতিশ্রুতি দেওয়ার চেয়ে সোজাসুজি বলাই ভালো।",
+        "WHYTRL Code এখন সক্রিয় উন্নয়নের অধীনে থাকা একটি ওয়েব সংস্করণ। এখনো কোনো public download, দাম বা লঞ্চের তারিখ ঘোষণার মতো নেই — হলে এখানেই ঘোষণা হবে। চেষ্টা করে দেখতে, অগ্রগতি জানতে, বা কোড এডিটর থেকে আপনার কেন-এর কী দরকার তা জানাতে WHYTRL-এর সাথে যোগাযোগ করুন।",
+      ],
+      status: "WHYTRL প্রোডাক্ট · ওয়েব সংস্করণ",
+    },
+  },
+  {
     slug: "urdho",
     name: "URDHO",
     glyph: "Ū",

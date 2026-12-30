@@ -31,8 +31,8 @@ export function ProductsIndex() {
       kickerBn="WHYTRL প্রোডাক্ট"
       titleEn="One lab. A growing product family."
       titleBn="একটি ল্যাব। বাড়তে থাকা প্রোডাক্ট পরিবার।"
-      leadEn="Every WHYTRL product starts with কেন. Explore the family — security, artificial intelligence, business communication, and our partner URDHO."
-      leadBn="প্রতিটি WHYTRL প্রোডাক্ট শুরু হয় কেন দিয়ে। পরিবারটি দেখুন — নিরাপত্তা, কৃত্রিম বুদ্ধিমত্তা, বিজনেস কমিউনিকেশন, আর আমাদের পার্টনার URDHO।"
+      leadEn="Every WHYTRL product starts with কেন. Explore the family — security, artificial intelligence, business communication, the WHYTRL Code editor, and our partner URDHO."
+      leadBn="প্রতিটি WHYTRL প্রোডাক্ট শুরু হয় কেন দিয়ে। পরিবারটি দেখুন — নিরাপত্তা, কৃত্রিম বুদ্ধিমত্তা, বিজনেস কমিউনিকেশন, WHYTRL Code এডিটর, আর আমাদের পার্টনার URDHO।"
     >
       <div className="launcher">
         {products.map((p) => (

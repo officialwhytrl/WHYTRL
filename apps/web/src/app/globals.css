@@ -294,6 +294,7 @@
   .product-cyber .product-name{color:var(--ink)}
   .thumb.product-ai{background:radial-gradient(430px 290px at 82% 0%,rgba(147,112,255,.42),transparent 66%),radial-gradient(380px 280px at 8% 105%,rgba(46,163,242,.4),transparent 65%),linear-gradient(160deg,#101d4d,#07182f 80%)}
   .thumb.product-biz{background:radial-gradient(430px 280px at 50% -8%,rgba(45,212,160,.32),transparent 68%),linear-gradient(165deg,#06382f,#041f22 80%)}
+  .thumb.product-code{background:radial-gradient(430px 280px at 50% -8%,rgba(46,163,242,.38),transparent 68%),linear-gradient(165deg,#0a2a52,#04182e 80%)}
   .product-visual{position:relative;display:grid;justify-items:center;gap:16px;text-align:center;color:#fff;width:min(380px,94%)}
   .product-visual svg{width:min(215px,72%);height:auto;display:block}
   .product-kicker{font-family:"IBM Plex Mono","Hind Siliguri",monospace;font-size:.68rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:#9cccf5}

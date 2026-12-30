@@ -64,7 +64,7 @@ export function CompanyIndex() {
           </article>
           <article className="info-card">
             <h3>{t(lang, "Our products", "আমাদের প্রোডাক্ট")}</h3>
-            <p>{t(lang, "Cyberlocked, FIDARAR AI, FIDARAR Business and partner URDHO.", "Cyberlocked, FIDARAR AI, FIDARAR Business ও পার্টনার URDHO।")}</p>
+            <p>{t(lang, "Cyberlocked, FIDARAR AI, FIDARAR Business, WHYTRL Code and partner URDHO.", "Cyberlocked, FIDARAR AI, FIDARAR Business, WHYTRL Code ও পার্টনার URDHO।")}</p>
             <Link className="card-link" href="/products">
               {t(lang, "Explore products →", "প্রোডাক্ট দেখুন →")}
             </Link>

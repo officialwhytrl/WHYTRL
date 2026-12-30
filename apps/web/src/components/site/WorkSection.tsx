@@ -13,7 +13,7 @@ export function WorkSection({ lang }: { lang: Lang }) {
         <div className={"entry"}><span className={"no"}>04</span><span>{lang === "en" ? "Products & selected work" : "প্রোডাক্ট ও নির্বাচিত কাজ"}</span></div>
         <h2 className={"title"}><span>{lang === "en" ? "One lab." : "একটি ল্যাব।"}</span> <span className={"hl"}>{lang === "en" ? "A growing product family." : "বাড়তে থাকা প্রোডাক্ট পরিবার।"}</span></h2>
       </div>
-      <p className={"sub"}>{lang === "en" ? "Cyberlocked, FIDARAR AI and FIDARAR Business form the WHYTRL product ecosystem — alongside the platforms we have built with our partner URDHO." : "Cyberlocked, FIDARAR AI ও FIDARAR Business মিলে WHYTRL-এর প্রোডাক্ট ইকোসিস্টেম — পাশাপাশি আছে পার্টনার URDHO-র সাথে তৈরি আমাদের প্ল্যাটফর্মগুলো।"}</p>
+      <p className={"sub"}>{lang === "en" ? "Cyberlocked, FIDARAR AI, FIDARAR Business and WHYTRL Code form the WHYTRL product ecosystem — alongside the platforms we have built with our partner URDHO." : "Cyberlocked, FIDARAR AI, FIDARAR Business ও WHYTRL Code মিলে WHYTRL-এর প্রোডাক্ট ইকোসিস্টেম — পাশাপাশি আছে পার্টনার URDHO-র সাথে তৈরি আমাদের প্ল্যাটফর্মগুলো।"}</p>
     </div>
     <div className={"filters"} role={"group"} aria-label={"Filter projects"}>
       <button type={"button"} className={"on"} data-filter={"all"}>{lang === "en" ? "All" : "সব"}</button>
@@ -23,7 +23,7 @@ export function WorkSection({ lang }: { lang: Lang }) {
     </div>
     <div className={"eco-bar"} aria-label={"WHYTRL product ecosystem"}>
       <span className={"eco-label"}>{lang === "en" ? "WHYTRL Ecosystem" : "WHYTRL ইকোসিস্টেম"}</span>
-      <span className={"eco-names"}>Cyberlocked<i>✦</i>FIDARAR AI<i>✦</i>FIDARAR Business</span>
+      <span className={"eco-names"}>Cyberlocked<i>✦</i>FIDARAR AI<i>✦</i>FIDARAR Business<i>✦</i>WHYTRL Code</span>
     </div>
     <div className={"work-list"}>
       <article className={"proj"} data-cat={"product"} id={"cyberlocked"}>
@@ -113,9 +113,38 @@ export function WorkSection({ lang }: { lang: Lang }) {
           <a className={"btn small"} href={"/products/fidarar-business"}><span>{lang === "en" ? "Learn more" : "আরও জানুন"}</span> →</a>
         </div>
       </article>
+      <article className={"proj"} data-cat={"product"} id={"whytrl-code"}>
+        <div className={"thumb product-code"}>
+          <span className={"fig-no"}>{lang === "en" ? "Fig. 05 — WHYTRL Product" : "Fig. 05 — WHYTRL প্রোডাক্ট"}</span>
+          <div className={"product-visual"} aria-hidden={"true"}>
+            <svg viewBox={"0 0 220 190"} fill={"none"} role={"img"}>
+              <rect x={"24"} y={"22"} width={172} height={146} rx={"14"} fill={"rgba(7,24,47,.82)"} stroke={"#2ea3f2"} stroke-opacity={".7"} strokeWidth={"2.5"} />
+              <path d={"M24 52h172"} stroke={"#2ea3f2"} stroke-opacity={".45"} strokeWidth={"2"} />
+              <circle cx={"42"} cy={"37"} r={"5"} fill={"#2ea3f2"} /><circle cx={"60"} cy={"37"} r={"5"} fill={"#8fd2ff"} /><circle cx={"78"} cy={"37"} r={"5"} fill={"#c4b5fd"} />
+              <path d={"M24 52v102a14 14 0 0 0 14 14h24V52"} fill={"rgba(46,163,242,.14)"} />
+              <path d={"M36 72h14M36 88h14M36 104h10"} stroke={"#8fd2ff"} strokeWidth={"4"} strokeLinecap={"round"} />
+              <path d={"M96 76l-18 18 18 18M140 76l18 18-18 18M126 68l-16 52"} stroke={"#eaf3fc"} strokeWidth={"6"} strokeLinecap={"round"} strokeLinejoin={"round"} />
+              <path d={"M84 140h34M128 140h44"} stroke={"#34d399"} strokeWidth={"4"} strokeLinecap={"round"} />
+            </svg>
+            <span className={"product-kicker"}>{lang === "en" ? "Code Editor" : "কোড এডিটর"}</span>
+            <span className={"product-name"}>WHYTRL <span>CODE</span></span>
+          </div>
+        </div>
+        <div className={"body"}>
+          <div className={"meta"}>
+            <span className={"status product"}>{lang === "en" ? "WHYTRL Product · Web version" : "WHYTRL প্রোডাক্ট · ওয়েব সংস্করণ"}</span>
+            <span className={"cat"}>{lang === "en" ? "Code Editor for the Web" : "ওয়েবের জন্য কোড এডিটর"}</span>
+          </div>
+          <h3>WHYTRL Code</h3>
+          <p>{lang === "en" ? "WHYTRL’s code editor for the web — file explorer, tabbed editing with syntax highlighting and a minimap, search and replace across files, a command palette, themes and auto-save. JavaScript runs in the editor and HTML previews live; Python and C++ can be edited today and run after download." : "ওয়েবের জন্য WHYTRL-এর কোড এডিটর — file explorer, syntax highlighting ও minimap সহ tab-ভিত্তিক editing, সব ফাইলে search ও replace, command palette, theme ও auto-save। JavaScript এডিটরেই চলে, HTML live preview হয়; Python ও C++ এখন edit করা যায়, download করে চালাতে হয়।"}</p>
+          <div className={"tags"}><span>WHYTRL</span><span>{lang === "en" ? "Code Editor" : "কোড এডিটর"}</span><span>Web app</span></div>
+          <button type={"button"} className={"btn primary small product-ask"} data-brief={"WHYTRL Code enquiry"}><span>{lang === "en" ? "Ask About WHYTRL Code" : "WHYTRL Code সম্পর্কে জিজ্ঞেস করুন"}</span> →</button>
+          <a className={"btn small"} href={"/products/whytrl-code"}><span>{lang === "en" ? "Learn more" : "আরও জানুন"}</span> →</a>
+        </div>
+      </article>
       <article className={"proj"} data-cat={"web"}>
         <div className={"thumb urdho-panel"}>
-          <span className={"fig-no"}>{lang === "en" ? "Fig. 05 — Partner" : "Fig. 05 — পার্টনার"}</span>
+          <span className={"fig-no"}>{lang === "en" ? "Fig. 06 — Partner" : "Fig. 06 — পার্টনার"}</span>
           <img className={"urdho-logo"} src={"/assets/brand/urdho-icon.jpg"} alt={"URDHO logo"} width={470} height={478} />
         </div>
         <div className={"body"}>
@@ -132,7 +161,7 @@ export function WorkSection({ lang }: { lang: Lang }) {
       </article>
       <article className={"proj"} data-cat={"tool"}>
         <div className={"thumb"}>
-          <span className={"fig-no"}>{lang === "en" ? "Fig. 06 — Tool" : "Fig. 06 — টুল"}</span>
+          <span className={"fig-no"}>{lang === "en" ? "Fig. 07 — Tool" : "Fig. 07 — টুল"}</span>
           <span className={"glyph"}>{"{"} কেন? {"}"}</span>
         </div>
         <div className={"body"}>
@@ -148,7 +177,7 @@ export function WorkSection({ lang }: { lang: Lang }) {
       </article>
       <article className={"proj"} data-cat={"web"}>
         <div className={"thumb light"}>
-          <span className={"fig-no"}>{lang === "en" ? "Fig. 07 — This site" : "Fig. 07 — এই সাইট"}</span>
+          <span className={"fig-no"}>{lang === "en" ? "Fig. 08 — This site" : "Fig. 08 — এই সাইট"}</span>
           <img src={"/assets/brand/whytrl-logo.jpg"} alt={"WHYTRL logo"} />
         </div>
         <div className={"body"}>

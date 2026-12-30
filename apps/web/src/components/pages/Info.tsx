@@ -415,7 +415,7 @@ export function TermsPage() {
             <h2>অ্যাকাউন্ট</h2>
             <p>আপনার অ্যাকাউন্টের নিরাপত্তা আপনার দায়িত্ব। অপব্যবহার, স্প্যাম বা অন্যের ক্ষতি করার চেষ্টা হলে আমরা অ্যাক্সেস বন্ধ করতে পারি।</p>
             <h2>মেধাস্বত্ব</h2>
-            <p>WHYTRL, Cyberlocked, FIDARAR AI ও FIDARAR Business-এর নাম ও লোগো WHYTRL-এর। কোর্স ক্যাটালগে দেখানো তৃতীয় পক্ষের লোগো তাদের নিজ নিজ মালিকের; তালিকাভুক্ত করা মানে সমর্থন বা পার্টনারশিপ নয়।</p>
+            <p>WHYTRL, Cyberlocked, FIDARAR AI, FIDARAR Business ও WHYTRL Code-এর নাম ও লোগো WHYTRL-এর। কোর্স ক্যাটালগে দেখানো তৃতীয় পক্ষের লোগো তাদের নিজ নিজ মালিকের; তালিকাভুক্ত করা মানে সমর্থন বা পার্টনারশিপ নয়।</p>
             <h2>দায় সীমাবদ্ধতা</h2>
             <p>সাইটটি “যেমন আছে” ভিত্তিতে দেওয়া হয়। আইন যতটা অনুমতি দেয়, সাইট ব্যবহার থেকে উদ্ভূত পরোক্ষ ক্ষতির জন্য WHYTRL দায়ী নয়।</p>
             <h2>যোগাযোগ</h2>
@@ -430,7 +430,7 @@ export function TermsPage() {
             <h2>Accounts</h2>
             <p>You are responsible for your account&apos;s security. We may suspend access for abuse, spam or attempts to harm others.</p>
             <h2>Intellectual property</h2>
-            <p>The WHYTRL, Cyberlocked, FIDARAR AI and FIDARAR Business names and logos belong to WHYTRL. Third-party logos in the course catalogue belong to their respective owners; listing does not imply endorsement or partnership.</p>
+            <p>The WHYTRL, Cyberlocked, FIDARAR AI, FIDARAR Business and WHYTRL Code names and logos belong to WHYTRL. Third-party logos in the course catalogue belong to their respective owners; listing does not imply endorsement or partnership.</p>
             <h2>Limitation of liability</h2>
             <p>The site is provided “as is”. To the extent the law allows, WHYTRL is not liable for indirect losses arising from use of the site.</p>
             <h2>Contact</h2>

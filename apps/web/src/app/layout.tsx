@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     template: "%s — WHYTRL",
   },
   description:
-    "WHYTRL (Why Technology And Research Labs) is a technology and research company building websites, software and digital products — including Cyberlocked, FIDARAR AI and FIDARAR Business. Ask কেন, build কীভাবে. Email officialwhytrl@gmail.com, WhatsApp 01595-163116.",
+    "WHYTRL (Why Technology And Research Labs) is a technology and research company building websites, software and digital products — including Cyberlocked, FIDARAR AI, FIDARAR Business and WHYTRL Code. Ask কেন, build কীভাবে. Email officialwhytrl@gmail.com, WhatsApp 01595-163116.",
   icons: { icon: "/assets/brand/whytrl-logo.jpg" },
   manifest: "/manifest.webmanifest",
   alternates: { canonical: "/", types: { "application/rss+xml": "/feed.xml" } },
