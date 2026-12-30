@@ -1,102 +1,365 @@
 "use client";
 
-import { useState } from "react";
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type KeyboardEvent,
+} from "react";
 import { t, type Lang } from "@/lib/i18n";
+import { useLang } from "@/lib/language";
+import { NAV_GROUPS, searchSite, type SearchEntry } from "@/lib/site-nav";
 
-const NAV = [
-  { href: "#about", en: "About", bn: "সম্পর্কে" },
-  { href: "#lab", en: "How We Work", bn: "পদ্ধতি" },
-  { href: "#team", en: "Team", bn: "টিম" },
-  { href: "#work", en: "Work", bn: "কাজ" },
-  { href: "#services", en: "Services", bn: "সেবা" },
-  { href: "#courses", en: "Courses", bn: "কোর্স" },
-  { href: "#contact", en: "Contact", bn: "যোগাযোগ" },
-] as const;
+type Theme = "light" | "dark";
+
+function useTheme() {
+  const [theme, setTheme] = useState<Theme>("light");
+  useEffect(() => {
+    const current = document.documentElement.dataset.theme;
+    if (current === "dark" || current === "light") setTheme(current);
+  }, []);
+  const toggle = useCallback(() => {
+    setTheme((prev) => {
+      const next: Theme = prev === "dark" ? "light" : "dark";
+      document.documentElement.dataset.theme = next;
+      try {
+        window.localStorage.setItem("whytrl-theme", next);
+      } catch {
+        // ignore
+      }
+      return next;
+    });
+  }, []);
+  return { theme, toggle };
+}
 
 /**
- * Sticky site header. The EN / বাংলা toggle segments are exactly equal
- * size (54x36px in globals.css) in both states — only the dark pill moves.
+ * Global header, big-company pattern: logo · primary nav with mega
+ * menus (one-line descriptions) · search with suggestions · EN/বাংলা
+ * toggle (segments exactly 54x36px, only the dark pill moves) · theme
+ * toggle · sign in · CTA. Sticky, skip-to-content, Esc closes menus.
  */
 export function SiteHeader({
-  lang,
+  lang: langProp,
   onLangChange,
 }: {
-  lang: Lang;
-  onLangChange: (lang: Lang) => void;
-}) {
+  lang?: Lang;
+  onLangChange?: (lang: Lang) => void;
+} = {}) {
+  const ctx = useLang();
+  const lang = langProp ?? ctx.lang;
+  const setLang = onLangChange ?? ctx.setLang;
+  const pathname = usePathname();
+  const router = useRouter();
+  const { theme, toggle: toggleTheme } = useTheme();
+
   const [menuOpen, setMenuOpen] = useState(false);
+  const [openGroup, setOpenGroup] = useState<string | null>(null);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [query, setQuery] = useState("");
+  const [results, setResults] = useState<SearchEntry[]>([]);
+  const [activeIdx, setActiveIdx] = useState(-1);
+  const searchInputRef = useRef<HTMLInputElement>(null);
+  const headerRef = useRef<HTMLElement>(null);
+
+  const closeAll = useCallback(() => {
+    setOpenGroup(null);
+    setSearchOpen(false);
+    setMenuOpen(false);
+  }, []);
+
+  useEffect(() => {
+    closeAll();
+  }, [pathname, closeAll]);
+
+  useEffect(() => {
+    if (searchOpen) searchInputRef.current?.focus();
+  }, [searchOpen]);
+
+  useEffect(() => {
+    setResults(searchSite(query, 8));
+    setActiveIdx(-1);
+  }, [query]);
+
+  useEffect(() => {
+    const onDocClick = (e: MouseEvent) => {
+      if (headerRef.current && !headerRef.current.contains(e.target as Node)) {
+        setOpenGroup(null);
+        setSearchOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", onDocClick);
+    return () => document.removeEventListener("mousedown", onDocClick);
+  }, []);
+
+  const onSearchKey = (e: KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      setActiveIdx((i) => Math.min(i + 1, results.length - 1));
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      setActiveIdx((i) => Math.max(i - 1, -1));
+    } else if (e.key === "Enter") {
+      e.preventDefault();
+      const target = results[activeIdx];
+      if (target) {
+        router.push(target.href);
+        closeAll();
+      } else if (query.trim()) {
+        router.push(`/search?q=${encodeURIComponent(query.trim())}`);
+        closeAll();
+      }
+    }
+  };
+
+  const kindLabel = (kind: SearchEntry["kind"]) =>
+    t(
+      lang,
+      { page: "Page", product: "Product", service: "Service", course: "Course" }[kind],
+      { page: "পেজ", product: "প্রোডাক্ট", service: "সেবা", course: "কোর্স" }[kind],
+    );
 
   return (
-    <header>
-      <div className="wrap nav">
-        <a className="brand" href="#home" aria-label="WHYTRL home">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/assets/brand/whytrl-logo.jpg"
-            alt="WHYTRL logo — interlocking blue and silver W"
-          />
-          <span>
-            <span className="bname">WHYTRL</span>
-            <span className="bsub">Why Technology And Research Labs</span>
-          </span>
-        </a>
+    <>
+      <a className="skip-link" href="#main-content">
+        {t(lang, "Skip to content", "মূল বিষয়ে যান")}
+      </a>
+      <header
+        ref={headerRef}
+        onKeyDown={(e) => {
+          if (e.key === "Escape") closeAll();
+        }}
+      >
+        <div className="wrap nav">
+          <Link className="brand" href="/" aria-label="WHYTRL home">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/assets/brand/whytrl-logo.jpg"
+              alt="WHYTRL logo — interlocking blue and silver W"
+            />
+            <span>
+              <span className="bname">WHYTRL</span>
+              <span className="bsub">Why Technology And Research Labs</span>
+            </span>
+          </Link>
 
-        <nav className="links" aria-label="Main">
-          {NAV.map((item) => (
-            <a key={item.href} href={item.href}>
-              {t(lang, item.en, item.bn)}
-            </a>
-          ))}
-        </nav>
+          <nav className="links mega-nav" aria-label="Main">
+            {NAV_GROUPS.map((group) => (
+              <div
+                key={group.id}
+                className="mega-item"
+                onMouseEnter={() => setOpenGroup(group.id)}
+                onMouseLeave={() => setOpenGroup(null)}
+              >
+                <button
+                  type="button"
+                  className="mega-btn"
+                  aria-haspopup="true"
+                  aria-expanded={openGroup === group.id}
+                  onClick={() =>
+                    setOpenGroup(openGroup === group.id ? null : group.id)
+                  }
+                >
+                  {t(lang, group.en, group.bn)}
+                  <span aria-hidden="true" className="mega-caret">▾</span>
+                </button>
+                {openGroup === group.id && (
+                  <div className="mega-panel" role="menu">
+                    {group.links.map((link) => (
+                      <Link
+                        key={link.href + link.en}
+                        href={link.href}
+                        role="menuitem"
+                        className="mega-link"
+                        onClick={() => setOpenGroup(null)}
+                      >
+                        <strong>{t(lang, link.en, link.bn)}</strong>
+                        {(link.descEn || link.descBn) && (
+                          <small>{t(lang, link.descEn ?? "", link.descBn ?? "")}</small>
+                        )}
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </div>
+            ))}
+            <Link href="/courses" className="mega-plain">
+              {t(lang, "Courses", "কোর্স")}
+            </Link>
+          </nav>
 
-        <div className="lang" role="group" aria-label="Language">
-          <button
-            type="button"
-            className={lang === "en" ? "on" : undefined}
-            aria-pressed={lang === "en"}
-            onClick={() => onLangChange("en")}
-          >
-            EN
-          </button>
-          <button
-            type="button"
-            className={lang === "bn" ? "on" : undefined}
-            aria-pressed={lang === "bn"}
-            onClick={() => onLangChange("bn")}
-          >
-            বাংলা
-          </button>
+          <div className="header-actions">
+            <button
+              type="button"
+              className="icon-btn"
+              aria-label={t(lang, "Search WHYTRL", "WHYTRL-এ খুঁজুন")}
+              aria-expanded={searchOpen}
+              onClick={() => {
+                setSearchOpen((o) => !o);
+                setOpenGroup(null);
+              }}
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <path d="m20 20-3.8-3.8" />
+              </svg>
+            </button>
+
+            <button
+              type="button"
+              className="icon-btn"
+              aria-label={
+                theme === "dark"
+                  ? t(lang, "Switch to light mode", "লাইট মোডে যান")
+                  : t(lang, "Switch to dark mode", "ডার্ক মোডে যান")
+              }
+              aria-pressed={theme === "dark"}
+              onClick={toggleTheme}
+            >
+              {theme === "dark" ? (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                  <circle cx="12" cy="12" r="4" />
+                  <path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+                </svg>
+              ) : (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                  <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />
+                </svg>
+              )}
+            </button>
+
+            <div className="lang" role="group" aria-label="Language">
+              <button
+                type="button"
+                className={lang === "en" ? "on" : undefined}
+                aria-pressed={lang === "en"}
+                onClick={() => setLang("en")}
+              >
+                EN
+              </button>
+              <button
+                type="button"
+                className={lang === "bn" ? "on" : undefined}
+                aria-pressed={lang === "bn"}
+                onClick={() => setLang("bn")}
+              >
+                বাংলা
+              </button>
+            </div>
+
+            <Link className="btn small nav-cta nav-signin" href="/login">
+              {t(lang, "Sign in", "সাইন ইন")}
+            </Link>
+            <Link className="btn blue small nav-cta" href="/contact">
+              {t(lang, "Start a Project", "প্রজেক্ট শুরু করুন")}
+            </Link>
+
+            <button
+              type="button"
+              className="burger"
+              aria-label={menuOpen ? "Close menu" : "Open menu"}
+              aria-expanded={menuOpen}
+              onClick={() => setMenuOpen((open) => !open)}
+            >
+              ☰
+            </button>
+          </div>
         </div>
 
-        <a className="btn blue small nav-cta" href="#contact">
-          {t(lang, "Start a Project", "প্রজেক্ট শুরু করুন")}
-        </a>
-        <a className="btn small nav-cta" href="/login">
-          {t(lang, "Log in", "লগইন")}
-        </a>
+        {searchOpen && (
+          <div className="search-bar">
+            <div className="wrap">
+              <div className="search-box" role="search">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7" />
+                  <path d="m20 20-3.8-3.8" />
+                </svg>
+                <input
+                  ref={searchInputRef}
+                  type="search"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  onKeyDown={onSearchKey}
+                  placeholder={t(
+                    lang,
+                    "Search products, services, courses…",
+                    "প্রোডাক্ট, সেবা, কোর্স খুঁজুন…",
+                  )}
+                  aria-label={t(lang, "Search WHYTRL", "WHYTRL-এ খুঁজুন")}
+                  aria-expanded={results.length > 0}
+                  role="combobox"
+                  aria-controls="search-suggestions"
+                  aria-activedescendant={
+                    activeIdx >= 0 ? `search-opt-${activeIdx}` : undefined
+                  }
+                />
+                <button
+                  type="button"
+                  className="search-close"
+                  aria-label={t(lang, "Close search", "খোঁজা বন্ধ করুন")}
+                  onClick={() => setSearchOpen(false)}
+                >
+                  ✕
+                </button>
+              </div>
+              {query.trim() && (
+                <ul className="search-results" id="search-suggestions" role="listbox">
+                  {results.length === 0 && (
+                    <li className="search-empty">
+                      {t(lang, "No matches. Press Enter to search anyway.", "কিছু পাওয়া যায়নি। তবু খুঁজতে Enter চাপুন।")}
+                    </li>
+                  )}
+                  {results.map((r, i) => (
+                    <li key={r.href + r.title} role="option" id={`search-opt-${i}`} aria-selected={i === activeIdx}>
+                      <Link
+                        href={r.href}
+                        className={i === activeIdx ? "active" : undefined}
+                        onClick={closeAll}
+                      >
+                        <span className="search-kind">{kindLabel(r.kind)}</span>
+                        <strong>{t(lang, r.title, r.titleBn)}</strong>
+                        <small>{t(lang, r.desc, r.descBn)}</small>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </div>
+        )}
 
-        <button
-          type="button"
-          className="burger"
-          aria-label={menuOpen ? "Close menu" : "Open menu"}
-          aria-expanded={menuOpen}
-          onClick={() => setMenuOpen((open) => !open)}
-        >
-          ☰
-        </button>
-      </div>
-
-      <div className={`mobile-menu${menuOpen ? " open" : ""}`}>
-        {NAV.map((item) => (
-          <a key={item.href} href={item.href} onClick={() => setMenuOpen(false)}>
-            {t(lang, item.en, item.bn)}
-          </a>
-        ))}
-        <a href="/login" onClick={() => setMenuOpen(false)}>
-          {t(lang, "Log in", "লগইন")}
-        </a>
-      </div>
-    </header>
+        <div className={`mobile-menu${menuOpen ? " open" : ""}`}>
+          {NAV_GROUPS.map((group) => (
+            <div key={group.id} className="mobile-group">
+              <p className="mobile-group-title">{t(lang, group.en, group.bn)}</p>
+              {group.links.map((link) => (
+                <Link key={link.href + link.en} href={link.href} onClick={() => setMenuOpen(false)}>
+                  {t(lang, link.en, link.bn)}
+                </Link>
+              ))}
+            </div>
+          ))}
+          <div className="mobile-group">
+            <p className="mobile-group-title">{t(lang, "More", "আরও")}</p>
+            <Link href="/courses" onClick={() => setMenuOpen(false)}>
+              {t(lang, "Our Courses", "আমাদের কোর্সসমূহ")}
+            </Link>
+            <Link href="/search" onClick={() => setMenuOpen(false)}>
+              {t(lang, "Search", "খুঁজুন")}
+            </Link>
+            <Link href="/login" onClick={() => setMenuOpen(false)}>
+              {t(lang, "Sign in", "সাইন ইন")}
+            </Link>
+            <Link href="/contact" onClick={() => setMenuOpen(false)}>
+              {t(lang, "Start a Project", "প্রজেক্ট শুরু করুন")}
+            </Link>
+          </div>
+        </div>
+      </header>
+    </>
   );
 }
 

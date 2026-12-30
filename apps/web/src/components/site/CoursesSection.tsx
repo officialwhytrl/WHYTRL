@@ -63,6 +63,11 @@ export function CoursesSection({
             )}
           </p>
         </div>
+        <p style={{ margin: "0 0 22px" }}>
+          <a className="btn small" href="/courses">
+            {t(lang, "Open the full course catalogue →", "সম্পূর্ণ কোর্স ক্যাটালগ খুলুন →")}
+          </a>
+        </p>
 
         <div className="course-tools">
           <div className="course-search">

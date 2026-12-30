@@ -1,0 +1,233 @@
+import type { Lang } from "./i18n";
+import { products } from "@/data/products";
+import { services } from "@/data/services";
+import { courses } from "@/data/courses";
+
+export interface NavLink {
+  href: string;
+  en: string;
+  bn: string;
+  descEn?: string;
+  descBn?: string;
+}
+
+export interface NavGroup {
+  id: string;
+  en: string;
+  bn: string;
+  href?: string;
+  links: NavLink[];
+}
+
+/**
+ * Primary navigation, big-company style: about five top items, with
+ * mega-menu groups whose links each carry a one-line description
+ * (Microsoft pattern), keeping every product/support page within
+ * two clicks (Apple pattern).
+ */
+export const NAV_GROUPS: NavGroup[] = [
+  {
+    id: "products",
+    en: "Products",
+    bn: "প্রোডাক্ট",
+    href: "/products",
+    links: [
+      ...products.map((p) => ({
+        href: `/products/${p.slug}`,
+        en: p.name,
+        bn: p.name,
+        descEn: p.en.tagline,
+        descBn: p.bn.tagline,
+      })),
+      {
+        href: "/products",
+        en: "All products",
+        bn: "সব প্রোডাক্ট",
+        descEn: "The WHYTRL product family at a glance",
+        descBn: "এক নজরে WHYTRL প্রোডাক্ট পরিবার",
+      },
+    ],
+  },
+  {
+    id: "services",
+    en: "Services",
+    bn: "সেবা",
+    href: "/services",
+    links: [
+      {
+        href: "/services",
+        en: "All services",
+        bn: "সব সেবা",
+        descEn: "Websites, software, design and research",
+        descBn: "ওয়েবসাইট, সফটওয়্যার, ডিজাইন ও গবেষণা",
+      },
+      {
+        href: "/courses",
+        en: "Our Courses",
+        bn: "আমাদের কোর্সসমূহ",
+        descEn: "146 subjects, from languages to design",
+        descBn: "১৪৬টি বিষয়, ভাষা থেকে ডিজাইন পর্যন্ত",
+      },
+      {
+        href: "/contact",
+        en: "Start a project",
+        bn: "প্রজেক্ট শুরু করুন",
+        descEn: "Tell us your কেন — we reply with a plan",
+        descBn: "আপনার কেন জানান — পরিকল্পনা নিয়ে উত্তর দেব",
+      },
+    ],
+  },
+  {
+    id: "company",
+    en: "Company",
+    bn: "কোম্পানি",
+    href: "/company",
+    links: [
+      {
+        href: "/company",
+        en: "About WHYTRL",
+        bn: "WHYTRL সম্পর্কে",
+        descEn: "Mission, vision and the কেন / কীভাবে philosophy",
+        descBn: "মিশন, ভিশন ও কেন / কীভাবে দর্শন",
+      },
+      {
+        href: "/company/team",
+        en: "Team",
+        bn: "টিম",
+        descEn: "The people behind WHYTRL",
+        descBn: "WHYTRL-এর পেছনের মানুষেরা",
+      },
+      {
+        href: "/company/careers",
+        en: "Careers",
+        bn: "ক্যারিয়ার",
+        descEn: "Work with the lab",
+        descBn: "ল্যাবের সাথে কাজ করুন",
+      },
+      {
+        href: "/company/newsroom",
+        en: "Newsroom",
+        bn: "নিউজরুম",
+        descEn: "Announcements from WHYTRL",
+        descBn: "WHYTRL-এর ঘোষণা",
+      },
+    ],
+  },
+  {
+    id: "resources",
+    en: "Resources",
+    bn: "রিসোর্স",
+    links: [
+      {
+        href: "/support",
+        en: "Support",
+        bn: "সাপোর্ট",
+        descEn: "Answers and ways to reach us",
+        descBn: "উত্তর ও যোগাযোগের উপায়",
+      },
+      {
+        href: "/security",
+        en: "Security",
+        bn: "নিরাপত্তা",
+        descEn: "How we protect accounts and data",
+        descBn: "অ্যাকাউন্ট ও ডেটা কীভাবে রক্ষা করি",
+      },
+      {
+        href: "/developers",
+        en: "Developers",
+        bn: "ডেভেলপার",
+        descEn: "Platform, architecture and GitHub",
+        descBn: "প্ল্যাটফর্ম, আর্কিটেকচার ও GitHub",
+      },
+      {
+        href: "/contact",
+        en: "Contact",
+        bn: "যোগাযোগ",
+        descEn: "Email, WhatsApp and the project brief",
+        descBn: "ইমেইল, WhatsApp ও প্রজেক্ট ব্রিফ",
+      },
+    ],
+  },
+];
+
+export interface SearchEntry {
+  title: string;
+  titleBn: string;
+  href: string;
+  kind: "page" | "product" | "service" | "course";
+  desc: string;
+  descBn: string;
+  keywords: string;
+}
+
+const PAGE_ENTRIES: SearchEntry[] = [
+  { title: "Home", titleBn: "হোম", href: "/", kind: "page", desc: "WHYTRL — Ask কেন, build কীভাবে", descBn: "WHYTRL — আগে কেন, তারপর কীভাবে", keywords: "whytrl home main" },
+  { title: "Products", titleBn: "প্রোডাক্ট", href: "/products", kind: "page", desc: "The WHYTRL product family", descBn: "WHYTRL প্রোডাক্ট পরিবার", keywords: "products ecosystem family" },
+  { title: "Services", titleBn: "সেবা", href: "/services", kind: "page", desc: "Websites, software, design, research", descBn: "ওয়েবসাইট, সফটওয়্যার, ডিজাইন, গবেষণা", keywords: "services website software design marketing" },
+  { title: "Our Courses", titleBn: "আমাদের কোর্সসমূহ", href: "/courses", kind: "page", desc: "146 course subjects", descBn: "১৪৬টি কোর্স বিষয়", keywords: "courses learn programming languages" },
+  { title: "About WHYTRL", titleBn: "WHYTRL সম্পর্কে", href: "/company", kind: "page", desc: "Mission, vision, philosophy", descBn: "মিশন, ভিশন, দর্শন", keywords: "about company mission vision philosophy" },
+  { title: "Team", titleBn: "টিম", href: "/company/team", kind: "page", desc: "The people behind WHYTRL", descBn: "WHYTRL-এর পেছনের মানুষেরা", keywords: "team people leadership founder" },
+  { title: "Careers", titleBn: "ক্যারিয়ার", href: "/company/careers", kind: "page", desc: "Work with WHYTRL", descBn: "WHYTRL-এর সাথে কাজ করুন", keywords: "careers jobs work join" },
+  { title: "Newsroom", titleBn: "নিউজরুম", href: "/company/newsroom", kind: "page", desc: "WHYTRL announcements", descBn: "WHYTRL-এর ঘোষণা", keywords: "news newsroom announcements blog" },
+  { title: "Support", titleBn: "সাপোর্ট", href: "/support", kind: "page", desc: "FAQ and help routes", descBn: "সাধারণ প্রশ্ন ও সাহায্য", keywords: "support help faq questions" },
+  { title: "Contact", titleBn: "যোগাযোগ", href: "/contact", kind: "page", desc: "Email, WhatsApp, project brief", descBn: "ইমেইল, WhatsApp, প্রজেক্ট ব্রিফ", keywords: "contact email whatsapp phone project" },
+  { title: "Security", titleBn: "নিরাপত্তা", href: "/security", kind: "page", desc: "How WHYTRL protects accounts and data", descBn: "WHYTRL কীভাবে অ্যাকাউন্ট ও ডেটা রক্ষা করে", keywords: "security privacy login turnstile bot protection" },
+  { title: "Developers", titleBn: "ডেভেলপার", href: "/developers", kind: "page", desc: "Platform architecture and GitHub", descBn: "প্ল্যাটফর্ম আর্কিটেকচার ও GitHub", keywords: "developers github platform architecture api" },
+  { title: "Privacy Policy", titleBn: "গোপনীয়তা নীতি", href: "/privacy", kind: "page", desc: "What data we collect and why", descBn: "কী ডেটা সংগ্রহ করি ও কেন", keywords: "privacy policy data cookies" },
+  { title: "Terms of Use", titleBn: "ব্যবহারের শর্ত", href: "/terms", kind: "page", desc: "Terms for using WHYTRL services", descBn: "WHYTRL সেবা ব্যবহারের শর্ত", keywords: "terms legal conditions" },
+  { title: "Log in", titleBn: "লগইন", href: "/login", kind: "page", desc: "Sign in with Google or Microsoft", descBn: "Google বা Microsoft দিয়ে সাইন ইন", keywords: "login sign in account google microsoft" },
+];
+
+/** Client-side search index: pages + products + services + 146 courses. */
+export const SEARCH_INDEX: SearchEntry[] = [
+  ...PAGE_ENTRIES,
+  ...products.map((p) => ({
+    title: p.name,
+    titleBn: p.name,
+    href: `/products/${p.slug}`,
+    kind: "product" as const,
+    desc: p.en.tagline,
+    descBn: p.bn.tagline,
+    keywords: `${p.name} ${p.en.tagline}`.toLowerCase(),
+  })),
+  ...services.map((s) => ({
+    title: s.en.t,
+    titleBn: s.bn.t,
+    href: "/services",
+    kind: "service" as const,
+    desc: s.en.x,
+    descBn: s.bn.x,
+    keywords: `${s.en.t} ${s.brief}`.toLowerCase(),
+  })),
+  ...courses.map((c) => ({
+    title: `${c.name} course`,
+    titleBn: `${c.name} কোর্স`,
+    href: "/courses",
+    kind: "course" as const,
+    desc: `Ask about the ${c.name} course`,
+    descBn: `${c.name} কোর্স সম্পর্কে জানুন`,
+    keywords: `${c.name} course ${c.category}`.toLowerCase(),
+  })),
+];
+
+export function searchSite(query: string, limit = 8): SearchEntry[] {
+  const q = query.trim().toLowerCase();
+  if (!q) return [];
+  const scored = SEARCH_INDEX.map((entry) => {
+    const title = entry.title.toLowerCase();
+    let score = 0;
+    if (title === q) score += 100;
+    else if (title.startsWith(q)) score += 60;
+    else if (title.includes(q)) score += 40;
+    if (entry.keywords.includes(q)) score += 20;
+    if (entry.desc.toLowerCase().includes(q)) score += 10;
+    if (entry.titleBn.includes(query.trim())) score += 40;
+    return { entry, score };
+  }).filter((s) => s.score > 0);
+  scored.sort((a, b) => b.score - a.score);
+  return scored.slice(0, limit).map((s) => s.entry);
+}
+
+export function navLabel(lang: Lang, en: string, bn: string): string {
+  return lang === "bn" ? bn : en;
+}

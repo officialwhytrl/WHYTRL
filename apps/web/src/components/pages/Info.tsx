@@ -1,0 +1,538 @@
+"use client";
+
+import Link from "next/link";
+import { useRouter, useSearchParams } from "next/navigation";
+import { Suspense, useEffect, useMemo, useState } from "react";
+import { t } from "@/lib/i18n";
+import { useLang } from "@/lib/language";
+import { services } from "@/data/services";
+import { faqs } from "@/data/faqs";
+import { searchSite } from "@/lib/site-nav";
+import { CtaBand, PageShell } from "@/components/site/PageShell";
+import { CoursesSection } from "@/components/site/CoursesSection";
+import {
+  ContactSection,
+  type EnquiryPrefill,
+} from "@/components/site/ContactSection";
+
+export function ServicesPage() {
+  const { lang } = useLang();
+  return (
+    <PageShell
+      trail={[{ en: "Services", bn: "সেবা" }]}
+      kickerEn="Services"
+      kickerBn="সেবা"
+      titleEn="What we can build for you"
+      titleBn="আপনার জন্য যা বানাতে পারি"
+      leadEn="Websites, software, design, marketing and research — every engagement starts with কেন and a prototype you can click."
+      leadBn="ওয়েবসাইট, সফটওয়্যার, ডিজাইন, মার্কেটিং ও গবেষণা — প্রতিটি কাজ শুরু হয় কেন দিয়ে এবং ক্লিক করা যায় এমন প্রোটোটাইপ দিয়ে।"
+    >
+      <div className="card-grid">
+        {services.map((s) => {
+          const copy = lang === "bn" ? s.bn : s.en;
+          return (
+            <article key={s.brief} className="info-card">
+              <h3>{copy.t}</h3>
+              <p>{copy.x}</p>
+              <p style={{ marginTop: 10 }}>{copy.m}</p>
+              <Link className="card-link" href="/contact">
+                {t(lang, "Start with this →", "এটা দিয়ে শুরু করুন →")}
+              </Link>
+            </article>
+          );
+        })}
+      </div>
+      <CtaBand
+        titleEn="Tell us your কেন"
+        titleBn="আপনার কেন জানান"
+        bodyEn="Scope and price are agreed before we start — no surprise bills. Message us and we reply with a clear plan."
+        bodyBn="শুরু করার আগেই কাজের পরিধি ও দাম ঠিক করা হয় — হঠাৎ বাড়তি বিল নয়। মেসেজ করুন, স্পষ্ট পরিকল্পনা নিয়ে উত্তর দেব।"
+      />
+    </PageShell>
+  );
+}
+
+export function CoursesPage() {
+  const { lang } = useLang();
+  const router = useRouter();
+  return (
+    <PageShell
+      trail={[{ en: "Our Courses", bn: "আমাদের কোর্সসমূহ" }]}
+      kickerEn="Learn with WHYTRL"
+      kickerBn="WHYTRL-এর সাথে শিখুন"
+      titleEn="Our Courses"
+      titleBn="আমাদের কোর্সসমূহ"
+      leadEn="146 subjects — programming languages, frameworks, tools, data, AI and design. Search, filter, and tap any course to ask us about it."
+      leadBn="১৪৬টি বিষয় — প্রোগ্রামিং ভাষা, ফ্রেমওয়ার্ক, টুল, ডেটা, AI ও ডিজাইন। খুঁজুন, বাছুন, আর যেকোনো কোর্সে ট্যাপ করে আমাদের কাছে জানতে চান।"
+    >
+      <CoursesSection
+        lang={lang}
+        onAsk={(courseName) => {
+          try {
+            window.sessionStorage.setItem(
+              "whytrl-enquiry-prefill",
+              JSON.stringify({
+                type: "Course enquiry",
+                courseName,
+                message:
+                  lang === "bn"
+                    ? `আমি ${courseName} কোর্সটি সম্পর্কে জানতে চাই।`
+                    : `I would like to know about the ${courseName} course.`,
+                nonce: Date.now(),
+              } satisfies EnquiryPrefill),
+            );
+          } catch {
+            // ignore
+          }
+          router.push("/contact");
+        }}
+      />
+    </PageShell>
+  );
+}
+
+export function SupportPage() {
+  const { lang } = useLang();
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.en.q,
+      acceptedAnswer: { "@type": "Answer", text: f.en.a },
+    })),
+  };
+  return (
+    <PageShell
+      trail={[{ en: "Support", bn: "সাপোর্ট" }]}
+      kickerEn="Support"
+      kickerBn="সাপোর্ট"
+      titleEn="How can we help?"
+      titleBn="কীভাবে সাহায্য করতে পারি?"
+      leadEn="Answers to the questions people ask most — and direct routes to a human when you need one."
+      leadBn="সবচেয়ে বেশি জিজ্ঞেস করা প্রশ্নের উত্তর — আর দরকার হলে সরাসরি মানুষের কাছে পৌঁছানোর উপায়।"
+    >
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
+      <div className="card-grid" style={{ marginBottom: 48 }}>
+        <article className="info-card">
+          <h3>WhatsApp</h3>
+          <p>{t(lang, "Fastest route. Message us any time; we reply as soon as we can.", "সবচেয়ে দ্রুত উপায়। যেকোনো সময় মেসেজ করুন; যত দ্রুত পারি উত্তর দেব।")}</p>
+          <a className="card-link" href="https://wa.me/8801595163116" target="_blank" rel="noopener">
+            01595-163116 ↗
+          </a>
+        </article>
+        <article className="info-card">
+          <h3>{t(lang, "Email", "ইমেইল")}</h3>
+          <p>{t(lang, "For project briefs, partnerships and press.", "প্রজেক্ট ব্রিফ, পার্টনারশিপ ও প্রেসের জন্য।")}</p>
+          <a className="card-link" href="mailto:officialwhytrl@gmail.com">
+            officialwhytrl@gmail.com
+          </a>
+        </article>
+        <article className="info-card">
+          <h3>{t(lang, "Project brief", "প্রজেক্ট ব্রিফ")}</h3>
+          <p>{t(lang, "Prefer a form? The brief builder writes the message for you.", "ফর্ম পছন্দ? ব্রিফ বিল্ডার আপনার জন্য মেসেজ লিখে দেয়।")}</p>
+          <Link className="card-link" href="/contact">
+            {t(lang, "Open the brief builder →", "ব্রিফ বিল্ডার খুলুন →")}
+          </Link>
+        </article>
+      </div>
+      <section className="page-section" style={{ marginTop: 0 }}>
+        <h2>{t(lang, "Frequently asked questions", "সাধারণ প্রশ্ন")}</h2>
+        <div className="faq-list">
+          {faqs.map((f) => {
+            const copy = lang === "bn" ? f.bn : f.en;
+            return (
+              <details key={f.en.q} className="faq-item">
+                <summary>{copy.q}</summary>
+                <p>{copy.a}</p>
+              </details>
+            );
+          })}
+        </div>
+      </section>
+    </PageShell>
+  );
+}
+
+export function ContactPage({
+  turnstileSiteKey,
+}: {
+  turnstileSiteKey: string | undefined;
+}) {
+  const { lang } = useLang();
+  const [prefill, setPrefill] = useState<EnquiryPrefill | null>(null);
+
+  useEffect(() => {
+    try {
+      const raw = window.sessionStorage.getItem("whytrl-enquiry-prefill");
+      if (raw) {
+        setPrefill(JSON.parse(raw) as EnquiryPrefill);
+        window.sessionStorage.removeItem("whytrl-enquiry-prefill");
+      }
+    } catch {
+      // ignore
+    }
+  }, []);
+
+  return (
+    <PageShell
+      trail={[{ en: "Contact", bn: "যোগাযোগ" }]}
+      kickerEn="Contact"
+      kickerBn="যোগাযোগ"
+      titleEn="Start with your কেন"
+      titleBn="আপনার কেন দিয়ে শুরু করুন"
+      leadEn="Email officialwhytrl@gmail.com, WhatsApp 01595-163116, or use the project brief builder below — it writes the message for you."
+      leadBn="officialwhytrl@gmail.com-এ ইমেইল করুন, WhatsApp-এ 01595-163116 নম্বরে মেসেজ করুন, অথবা নিচের প্রজেক্ট ব্রিফ বিল্ডার ব্যবহার করুন — এটি আপনার জন্য মেসেজ লিখে দেয়।"
+    >
+      <ContactSection
+        lang={lang}
+        prefill={prefill}
+        turnstileSiteKey={turnstileSiteKey}
+      />
+    </PageShell>
+  );
+}
+
+export function SecurityPage() {
+  const { lang } = useLang();
+  const items = [
+    {
+      en: { h: "Sign-in without passwords", p: "Accounts use Google or Microsoft sign-in (OAuth). WHYTRL never sees or stores your password — authentication happens with the provider you already trust." },
+      bn: { h: "পাসওয়ার্ড ছাড়া সাইন-ইন", p: "অ্যাকাউন্টে Google বা Microsoft সাইন-ইন (OAuth) ব্যবহার হয়। WHYTRL কখনো আপনার পাসওয়ার্ড দেখে না বা সংরক্ষণ করে না — যাচাই হয় আপনার বিশ্বস্ত প্রোভাইডারের কাছেই।" },
+    },
+    {
+      en: { h: "Human verification", p: "Cloudflare Turnstile checks that sign-in and enquiry submissions come from a person, not a bot — verified on our server, not just in the browser." },
+      bn: { h: "মানব যাচাই", p: "Cloudflare Turnstile যাচাই করে সাইন-ইন ও জিজ্ঞাসা জমা মানুষের কাছ থেকে আসছে, বটের কাছ থেকে নয় — যাচাই হয় আমাদের সার্ভারে, শুধু ব্রাউজারে নয়।" },
+    },
+    {
+      en: { h: "Role-based access", p: "The admin panel is protected by roles (user, admin, super-admin) checked on the server for every page and API — not merely hidden in the interface." },
+      bn: { h: "ভূমিকা-ভিত্তিক অ্যাক্সেস", p: "অ্যাডমিন প্যানেল ভূমিকা (ব্যবহারকারী, অ্যাডমিন, সুপার-অ্যাডমিন) দিয়ে সুরক্ষিত, যা প্রতিটি পেজ ও API-তে সার্ভারে যাচাই হয় — শুধু ইন্টারফেসে লুকানো নয়।" },
+    },
+    {
+      en: { h: "Rate limits & audit logs", p: "Sign-in and enquiry endpoints are rate-limited, and security-relevant events are logged so abuse can be seen and stopped. IP addresses in logs are hashed." },
+      bn: { h: "রেট লিমিট ও অডিট লগ", p: "সাইন-ইন ও জিজ্ঞাসার এন্ডপয়েন্টে রেট লিমিট আছে, এবং নিরাপত্তা-সংক্রান্ত ঘটনা লগ করা হয় যাতে অপব্যবহার দেখা ও থামানো যায়। লগে IP ঠিকানা হ্যাশ করা থাকে।" },
+    },
+    {
+      en: { h: "Secure sessions & headers", p: "Sessions use secure, HttpOnly cookies. Pages ship with a content security policy and modern security headers that limit what browsers will load and embed." },
+      bn: { h: "নিরাপদ সেশন ও হেডার", p: "সেশনে নিরাপদ HttpOnly কুকি ব্যবহার হয়। পেজে কনটেন্ট সিকিউরিটি পলিসি ও আধুনিক সিকিউরিটি হেডার থাকে, যা ব্রাউজার কী লোড ও এমবেড করতে পারবে তা সীমিত করে।" },
+    },
+    {
+      en: { h: "Cyberlocked", p: "Security is also a product at WHYTRL: Cyberlocked, our advanced security system platform, applies the same কেন-first research to protecting accounts, data and systems." },
+      bn: { h: "Cyberlocked", p: "WHYTRL-এ নিরাপত্তা একটি প্রোডাক্টও: Cyberlocked, আমাদের অ্যাডভান্সড সিকিউরিটি সিস্টেম প্ল্যাটফর্ম, অ্যাকাউন্ট, ডেটা ও সিস্টেম রক্ষায় একই কেন-প্রথম গবেষণা প্রয়োগ করে।" },
+    },
+  ];
+  return (
+    <PageShell
+      trail={[{ en: "Security", bn: "নিরাপত্তা" }]}
+      kickerEn="Security"
+      kickerBn="নিরাপত্তা"
+      titleEn="How WHYTRL protects you"
+      titleBn="WHYTRL কীভাবে আপনাকে রক্ষা করে"
+      leadEn="The protections described here are implemented in this platform's code — not aspirations. Ask কেন an attack works, then engineer কীভাবে to stop it."
+      leadBn="এখানে বর্ণিত সুরক্ষাগুলো এই প্ল্যাটফর্মের কোডেই বাস্তবায়িত — শুধু আশা নয়। আক্রমণ কেন কাজ করে জিজ্ঞেস করুন, তারপর কীভাবে থামাতে হয় তা তৈরি করুন।"
+    >
+      <div className="card-grid">
+        {items.map((item) => {
+          const copy = lang === "bn" ? item.bn : item.en;
+          return (
+            <article key={item.en.h} className="info-card">
+              <h3>{copy.h}</h3>
+              <p>{copy.p}</p>
+            </article>
+          );
+        })}
+      </div>
+      <section className="page-section">
+        <h2>{t(lang, "Report a security concern", "নিরাপত্তা উদ্বেগ জানান")}</h2>
+        <p>
+          {t(
+            lang,
+            "Found something that looks wrong? Email officialwhytrl@gmail.com with what you observed. Please do not access other people's data while investigating — tell us, and we will fix it.",
+            "কিছু ভুল মনে হচ্ছে? যা দেখেছেন তা officialwhytrl@gmail.com-এ ইমেইল করুন। অনুসন্ধানের সময় অন্যের ডেটায় প্রবেশ করবেন না — আমাদের জানান, আমরা ঠিক করব।",
+          )}
+        </p>
+      </section>
+    </PageShell>
+  );
+}
+
+export function DevelopersPage() {
+  const { lang } = useLang();
+  return (
+    <PageShell
+      trail={[{ en: "Developers", bn: "ডেভেলপার" }]}
+      kickerEn="Developers"
+      kickerBn="ডেভেলপার"
+      titleEn="Build with WHYTRL"
+      titleBn="WHYTRL-এর সাথে বানান"
+      leadEn="How this platform is engineered, where the code lives, and how to work with the lab. No vapourware APIs — what is here is real."
+      leadBn="এই প্ল্যাটফর্ম কীভাবে তৈরি, কোড কোথায় থাকে, আর ল্যাবের সাথে কীভাবে কাজ করবেন। ভুয়া API নয় — যা আছে তা বাস্তব।"
+    >
+      <div className="card-grid">
+        <article className="info-card">
+          <h3>GitHub</h3>
+          <p>
+            {t(
+              lang,
+              "The WHYTRL platform codebase lives in the open at github.com/officialwhytrl/WHYTRL — the same code that powers this site.",
+              "WHYTRL প্ল্যাটফর্মের কোডবেস খোলা আছে github.com/officialwhytrl/WHYTRL-এ — এই সাইট চালানো একই কোড।",
+            )}
+          </p>
+          <a className="card-link" href="https://github.com/officialwhytrl/WHYTRL" target="_blank" rel="noopener">
+            github.com/officialwhytrl/WHYTRL ↗
+          </a>
+        </article>
+        <article className="info-card">
+          <h3>{t(lang, "Architecture", "আর্কিটেকচার")}</h3>
+          <p>
+            {t(
+              lang,
+              "A TypeScript monorepo: Next.js (App Router) for the site, admin panel and APIs; Auth.js with Google and Microsoft providers; Prisma over PostgreSQL; Cloudflare Turnstile verified server-side. Deployable on Vercel or Render.",
+              "একটি TypeScript মনোরেপো: সাইট, অ্যাডমিন প্যানেল ও API-র জন্য Next.js (App Router); Google ও Microsoft প্রোভাইডারসহ Auth.js; PostgreSQL-এর ওপর Prisma; সার্ভারে যাচাই করা Cloudflare Turnstile। Vercel বা Render-এ deploy করা যায়।",
+            )}
+          </p>
+        </article>
+        <article className="info-card">
+          <h3>{t(lang, "Security model", "নিরাপত্তা মডেল")}</h3>
+          <p>
+            {t(
+              lang,
+              "Role-based access checked server-side, rate limiting, audit logging, secure session cookies and a strict content security policy.",
+              "সার্ভারে যাচাই করা ভূমিকা-ভিত্তিক অ্যাক্সেস, রেট লিমিট, অডিট লগ, নিরাপদ সেশন কুকি ও কঠোর কনটেন্ট সিকিউরিটি পলিসি।",
+            )}
+          </p>
+          <Link className="card-link" href="/security">
+            {t(lang, "Read about security →", "নিরাপত্তা সম্পর্কে পড়ুন →")}
+          </Link>
+        </article>
+      </div>
+      <section className="page-section">
+        <h2>{t(lang, "APIs & documentation", "API ও ডকুমেন্টেশন")}</h2>
+        <p>
+          {t(
+            lang,
+            "WHYTRL does not offer a public API yet, so there are no API keys or developer docs to publish — and we will not pretend otherwise. When Cyberlocked, FIDARAR AI or FIDARAR Business open developer access, it will be announced here and in the newsroom.",
+            "WHYTRL এখনো পাবলিক API দেয় না, তাই প্রকাশ করার মতো API key বা ডেভেলপার ডক নেই — আর আমরা ভানও করব না। Cyberlocked, FIDARAR AI বা FIDARAR Business ডেভেলপার অ্যাক্সেস খুললে এখানে ও নিউজরুমে ঘোষণা হবে।",
+          )}
+        </p>
+      </section>
+      <CtaBand
+        titleEn="Want to build together?"
+        titleBn="একসাথে বানাতে চান?"
+        bodyEn="Partnerships, prototypes and research collaborations start with a conversation."
+        bodyBn="পার্টনারশিপ, প্রোটোটাইপ ও গবেষণা সহযোগিতা শুরু হয় একটি কথোপকথন দিয়ে।"
+      />
+    </PageShell>
+  );
+}
+
+export function PrivacyPage() {
+  const { lang } = useLang();
+  return (
+    <PageShell
+      trail={[{ en: "Privacy Policy", bn: "গোপনীয়তা নীতি" }]}
+      kickerEn="Legal"
+      kickerBn="আইনি"
+      titleEn="Privacy Policy"
+      titleBn="গোপনীয়তা নীতি"
+      leadEn="Plain language, matching what this platform actually does. Last updated December 2026."
+      leadBn="সহজ ভাষায়, এই প্ল্যাটফর্ম আসলে যা করে তার সাথে মিলিয়ে। সর্বশেষ হালনাগাদ ডিসেম্বর ২০২৬।"
+    >
+      <div className="prose">
+        {lang === "bn" ? (
+          <>
+            <h2>আমরা কী সংগ্রহ করি</h2>
+            <ul>
+              <li><strong>জিজ্ঞাসা (enquiry):</strong> প্রজেক্ট ব্রিফ ফর্মে আপনি যা দেন — নাম, ইমেইল, ফোন, প্রজেক্টের ধরন, সময় ও বার্তা — যাতে আমরা উত্তর দিতে পারি।</li>
+              <li><strong>অ্যাকাউন্ট:</strong> Google বা Microsoft দিয়ে সাইন ইন করলে, সেই প্রোভাইডার থেকে আপনার নাম, ইমেইল ও প্রোফাইল ছবি (থাকলে) পাই। আপনার পাসওয়ার্ড আমরা কখনো দেখি না।</li>
+              <li><strong>নিরাপত্তা লগ:</strong> সাইন-ইন ও জমার ঘটনা, হ্যাশ করা IP ঠিকানাসহ, অপব্যবহার শনাক্ত করতে।</li>
+              <li><strong>আপনার ডিভাইসে:</strong> ভাষা (EN/বাংলা) ও থিম (লাইট/ডার্ক) পছন্দ আপনার ব্রাউজারেই সংরক্ষিত থাকে।</li>
+            </ul>
+            <h2>কুকি</h2>
+            <p>আমরা শুধু প্রয়োজনীয় কুকি ব্যবহার করি: সাইন-ইন সেশন ও মানব যাচাইয়ের (Turnstile) জন্য। বিজ্ঞাপন বা ট্র্যাকিং কুকি ব্যবহার করি না, আর আপনার ডেটা বিক্রি করি না।</p>
+            <h2>তৃতীয় পক্ষ</h2>
+            <p>সাইন-ইনের জন্য Google ও Microsoft, মানব যাচাইয়ের জন্য Cloudflare Turnstile, এবং হোস্টিং/ডেটাবেস প্রোভাইডার আপনার ডেটা প্রক্রিয়া করতে পারে তাদের নিজস্ব নীতিমালা অনুযায়ী। WhatsApp বা ইমেইল বাটনে ক্লিক করলে সেই সেবার নিয়ম প্রযোজ্য হয়।</p>
+            <h2>আপনার অধিকার</h2>
+            <p>আপনার ডেটা দেখতে, ঠিক করতে বা মুছতে চাইলে officialwhytrl@gmail.com-এ লিখুন। আমরা যুক্তিসংগত সময়ে উত্তর দেব।</p>
+            <h2>যোগাযোগ</h2>
+            <p>WHYTRL — Why Technology And Research Labs, ঢাকা, বাংলাদেশ। ইমেইল: officialwhytrl@gmail.com · WhatsApp: 01595-163116।</p>
+          </>
+        ) : (
+          <>
+            <h2>What we collect</h2>
+            <ul>
+              <li><strong>Enquiries:</strong> what you submit in the project brief form — name, email, phone, project type, timeline and message — so we can reply.</li>
+              <li><strong>Accounts:</strong> when you sign in with Google or Microsoft, we receive your name, email and profile image (if any) from that provider. We never see your password.</li>
+              <li><strong>Security logs:</strong> sign-in and submission events, with hashed IP addresses, to detect abuse.</li>
+              <li><strong>On your device:</strong> your language (EN/বাংলা) and theme (light/dark) preferences are stored in your own browser.</li>
+            </ul>
+            <h2>Cookies</h2>
+            <p>We use only essential cookies: for your sign-in session and human verification (Turnstile). We do not use advertising or tracking cookies, and we do not sell your data.</p>
+            <h2>Third parties</h2>
+            <p>Google and Microsoft (sign-in), Cloudflare Turnstile (human verification), and our hosting/database providers may process your data under their own policies. If you use the WhatsApp or email buttons, those services&apos; terms apply.</p>
+            <h2>Your rights</h2>
+            <p>To see, correct or delete your data, write to officialwhytrl@gmail.com. We will respond within a reasonable time.</p>
+            <h2>Contact</h2>
+            <p>WHYTRL — Why Technology And Research Labs, Dhaka, Bangladesh. Email: officialwhytrl@gmail.com · WhatsApp: 01595-163116.</p>
+          </>
+        )}
+      </div>
+    </PageShell>
+  );
+}
+
+export function TermsPage() {
+  const { lang } = useLang();
+  return (
+    <PageShell
+      trail={[{ en: "Terms of Use", bn: "ব্যবহারের শর্ত" }]}
+      kickerEn="Legal"
+      kickerBn="আইনি"
+      titleEn="Terms of Use"
+      titleBn="ব্যবহারের শর্ত"
+      leadEn="The plain-language terms for using the WHYTRL website and services. Last updated December 2026."
+      leadBn="WHYTRL ওয়েবসাইট ও সেবা ব্যবহারের সহজ ভাষার শর্ত। সর্বশেষ হালনাগাদ ডিসেম্বর ২০২৬।"
+    >
+      <div className="prose">
+        {lang === "bn" ? (
+          <>
+            <h2>এই সাইট ব্যবহার</h2>
+            <p>এই ওয়েবসাইট ব্যবহার করে আপনি এই শর্তে সম্মত হচ্ছেন। সাইটের বিষয়বস্তু WHYTRL সম্পর্কে তথ্যের জন্য; প্রোডাক্টের অবস্থা, সেবা ও কোর্সের বিবরণ পরিবর্তন হতে পারে এবং চূড়ান্ত বিবরণ সবসময় লিখিত চুক্তিতেই থাকবে।</p>
+            <h2>সেবা ও প্রজেক্ট</h2>
+            <p>প্রতিটি প্রজেক্টের কাজের পরিধি, দাম ও সময় শুরু করার আগে লিখিতভাবে ঠিক করা হয়। এই সাইটে উল্লেখ করা কোনো কিছুই নিজে থেকে চুক্তি নয়।</p>
+            <h2>অ্যাকাউন্ট</h2>
+            <p>আপনার অ্যাকাউন্টের নিরাপত্তা আপনার দায়িত্ব। অপব্যবহার, স্প্যাম বা অন্যের ক্ষতি করার চেষ্টা হলে আমরা অ্যাক্সেস বন্ধ করতে পারি।</p>
+            <h2>মেধাস্বত্ব</h2>
+            <p>WHYTRL, Cyberlocked, FIDARAR AI ও FIDARAR Business-এর নাম ও লোগো WHYTRL-এর। কোর্স ক্যাটালগে দেখানো তৃতীয় পক্ষের লোগো তাদের নিজ নিজ মালিকের; তালিকাভুক্ত করা মানে সমর্থন বা পার্টনারশিপ নয়।</p>
+            <h2>দায় সীমাবদ্ধতা</h2>
+            <p>সাইটটি “যেমন আছে” ভিত্তিতে দেওয়া হয়। আইন যতটা অনুমতি দেয়, সাইট ব্যবহার থেকে উদ্ভূত পরোক্ষ ক্ষতির জন্য WHYTRL দায়ী নয়।</p>
+            <h2>যোগাযোগ</h2>
+            <p>প্রশ্ন থাকলে officialwhytrl@gmail.com-এ লিখুন বা WhatsApp-এ 01595-163116 নম্বরে মেসেজ করুন।</p>
+          </>
+        ) : (
+          <>
+            <h2>Using this site</h2>
+            <p>By using this website you agree to these terms. Site content is information about WHYTRL; product status, services and course details may change, and final details always live in a written agreement.</p>
+            <h2>Services and projects</h2>
+            <p>Every project&apos;s scope, price and timeline are agreed in writing before work starts. Nothing on this site is, by itself, a contract.</p>
+            <h2>Accounts</h2>
+            <p>You are responsible for your account&apos;s security. We may suspend access for abuse, spam or attempts to harm others.</p>
+            <h2>Intellectual property</h2>
+            <p>The WHYTRL, Cyberlocked, FIDARAR AI and FIDARAR Business names and logos belong to WHYTRL. Third-party logos in the course catalogue belong to their respective owners; listing does not imply endorsement or partnership.</p>
+            <h2>Limitation of liability</h2>
+            <p>The site is provided “as is”. To the extent the law allows, WHYTRL is not liable for indirect losses arising from use of the site.</p>
+            <h2>Contact</h2>
+            <p>Questions: officialwhytrl@gmail.com or WhatsApp 01595-163116.</p>
+          </>
+        )}
+      </div>
+    </PageShell>
+  );
+}
+
+function SearchInner() {
+  const { lang } = useLang();
+  const params = useSearchParams();
+  const [query, setQuery] = useState(params.get("q") ?? "");
+  const results = useMemo(() => searchSite(query, 30), [query]);
+
+  const kindLabel = (kind: string) =>
+    t(
+      lang,
+      { page: "Page", product: "Product", service: "Service", course: "Course" }[kind] ?? kind,
+      { page: "পেজ", product: "প্রোডাক্ট", service: "সেবা", course: "কোর্স" }[kind] ?? kind,
+    );
+
+  return (
+    <PageShell
+      trail={[{ en: "Search", bn: "খুঁজুন" }]}
+      kickerEn="Search"
+      kickerBn="খুঁজুন"
+      titleEn="Search WHYTRL"
+      titleBn="WHYTRL-এ খুঁজুন"
+      leadEn="Products, services, courses and pages — one search across the whole site."
+      leadBn="প্রোডাক্ট, সেবা, কোর্স ও পেজ — পুরো সাইট জুড়ে এক খোঁজা।"
+    >
+      <div className="search-page-box" role="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <path d="m20 20-3.8-3.8" />
+        </svg>
+        <input
+          type="search"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder={t(lang, "Try “Cyberlocked”, “website”, “Python”…", "চেষ্টা করুন “Cyberlocked”, “ওয়েবসাইট”, “Python”…")}
+          aria-label={t(lang, "Search WHYTRL", "WHYTRL-এ খুঁজুন")}
+          autoFocus
+        />
+      </div>
+      {query.trim() && (
+        <p style={{ color: "var(--muted)", fontWeight: 700, marginTop: 20 }}>
+          {results.length}{" "}
+          {t(lang, results.length === 1 ? "result" : "results", "টি ফলাফল")} — “{query.trim()}”
+        </p>
+      )}
+      <ul className="search-page-results">
+        {results.map((r) => (
+          <li key={r.href + r.title}>
+            <Link href={r.href}>
+              <span className="search-kind" style={{ justifySelf: "start" }}>
+                {kindLabel(r.kind)}
+              </span>
+              <strong>{t(lang, r.title, r.titleBn)}</strong>
+              <small>{t(lang, r.desc, r.descBn)}</small>
+            </Link>
+          </li>
+        ))}
+      </ul>
+      {query.trim() && results.length === 0 && (
+        <p style={{ color: "var(--muted)", fontWeight: 600, marginTop: 24 }}>
+          {t(
+            lang,
+            "Nothing matched. Try a product name, a service, or a course subject — or ask us on WhatsApp.",
+            "কিছু মেলেনি। প্রোডাক্টের নাম, সেবা বা কোর্সের বিষয় চেষ্টা করুন — অথবা WhatsApp-এ জিজ্ঞেস করুন।",
+          )}
+        </p>
+      )}
+    </PageShell>
+  );
+}
+
+export function SearchPage() {
+  return (
+    <Suspense fallback={null}>
+      <SearchInner />
+    </Suspense>
+  );
+}
+
+export function NotFoundContent() {
+  const { lang } = useLang();
+  return (
+    <PageShell
+      trail={[{ en: "Page not found", bn: "পেজ পাওয়া যায়নি" }]}
+      kickerEn="404"
+      kickerBn="৪০৪"
+      titleEn="This page asked কেন — and left."
+      titleBn="এই পেজটি কেন জিজ্ঞেস করে চলে গেছে।"
+      leadEn="The page you are looking for does not exist, or may have moved as WHYTRL grows."
+      leadBn="আপনি যে পেজটি খুঁজছেন তা নেই, অথবা WHYTRL বাড়ার সাথে সাথে সরে গেছে।"
+    >
+      <div className="product-actions">
+        <Link className="btn primary" href="/">
+          {t(lang, "Back to home", "হোমে ফিরুন")} →
+        </Link>
+        <Link className="btn" href="/search">
+          {t(lang, "Search the site", "সাইটে খুঁজুন")}
+        </Link>
+        <Link className="btn" href="/products">
+          {t(lang, "Explore products", "প্রোডাক্ট দেখুন")}
+        </Link>
+      </div>
+    </PageShell>
+  );
+}

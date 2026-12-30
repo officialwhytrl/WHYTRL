@@ -44,6 +44,7 @@ export function WorkSection({ lang }: { lang: Lang }) {
           <p>{lang === "en" ? "An advanced security system platform under WHYTRL — built around a simple কেন: how do we protect people and their digital work with greater confidence? Cyberlocked is WHYTRL’s security-focused product direction, shaped by research-first engineering." : "WHYTRL-এর অধীনে একটি অ্যাডভান্সড সিকিউরিটি সিস্টেম প্ল্যাটফর্ম — যার কেন্দ্রে একটি সহজ কেন: মানুষ ও তাদের ডিজিটাল কাজকে কীভাবে আরও আত্মবিশ্বাসের সাথে সুরক্ষিত রাখা যায়? Cyberlocked হলো WHYTRL-এর নিরাপত্তা-কেন্দ্রিক প্রোডাক্ট দিক, যা গড়ে উঠছে গবেষণা-প্রথম ইঞ্জিনিয়ারিংয়ে।"}</p>
           <div className={"tags"}><span>WHYTRL</span><span>{lang === "en" ? "Security" : "নিরাপত্তা"}</span><span>{lang === "en" ? "Platform" : "প্ল্যাটফর্ম"}</span></div>
           <button type={"button"} className={"btn primary small product-ask"} data-brief={"Cyberlocked — security platform enquiry"}><span>{lang === "en" ? "Ask About Cyberlocked" : "Cyberlocked সম্পর্কে জিজ্ঞেস করুন"}</span> →</button>
+          <a className={"btn small"} href={"/products/cyberlocked"}><span>{lang === "en" ? "Learn more" : "আরও জানুন"}</span> →</a>
         </div>
       </article>
       <article className={"proj"} data-cat={"product"} id={"fidarar-ai"}>
@@ -76,6 +77,7 @@ export function WorkSection({ lang }: { lang: Lang }) {
           <p>{lang === "en" ? "WHYTRL’s artificial intelligence project — our dedicated direction for researching and building with AI. FIDARAR AI carries the WHYTRL question into intelligent technology: কেন first, then কীভাবে." : "WHYTRL-এর কৃত্রিম বুদ্ধিমত্তা প্রজেক্ট — AI নিয়ে গবেষণা ও তৈরির জন্য আমাদের নির্দিষ্ট দিক। FIDARAR AI WHYTRL-এর প্রশ্নটিকে বুদ্ধিমান প্রযুক্তির জগতে নিয়ে যায়: আগে কেন, তারপর কীভাবে।"}</p>
           <div className={"tags"}><span>WHYTRL</span><span>AI</span><span>{lang === "en" ? "Research" : "গবেষণা"}</span></div>
           <button type={"button"} className={"btn primary small product-ask"} data-brief={"FIDARAR AI enquiry"}><span>{lang === "en" ? "Ask About FIDARAR AI" : "FIDARAR AI সম্পর্কে জিজ্ঞেস করুন"}</span> →</button>
+          <a className={"btn small"} href={"/products/fidarar-ai"}><span>{lang === "en" ? "Learn more" : "আরও জানুন"}</span> →</a>
         </div>
       </article>
       <article className={"proj"} data-cat={"product"} id={"fidarar-business"}>
@@ -108,6 +110,7 @@ export function WorkSection({ lang }: { lang: Lang }) {
           <p>{lang === "en" ? "A chat-first business communication platform under WHYTRL, designed around the familiar ease of everyday messaging — so businesses can connect and converse in a way that already feels natural." : "WHYTRL-এর অধীনে একটি চ্যাট-ফার্স্ট বিজনেস কমিউনিকেশন প্ল্যাটফর্ম, যা প্রতিদিনের মেসেজিংয়ের পরিচিত সহজ অভিজ্ঞতা ঘিরে ডিজাইন করা — যাতে ব্যবসাগুলো স্বাভাবিক মনে হওয়া উপায়েই যুক্ত হতে ও কথা বলতে পারে।"}</p>
           <div className={"tags"}><span>WHYTRL</span><span>{lang === "en" ? "Business" : "বিজনেস"}</span><span>{lang === "en" ? "Chat-First" : "চ্যাট-ফার্স্ট"}</span></div>
           <button type={"button"} className={"btn primary small product-ask"} data-brief={"FIDARAR Business enquiry"}><span>{lang === "en" ? "Ask About FIDARAR Business" : "FIDARAR Business সম্পর্কে জিজ্ঞেস করুন"}</span> →</button>
+          <a className={"btn small"} href={"/products/fidarar-business"}><span>{lang === "en" ? "Learn more" : "আরও জানুন"}</span> →</a>
         </div>
       </article>
       <article className={"proj"} data-cat={"web"}>
@@ -123,6 +126,7 @@ export function WorkSection({ lang }: { lang: Lang }) {
           <h3>URDHO</h3>
           <p>{lang === "en" ? "The official website of our partner URDHO, presenting its team, services and projects. WHYTRL and URDHO work side by side — shared expertise, two brands, one direction." : "আমাদের পার্টনার URDHO-র অফিসিয়াল ওয়েবসাইট, যেখানে তাদের টিম, সেবা ও প্রজেক্ট তুলে ধরা হয়েছে। WHYTRL ও URDHO পাশাপাশি কাজ করে — ভাগ করা দক্ষতা, দুটি ব্র্যান্ড, একটি দিক।"}</p>
           <div className={"tags"}><span>React</span><span>Vite</span><span>Three.js</span><span>GSAP</span></div>
+          <a className={"btn small"} href={"/products/urdho"}><span>{lang === "en" ? "Learn more" : "আরও জানুন"}</span> →</a>
           <a className={"btn primary small"} href={"https://urdho-official-team-website-portfol.vercel.app/"} target={"_blank"} rel={"noopener"}><span>{lang === "en" ? "Visit Website" : "ওয়েবসাইট দেখুন"}</span> ↗</a>
         </div>
       </article>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import type { Lang } from "@/lib/i18n";
+import { useLang } from "@/lib/language";
 import { SiteHeader, Marquee } from "./SiteHeader";
 import { HeroSection } from "./HeroSection";
 import { AboutSection } from "./AboutSection";
@@ -25,12 +25,8 @@ export function SiteHome({
 }: {
   turnstileSiteKey: string | undefined;
 }) {
-  const [lang, setLang] = useState<Lang>("en");
+  const { lang, setLang } = useLang();
   const [prefill, setPrefill] = useState<EnquiryPrefill | null>(null);
-
-  useEffect(() => {
-    document.documentElement.lang = lang;
-  }, [lang]);
 
   // Scroll progress bar + pause hero ambient animation when unseen
   // (also frozen by CSS under prefers-reduced-motion).
@@ -88,7 +84,7 @@ export function SiteHome({
     <>
       <div id="progress" aria-hidden="true" />
       <SiteHeader lang={lang} onLangChange={setLang} />
-      <main>
+      <main id="main-content">
         <HeroSection lang={lang} />
         <Marquee />
         <AboutSection lang={lang} />

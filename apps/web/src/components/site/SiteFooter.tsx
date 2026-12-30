@@ -1,50 +1,132 @@
-import type { Lang } from "@/lib/i18n";
+"use client";
 
-/** Site footer — migrated from the original WHYTRL website markup. */
-export function SiteFooter({ lang }: { lang: Lang }) {
+import Link from "next/link";
+import { t, type Lang } from "@/lib/i18n";
+import { useLang } from "@/lib/language";
+import { products } from "@/data/products";
+
+interface FootCol {
+  en: string;
+  bn: string;
+  links: { href: string; en: string; bn: string; external?: boolean }[];
+}
+
+/** Multi-column sitemap footer (Microsoft pattern): Products, Company,
+ *  Resources, Support and Legal, plus contacts and language note. */
+export function SiteFooter({ lang: langProp }: { lang?: Lang } = {}) {
+  const ctx = useLang();
+  const lang = langProp ?? ctx.lang;
+
+  const cols: FootCol[] = [
+    {
+      en: "Products",
+      bn: "প্রোডাক্ট",
+      links: [
+        ...products.map((p) => ({
+          href: `/products/${p.slug}`,
+          en: p.name,
+          bn: p.name,
+        })),
+        { href: "/products", en: "All products", bn: "সব প্রোডাক্ট" },
+      ],
+    },
+    {
+      en: "Company",
+      bn: "কোম্পানি",
+      links: [
+        { href: "/company", en: "About WHYTRL", bn: "WHYTRL সম্পর্কে" },
+        { href: "/company/team", en: "Team", bn: "টিম" },
+        { href: "/company/careers", en: "Careers", bn: "ক্যারিয়ার" },
+        { href: "/company/newsroom", en: "Newsroom", bn: "নিউজরুম" },
+      ],
+    },
+    {
+      en: "Resources",
+      bn: "রিসোর্স",
+      links: [
+        { href: "/services", en: "Services", bn: "সেবা" },
+        { href: "/courses", en: "Our Courses", bn: "আমাদের কোর্সসমূহ" },
+        { href: "/developers", en: "Developers", bn: "ডেভেলপার" },
+        { href: "/security", en: "Security", bn: "নিরাপত্তা" },
+        { href: "/search", en: "Search", bn: "খুঁজুন" },
+      ],
+    },
+    {
+      en: "Support",
+      bn: "সাপোর্ট",
+      links: [
+        { href: "/support", en: "Support & FAQ", bn: "সাপোর্ট ও সাধারণ প্রশ্ন" },
+        { href: "/contact", en: "Contact", bn: "যোগাযোগ" },
+        { href: "/login", en: "Sign in", bn: "সাইন ইন" },
+        {
+          href: "https://urdho-official-team-website-portfol.vercel.app/",
+          en: "URDHO ↗",
+          bn: "URDHO ↗",
+          external: true,
+        },
+      ],
+    },
+    {
+      en: "Legal",
+      bn: "আইনি",
+      links: [
+        { href: "/privacy", en: "Privacy Policy", bn: "গোপনীয়তা নীতি" },
+        { href: "/terms", en: "Terms of Use", bn: "ব্যবহারের শর্ত" },
+      ],
+    },
+  ];
+
   return (
-<footer>
-  <div className={"wrap"}>
-    <div className={"foot-top"}>
-      <div className={"foot-brand"}>
-        <img src={"/assets/brand/whytrl-logo.jpg"} alt={"WHYTRL logo"} />
-        <div>
-          <span className={"fname"}>WHYTRL</span>
-          <small>{lang === "en" ? "Why Technology And Research Labs" : "হোয়াই টেকনোলজি অ্যান্ড রিসার্চ ল্যাবস"}</small>
-          <small>{lang === "en" ? "Dhaka, Bangladesh" : "ঢাকা, বাংলাদেশ"}</small>
+    <footer>
+      <div className="wrap">
+        <div className="foot-top foot-sitemap">
+          <div className="foot-brand">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/assets/brand/whytrl-logo.jpg" alt="WHYTRL logo" />
+            <div>
+              <span className="fname">WHYTRL</span>
+              <small>
+                {t(lang, "Why Technology And Research Labs", "হোয়াই টেকনোলজি অ্যান্ড রিসার্চ ল্যাবস")}
+              </small>
+              <small>{t(lang, "Dhaka, Bangladesh", "ঢাকা, বাংলাদেশ")}</small>
+              <small className="foot-contact">
+                <a href="mailto:officialwhytrl@gmail.com">officialwhytrl@gmail.com</a>
+              </small>
+              <small className="foot-contact">
+                <a href="https://wa.me/8801595163116" target="_blank" rel="noopener">
+                  WhatsApp · 01595-163116
+                </a>
+              </small>
+            </div>
+          </div>
+          {cols.map((col) => (
+            <nav key={col.en} aria-label={t(lang, col.en, col.bn)}>
+              <h4>{t(lang, col.en, col.bn)}</h4>
+              <div className="foot-links">
+                {col.links.map((link) =>
+                  link.external ? (
+                    <a key={link.href + link.en} href={link.href} target="_blank" rel="noopener">
+                      {t(lang, link.en, link.bn)}
+                    </a>
+                  ) : (
+                    <Link key={link.href + link.en} href={link.href}>
+                      {t(lang, link.en, link.bn)}
+                    </Link>
+                  ),
+                )}
+              </div>
+            </nav>
+          ))}
+        </div>
+        <div className="foot-bottom">
+          <span>© 2026 WHYTRL</span>
+          <span className="motto">কেন জিজ্ঞেস করো। কীভাবে শেখো। বানাও।</span>
+          <span>
+            {t(lang, "This site is available in English and বাংলা.", "এই সাইট ইংরেজি ও বাংলায় পাওয়া যায়।")}
+          </span>
+          <a href="#main-content">{t(lang, "Back to top ↑", "উপরে ফিরুন ↑")}</a>
         </div>
       </div>
-      <div>
-        <h4>{lang === "en" ? "Explore" : "ঘুরে দেখুন"}</h4>
-        <div className={"foot-links"}>
-          <a href={"#about"}>{lang === "en" ? "About WHYTRL" : "WHYTRL সম্পর্কে"}</a>
-          <a href={"#lab"}>{lang === "en" ? "How we work" : "আমরা কীভাবে কাজ করি"}</a>
-          <a href={"#team"}>{lang === "en" ? "Team" : "টিম"}</a>
-          <a href={"#work"}>{lang === "en" ? "Products & Work" : "প্রোডাক্ট ও কাজ"}</a>
-          <a href={"#cyberlocked"}>Cyberlocked</a>
-          <a href={"#fidarar-ai"}>FIDARAR AI</a>
-          <a href={"#fidarar-business"}>FIDARAR Business</a>
-          <a href={"#services"}>{lang === "en" ? "Services" : "সেবা"}</a>
-          <a href={"#courses"}>{lang === "en" ? "Our Courses" : "আমাদের কোর্সসমূহ"}</a>
-          <a href={"https://urdho-official-team-website-portfol.vercel.app/"} target={"_blank"} rel={"noopener"}>URDHO ↗</a>
-        </div>
-      </div>
-      <div>
-        <h4>{lang === "en" ? "Contact" : "যোগাযোগ"}</h4>
-        <div className={"foot-links"}>
-          <a href={"mailto:officialwhytrl@gmail.com"}>officialwhytrl@gmail.com</a>
-          <a href={"https://wa.me/8801595163116"} target={"_blank"} rel={"noopener"}>WhatsApp · 01595-163116</a>
-          <a href={"tel:+8801595163116"}>{lang === "en" ? "Call · +880 1595-163116" : "কল · +880 1595-163116"}</a>
-          <a href={"#contact"}>{lang === "en" ? "Start a project →" : "প্রজেক্ট শুরু করুন →"}</a>
-        </div>
-      </div>
-    </div>
-    <div className={"foot-bottom"}>
-      <span>© 2026 WHYTRL</span>
-      <span className={"motto"}>কেন জিজ্ঞেস করো। কীভাবে শেখো। বানাও।</span>
-      <a href={"#home"}>{lang === "en" ? "Back to top ↑" : "উপরে ফিরুন ↑"}</a>
-    </div>
-  </div>
-</footer>
+    </footer>
   );
 }

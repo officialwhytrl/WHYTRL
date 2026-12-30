@@ -13,8 +13,8 @@ to **Vercel** or **Render** from the same code.
 
 | Area | Details |
 | --- | --- |
-| Public website | Hero with subtle ambient animation, About, How We Work, Team, Work (URDHO, Cyberlocked, FIDARAR AI, FIDARAR Business, Encrypter), Services, **Our Courses** (146 subjects, search + filters, 114 real logos), Roadmap, FAQ, Contact with Project Brief Builder |
-| Languages | English / বাংলা toggle with equal-size segments |
+| Public website | Multi-page company site: home (hero, About, Team, Work, Services, Courses, FAQ, Contact), `/products` + per-product pages (Cyberlocked, FIDARAR AI, FIDARAR Business, URDHO), `/services`, `/courses` (146 subjects, 114 real logos), `/company` + team/careers/newsroom, `/support`, `/contact`, `/security`, `/developers`, `/privacy`, `/terms`, `/search`, custom 404. Mega-menu header, site search with suggestions, dark/light mode, sitemap + robots + JSON-LD |
+| Languages | English / বাংলা toggle with equal-size segments, persisted across pages |
 | Login | Google and Microsoft Entra ID via Auth.js — WHYTRL never stores passwords |
 | Admin panel | `/admin` — dashboard, enquiries, users & roles, courses, security & audit logs |
 | Roles | `USER` → `ADMIN` → `SUPER_ADMIN`, enforced server-side on every page/API |

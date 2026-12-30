@@ -1,0 +1,31 @@
+import type { MetadataRoute } from "next";
+import { env } from "@/lib/env";
+import { products } from "@/data/products";
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  const base = env.siteUrl.replace(/\/$/, "");
+  const routes = [
+    "",
+    "/products",
+    ...products.map((p) => `/products/${p.slug}`),
+    "/services",
+    "/courses",
+    "/company",
+    "/company/team",
+    "/company/careers",
+    "/company/newsroom",
+    "/support",
+    "/contact",
+    "/security",
+    "/developers",
+    "/privacy",
+    "/terms",
+    "/search",
+    "/login",
+  ];
+  return routes.map((route) => ({
+    url: `${base}${route}`,
+    changeFrequency: route === "" ? "weekly" : "monthly",
+    priority: route === "" ? 1 : route.startsWith("/products") ? 0.9 : 0.7,
+  }));
+}
