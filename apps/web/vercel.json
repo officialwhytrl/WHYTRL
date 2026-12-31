@@ -1,1 +1,9 @@
-{"$schema":"https://openapi.vercel.sh/vercel.json","buildCommand":"cd ../.. && npm run db:deploy && npm run build","framework":"nextjs","installCommand":"cd ../.. && npm install","regions":["sin1"]}
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "cd ../.. && node scripts/build.mjs",
+  "framework": "nextjs",
+  "installCommand": "cd ../.. && npm install",
+  "regions": [
+    "sin1"
+  ]
+}

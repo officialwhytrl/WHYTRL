@@ -18,7 +18,7 @@ export function HeroSection({ lang }: { lang: Lang }) {
         <span className={"line2"}><span>{lang === "en" ? "Build" : "তারপর"}</span> <span className={"bn-word"}>কীভাবে।</span></span>
       </h1>
       <p className={"lead"}>
-        <b>WHYTRL — Why Technology And Research Labs.</b>
+        <b>WHYTRL — Why Technology And Research Labs.</b>{" "}
         <span>{lang === "en" ? "A technology and research company built around one idea: every great product starts with a question. We research the problem, design the solution, and engineer websites, software and digital tools for businesses and organisations." : "একটি টেকনোলজি ও গবেষণা কোম্পানি, যার ভিত্তি একটি ধারণা: প্রতিটি দারুণ প্রোডাক্ট শুরু হয় একটি প্রশ্ন থেকে। আমরা সমস্যাটি গবেষণা করি, সমাধান ডিজাইন করি, এবং ব্যবসা ও প্রতিষ্ঠানের জন্য ওয়েবসাইট, সফটওয়্যার ও ডিজিটাল টুল তৈরি করি।"}</span>
       </p>
       <div className={"cta"}>
