@@ -141,6 +141,7 @@ export function CourseDetail({ course }: { course: Course }) {
               alt={`${course.name} logo`}
               width={360}
               height={360}
+              sizes="180px"
               onError={() => setLogoFailed(true)}
             />
           ) : course.icon ? (
@@ -180,7 +181,7 @@ export function CourseDetail({ course }: { course: Course }) {
             >
               {rel.logo ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={rel.logo} alt="" loading="lazy" decoding="async" />
+                <img src={rel.logo} alt="" width={72} height={72} loading="lazy" decoding="async" />
               ) : (
                 <span className="p4-related-glyph" style={{ color: rel.color }} aria-hidden="true">
                   {rel.symbol}

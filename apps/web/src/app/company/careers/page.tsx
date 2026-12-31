@@ -1,12 +1,11 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { CareersPage } from "@/components/pages/Company";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Careers",
   description: "Work with WHYTRL. No open roles listed right now — introduce yourself anyway.",
-  alternates: { canonical: "/company/careers" },
-  openGraph: { title: "Careers — WHYTRL", description: "Work with WHYTRL. No open roles listed right now — introduce yourself anyway." },
-};
+  path: "/company/careers",
+});
 
 export default function Page() {
   return <CareersPage />;

@@ -1,12 +1,11 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { SupportPage } from "@/components/pages/Info";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Support",
   description: "WHYTRL support: FAQ, email officialwhytrl@gmail.com and the project brief builder.",
-  alternates: { canonical: "/support" },
-  openGraph: { title: "Support — WHYTRL", description: "WHYTRL support: FAQ, email officialwhytrl@gmail.com and the project brief builder." },
-};
+  path: "/support",
+});
 
 export default function Page() {
   return <SupportPage />;

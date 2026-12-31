@@ -86,7 +86,7 @@ export default async function AccountPage() {
                   <h2>Profile</h2>
                   {user.image && (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img src={user.image} alt={`${user.name ?? "WHYTRL user"} profile photo`} width={64} height={64} className="account-avatar" />
+                    <img src={user.image} alt={`${user.name ?? "WHYTRL user"} profile photo`} width={64} height={64} decoding="async" className="account-avatar" />
                   )}
                   <p>
                     <b>{user.name ?? "WHYTRL user"}</b>

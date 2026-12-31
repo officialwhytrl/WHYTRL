@@ -1,0 +1,168 @@
+/*
+ * WHYTRL polish layer — scroll reveal + route loading skeletons.
+ * Imported last in the root layout. Self-contained: it only styles
+ * [data-reveal] states (set by ScrollReveal) and .sk-* skeleton markup
+ * (PageSkeleton), so it never fights the main design-system files.
+ *
+ * No-JS safe by construction: nothing here hides content on its own.
+ * The hidden "pending" state exists only after ScrollReveal (JS) sets
+ * data-reveal-state="pending" on below-the-fold elements, and it is
+ * removed as soon as the element scrolls into view.
+ */
+
+/* ---------- scroll reveal ---------- */
+[data-reveal][data-reveal-state="pending"] {
+  opacity: 0;
+  transform: translateY(18px);
+}
+[data-reveal][data-reveal-state="in"] {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.55s ease var(--reveal-delay, 0ms),
+    transform 0.55s cubic-bezier(0.22, 0.61, 0.36, 1) var(--reveal-delay, 0ms);
+}
+/* Slightly gentler travel for the "soft" variant (inner-page CTA band). */
+[data-reveal="soft"][data-reveal-state="pending"] {
+  transform: translateY(10px);
+}
+
+/* Reduced motion: content is simply there, no travel, no fade.
+   Covers the OS setting and WHYTRL's own accessibility toggle
+   (html[data-reduce-motion="true"], set before paint in the layout). */
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal][data-reveal-state] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+html[data-reduce-motion="true"] [data-reveal][data-reveal-state] {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+@media print {
+  [data-reveal][data-reveal-state] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ---------- route loading skeletons ---------- */
+/* Mirrors the PageShell geometry (wrap, breadcrumb, kicker, title, lead,
+   card grid) with reserved heights so the real content lands without
+   layout shift. Colours come from the design tokens, so dark mode and
+   the accessibility settings keep working. */
+.sk-shell {
+  padding: 28px 0 72px;
+  min-height: 70vh;
+}
+.sk-bar {
+  display: block;
+  border-radius: 10px;
+  background: linear-gradient(
+    100deg,
+    var(--paper2) 40%,
+    var(--card) 50%,
+    var(--paper2) 60%
+  );
+  background-size: 200% 100%;
+  animation: sk-shimmer 1.4s ease-in-out infinite;
+}
+@keyframes sk-shimmer {
+  from {
+    background-position: 120% 0;
+  }
+  to {
+    background-position: -80% 0;
+  }
+}
+.sk-crumb {
+  width: 180px;
+  max-width: 55%;
+  height: 16px;
+  margin-bottom: 34px;
+}
+.sk-kicker {
+  width: 150px;
+  max-width: 45%;
+  height: 14px;
+  margin-bottom: 18px;
+}
+.sk-title {
+  width: min(620px, 92%);
+  height: clamp(38px, 6vw, 58px);
+  margin-bottom: 14px;
+}
+.sk-title-short {
+  width: min(420px, 70%);
+}
+.sk-lead {
+  width: min(560px, 88%);
+  height: 18px;
+  margin-top: 22px;
+}
+.sk-lead-short {
+  width: min(400px, 64%);
+  margin-top: 10px;
+}
+.sk-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 18px;
+  margin-top: 48px;
+}
+.sk-card {
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--card);
+  padding: 22px;
+  min-height: 190px;
+}
+.sk-card .sk-logo {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  margin-bottom: 18px;
+}
+.sk-card .sk-line {
+  height: 16px;
+  margin-bottom: 10px;
+}
+.sk-card .sk-line-short {
+  width: 58%;
+  margin-bottom: 0;
+}
+.sk-detail {
+  margin-top: 48px;
+  display: grid;
+  gap: 14px;
+  max-width: 760px;
+}
+.sk-detail .sk-line {
+  height: 18px;
+}
+.sk-detail .sk-line-short {
+  width: 62%;
+}
+.sk-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sk-bar {
+    animation: none;
+  }
+}
+html[data-reduce-motion="true"] .sk-bar {
+  animation: none;
+}

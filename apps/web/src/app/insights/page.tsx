@@ -1,13 +1,12 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { publishedPosts } from "@/lib/phase3";
 import { InsightsIndex } from "@/components/pages/Phase2";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Insights",
   description: "WHYTRL insights: method, product family, learning in public.",
-  alternates: { canonical: "/insights" },
-  openGraph: { title: "Insights — WHYTRL", description: "WHYTRL insights: method, product family, learning in public." },
-};
+  path: "/insights",
+});
 
 export const dynamic = "force-dynamic";
 

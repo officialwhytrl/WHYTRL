@@ -1,12 +1,11 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { SearchPage } from "@/components/pages/Info";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Search",
   description: "Search WHYTRL products, services, courses and pages.",
-  alternates: { canonical: "/search" },
-  openGraph: { title: "Search — WHYTRL", description: "Search WHYTRL products, services, courses and pages." },
-};
+  path: "/search",
+});
 
 export default function Page() {
   return <SearchPage />;

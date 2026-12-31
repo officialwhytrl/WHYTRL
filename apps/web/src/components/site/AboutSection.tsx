@@ -6,7 +6,7 @@ import type { Lang } from "@/lib/i18n";
  */
 export function AboutSection({ lang }: { lang: Lang }) {
   return (
-<section className={"sec"} id={"about"}>
+<section className={"sec"} id={"about"} data-reveal>
   <div className={"wrap"}>
     <div className={"about-grid"}>
       <div className={"about-copy"}>

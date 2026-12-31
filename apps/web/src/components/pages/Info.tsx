@@ -68,6 +68,7 @@ export function CoursesPage() {
       leadBn="১৮৬টি বিষয় — প্রোগ্রামিং ভাষা, ফ্রেমওয়ার্ক, টুল, ডেটা, AI ও ডিজাইন। খুঁজুন, বাছুন, আর যেকোনো কোর্সে ট্যাপ করে তার বিবরণ দেখুন।"
     >
       <CoursesSection
+        standalone
         lang={lang}
         onAsk={(courseName) => {
           try {
@@ -233,29 +234,55 @@ export function SecurityPage() {
       kickerBn="নিরাপত্তা"
       titleEn="How WHYTRL protects you"
       titleBn="WHYTRL কীভাবে আপনাকে রক্ষা করে"
-      leadEn="The protections described here are implemented in this platform's code — not aspirations. Ask কেন an attack works, then engineer কীভাবে to stop it."
-      leadBn="এখানে বর্ণিত সুরক্ষাগুলো এই প্ল্যাটফর্মের কোডেই বাস্তবায়িত — শুধু আশা নয়। আক্রমণ কেন কাজ করে জিজ্ঞেস করুন, তারপর কীভাবে থামাতে হয় তা তৈরি করুন।"
+      leadEn="The protections below are implemented in this platform's code — not aspirations, and not a certification claim. Ask কেন an attack works, then engineer কীভাবে to stop it."
+      leadBn="নিচের সুরক্ষাগুলো এই প্ল্যাটফর্মের কোডেই বাস্তবায়িত — শুধু আশা নয়, কোনো সার্টিফিকেশনের দাবিও নয়। আক্রমণ কেন কাজ করে জিজ্ঞেস করুন, তারপর কীভাবে থামাতে হয় তা তৈরি করুন।"
     >
-      <div className="card-grid">
-        {items.map((item) => {
-          const copy = lang === "bn" ? item.bn : item.en;
-          return (
-            <article key={item.en.h} className="info-card">
-              <h3>{copy.h}</h3>
-              <p>{copy.p}</p>
-            </article>
-          );
-        })}
-      </div>
+      <section className="page-section" style={{ marginTop: 0 }}>
+        <h2>{t(lang, "Protections in this platform", "এই প্ল্যাটফর্মের সুরক্ষা")}</h2>
+        <div className="card-grid">
+          {items.map((item) => {
+            const copy = lang === "bn" ? item.bn : item.en;
+            return (
+              <article key={item.en.h} className="info-card">
+                <h3>{copy.h}</h3>
+                <p>{copy.p}</p>
+                {item.en.h === "Cyberlocked" && (
+                  <Link className="card-link" href="/products/cyberlocked">
+                    {t(lang, "Learn more about Cyberlocked →", "Cyberlocked সম্পর্কে আরও জানুন →")}
+                  </Link>
+                )}
+              </article>
+            );
+          })}
+        </div>
+      </section>
       <section className="page-section">
         <h2>{t(lang, "Report a security concern", "নিরাপত্তা উদ্বেগ জানান")}</h2>
         <p>
           {t(
             lang,
-            "Found something that looks wrong? Email officialwhytrl@gmail.com with what you observed. Please do not access other people's data while investigating — tell us, and we will fix it.",
-            "কিছু ভুল মনে হচ্ছে? যা দেখেছেন তা officialwhytrl@gmail.com-এ ইমেইল করুন। অনুসন্ধানের সময় অন্যের ডেটায় প্রবেশ করবেন না — আমাদের জানান, আমরা ঠিক করব।",
+            "Found something that looks wrong? Email officialwhytrl@gmail.com — our only public contact — with the page, what you observed, and the steps to reproduce it, in English or বাংলা. Please do not access other people's data while investigating — tell us, and we will fix it.",
+            "কিছু ভুল মনে হচ্ছে? পেজ, যা দেখেছেন এবং আবার ঘটানোর ধাপসহ officialwhytrl@gmail.com-এ ইমেইল করুন — এটাই আমাদের একমাত্র সবার জন্য যোগাযোগ — ইংরেজি বা বাংলায়। অনুসন্ধানের সময় অন্যের ডেটায় প্রবেশ করবেন না — আমাদের জানান, আমরা ঠিক করব।",
           )}
         </p>
+        <p>
+          {t(
+            lang,
+            "Security researchers can also use our machine-readable contact file, published at /.well-known/security.txt (RFC 9116), which points back to this page as the disclosure policy.",
+            "নিরাপত্তা গবেষকেরা আমাদের machine-readable যোগাযোগ ফাইলও ব্যবহার করতে পারেন, যা /.well-known/security.txt-এ প্রকাশিত (RFC 9116) এবং প্রকাশ নীতি হিসেবে এই পেজের দিকেই নির্দেশ করে।",
+          )}
+        </p>
+        <div className="product-actions">
+          <a className="btn primary" href="mailto:officialwhytrl@gmail.com?subject=Security%20report">
+            officialwhytrl@gmail.com
+          </a>
+          <a className="btn" href="/.well-known/security.txt">
+            security.txt
+          </a>
+          <Link className="btn" href="/status">
+            {t(lang, "Live status", "লাইভ স্ট্যাটাস")}
+          </Link>
+        </div>
       </section>
     </PageShell>
   );

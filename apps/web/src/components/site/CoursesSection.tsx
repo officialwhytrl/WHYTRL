@@ -22,8 +22,11 @@ const COURSE_PREVIEW = 24;
  */
 export function CoursesSection({
   lang,
+  standalone = false,
 }: {
   lang: Lang;
+  /** On /courses the page shell already carries the heading. */
+  standalone?: boolean;
   // Kept for callers; cards now open the course detail page, where the
   // ask-about action lives.
   onAsk?: (courseName: string) => void;
@@ -46,9 +49,9 @@ export function CoursesSection({
   const showToggle = category === "all" && !query.trim();
 
   return (
-    <section className="sec courses-sec" id="courses">
+    <section className="sec courses-sec" id="courses" data-reveal>
       <div className="wrap">
-        <div className="sec-head">
+        {!standalone && (<div className="sec-head">
           <div>
             <div className="entry">
               <span className="no">06</span>
@@ -66,12 +69,12 @@ export function CoursesSection({
               "১৮৬টি কোর্সের ক্যাটালগ — HTML5, Python ও Rust থেকে COBOL ও Fortran পর্যন্ত প্রোগ্রামিং ভাষা, সাথে ফ্রেমওয়ার্ক, টুল ও ডিজাইন বিষয়। খুঁজুন, ক্যাটাগরি অনুযায়ী বাছুন, আর যেকোনো কোর্সে ট্যাপ করে তার বিবরণ দেখুন।",
             )}
           </p>
-        </div>
-        <p style={{ margin: "0 0 22px" }}>
+        </div>)}
+        {!standalone && (<p style={{ margin: "0 0 22px" }}>
           <Link className="btn small" href="/courses">
             {t(lang, "Open the full course catalogue →", "সম্পূর্ণ কোর্স ক্যাটালগ খুলুন →")}
           </Link>
-        </p>
+        </p>)}
 
         <div className="course-tools">
           <div className="course-search">
@@ -218,6 +221,8 @@ function CourseCard({ course, lang }: { course: Course; lang: Lang }) {
           <img
             src={course.logo}
             alt=""
+            width={96}
+            height={96}
             loading="lazy"
             decoding="async"
             onError={() => setLogoFailed(true)}

@@ -18,6 +18,7 @@ export async function GET(req: Request) {
         status: { en: p.en.status, bn: p.bn.status },
         tagline: { en: p.en.tagline, bn: p.bn.tagline },
         summary: { en: p.en.summary, bn: p.bn.summary },
+        relation: { en: p.en.relation, bn: p.bn.relation },
         logo: p.logo ? `${base}${p.logo}` : null,
         url: `${base}/products/${p.slug}`,
         ...(p.externalUrl ? { externalUrl: p.externalUrl } : {}),

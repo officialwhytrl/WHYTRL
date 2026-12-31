@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { getInsight, insights } from "@/data/insights";
 import { InsightArticle } from "@/components/pages/Phase2";
 import { env } from "@/lib/env";
+import { pageMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
   return insights.map((a) => ({ slug: a.slug }));
@@ -16,16 +17,12 @@ export async function generateMetadata({
   const { slug } = await params;
   const article = getInsight(slug);
   if (!article) return { title: "Insight not found" };
-  return {
+  return pageMetadata({
     title: article.en.title,
     description: article.en.summary,
-    alternates: { canonical: `/insights/${article.slug}` },
-    openGraph: {
-      title: `${article.en.title} — WHYTRL`,
-      description: article.en.summary,
-      type: "article",
-    },
-  };
+    path: `/insights/${article.slug}`,
+    type: "article",
+  });
 }
 
 export default async function Page({

@@ -527,3 +527,135 @@
     *,*::before,*::after{animation:none!important;transition:none!important}
     html{scroll-behavior:auto}
   }
+
+  /* =====================================================================
+     Visual system polish (2026-12-31) — Material/Fluent/Apple-grade rhythm
+     on top of the WHYTRL blueprint identity. Tokens first, then type,
+     buttons, cards, sections, footer. Dark-mode token values for the new
+     variables live at the end of pages.css. The EN/বাংলা toggle geometry
+     (54x36 segments) and all logo sizing are deliberately untouched.
+     ===================================================================== */
+  :root{
+    /* 4/8px spacing scale */
+    --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px;
+    --s8:32px; --s10:40px; --s12:48px; --s16:64px; --s20:80px; --s24:96px;
+    /* corner scale (8px base) */
+    --r-sm:8px; --r-md:12px; --r-lg:16px; --r-xl:20px; --r-pill:999px;
+    /* type ramp: label / body / title / headline / display */
+    --text-label:.75rem; --text-body-sm:.875rem; --text-body:1rem;
+    --text-body-lg:1.125rem; --text-title-sm:1.25rem; --text-title:1.5rem;
+    --text-headline:clamp(2.15rem,4.9vw,3.6rem);
+    --text-display:clamp(3.4rem,8.6vw,6.9rem);
+    /* one accent; focus ring must clear 3:1 on paper (sky was 2.44:1) */
+    --accent:var(--blue); --accent-strong:#095a9e; --focus:#0b6fc4;
+    /* elevation: soft ambient shadows for generic surfaces; the hard
+       offset --shadow stays reserved for signature feature cards */
+    --elev-1:0 1px 2px rgba(4,24,48,.06),0 4px 16px rgba(4,24,48,.06);
+    --elev-2:0 2px 6px rgba(4,24,48,.08),0 16px 40px rgba(4,24,48,.12);
+    --elev-3:0 24px 60px rgba(4,24,48,.22);
+    --card-border:1px solid var(--line2);
+  }
+  body{font-size:var(--text-body);line-height:1.6;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  ::selection{background:var(--blue);color:#fff}
+  /* subtle scrollbar, both engines */
+  html{scrollbar-width:thin;scrollbar-color:var(--silver) transparent}
+  ::-webkit-scrollbar{width:10px;height:10px}
+  ::-webkit-scrollbar-track{background:transparent}
+  ::-webkit-scrollbar-thumb{background:var(--silver);border-radius:var(--r-pill);
+    border:2px solid var(--paper)}
+  ::-webkit-scrollbar-thumb:hover{background:var(--faint)}
+
+  /* ---------- focus: one ring on every interactive element ---------- */
+  :focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+  input:focus,select:focus,textarea:focus,
+  .course-search input:focus{outline:3px solid var(--focus);outline-offset:1px;
+    border-color:var(--blue)}
+
+  /* ---------- typography hierarchy ---------- */
+  h1{font-size:var(--text-display);letter-spacing:-.02em;text-wrap:balance}
+  h2.title{font-size:var(--text-headline);letter-spacing:-.015em;text-wrap:balance}
+  .principle h3,.svc-head h3,.bench-head h3{font-size:var(--text-title-sm);
+    letter-spacing:-.01em;line-height:1.32}
+  .proj h3{font-size:1.625rem;letter-spacing:-.01em}
+  .hero p.lead,.sub{font-size:var(--text-body-lg)}
+  .sub{line-height:1.7}
+  .about-copy p{line-height:1.75}
+  .entry{font-size:var(--text-label);letter-spacing:.16em}
+  p{text-wrap:pretty}
+  /* বাংলা: never tighten conjuncts; keep the taller line-height */
+  html[lang="bn"] h1,html[lang="bn"] h2.title{letter-spacing:0}
+  html[lang="bn"] .principle h3,html[lang="bn"] .svc-head h3,
+  html[lang="bn"] .proj h3,html[lang="bn"] .bench-head h3{line-height:1.42;letter-spacing:0}
+  html[lang="bn"] .hero p.lead,html[lang="bn"] .sub{line-height:1.8}
+
+  /* ---------- header ---------- */
+  header{box-shadow:0 1px 0 var(--line),0 10px 32px rgba(4,24,48,.05)}
+  nav.links a{display:inline-flex;align-items:center;min-height:44px}
+
+  /* ---------- button system: primary / secondary / ghost ---------- */
+  .btn{border-radius:var(--r-pill);letter-spacing:.01em;line-height:1.2;
+    transition:transform .16s ease,box-shadow .16s ease,background .16s ease,
+      border-color .16s ease,color .16s ease}
+  .btn.secondary{background:var(--card);border-color:var(--ink);color:var(--ink)}
+  .btn.secondary:hover{background:var(--paper2)}
+  .btn.ghost{background:transparent;border-color:transparent;color:var(--blue);
+    box-shadow:none}
+  .btn.ghost:hover{background:rgba(11,111,196,.09);transform:none;box-shadow:none;
+    color:var(--accent-strong)}
+  .btn.primary:hover{background:var(--ink2)}
+  .btn.blue:hover{background:var(--accent-strong);border-color:var(--accent-strong)}
+  .btn.wa:hover{background:#0b6634;border-color:#0b6634}
+  .btn:active{transform:translate(0,0);box-shadow:1px 1px 0 rgba(10,33,66,.85)}
+  .btn.ghost:active{box-shadow:none;background:rgba(11,111,196,.16)}
+  .btn:disabled,.btn[aria-disabled="true"]{opacity:.55;cursor:not-allowed;
+    transform:none;box-shadow:none;pointer-events:none}
+  html[lang="bn"] .btn{letter-spacing:0}
+
+  /* ---------- section rhythm (generous whitespace, 8px grid) ---------- */
+  .sec{padding:clamp(var(--s16),9vw,104px) 0}
+  .sec-head{margin-bottom:var(--s12)}
+  .hero-in{padding-top:var(--s20);padding-bottom:var(--s20)}
+  @media (max-width:1020px){
+    .sec{padding:clamp(56px,10vw,var(--s20)) 0}
+    .hero-in{padding-top:56px;padding-bottom:var(--s16)}
+  }
+
+  /* ---------- card consistency ---------- */
+  .fact-table,.bench,.faq,.member-btn,.c-row,.filters button{
+    border:var(--card-border);border-radius:var(--r-lg)}
+  .fact-table,.bench{box-shadow:var(--elev-1)}
+  .principle{border:var(--card-border);border-radius:var(--r-xl);
+    box-shadow:var(--elev-1);padding:var(--s8)}
+  .faq{border-radius:var(--r-lg)}
+  .faq.open{border-color:var(--ink);box-shadow:var(--elev-2)}
+  .member-btn,.c-row{box-shadow:var(--elev-1)}
+  .member-btn:hover,.c-row:hover{border-color:var(--ink);
+    transform:translateY(-2px);box-shadow:var(--elev-2)}
+  .member-btn.on{box-shadow:var(--elev-2)}
+  .member-btn:active,.c-row:active{transform:translateY(0);box-shadow:var(--elev-1)}
+  .filters button{transition:background .16s ease,color .16s ease,border-color .16s ease}
+  .filters button:hover{border-color:var(--ink);color:var(--ink)}
+  .filters button.on:hover{color:var(--on-dark)}
+  .tags span{border-radius:var(--r-sm)}
+  input:not([type="checkbox"]):not([type="radio"]),select,textarea{
+    border-radius:var(--r-md);min-height:48px}
+  label{font-size:var(--text-body-sm);letter-spacing:.01em}
+  html[lang="bn"] label{letter-spacing:0}
+
+  /* ---------- inline links ---------- */
+  .fact-row a,.hero-contact a{text-underline-offset:3px}
+  .fact-row a:hover{color:var(--accent-strong)}
+
+  /* ---------- footer refinement ---------- */
+  footer{padding:var(--s20) 0 var(--s10)}
+  .foot-top{gap:var(--s12);padding-bottom:var(--s12)}
+  .foot-links a{transition:color .16s ease}
+  .foot-links a:hover{color:#fff;text-decoration:underline;
+    text-underline-offset:4px;text-decoration-thickness:1.5px}
+  .foot-bottom{padding-top:var(--s6)}
+  .foot-bottom a:hover{text-decoration:underline;text-underline-offset:4px}
+
+  @media (prefers-reduced-motion:reduce){
+    .btn:hover,.btn:active,.member-btn:hover,.c-row:hover{transform:none}
+  }

@@ -40,6 +40,9 @@ export default async function LoginPage({
           <img
             src="/assets/brand/whytrl-logo.jpg"
             alt="WHYTRL logo — interlocking blue and silver W"
+            width={601}
+            height={480}
+            decoding="async"
           />
           <span>
             <span className="bname">WHYTRL</span>

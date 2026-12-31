@@ -12,7 +12,7 @@ function ProductLogo({ product, large = false }: { product: Product; large?: boo
   if (product.logo) {
     return (
       // eslint-disable-next-line @next/next/no-img-element
-      <img src={product.logo} alt={product.logoAlt ?? `${product.name} logo`} />
+      <img src={product.logo} alt={product.logoAlt ?? `${product.name} logo`} width={512} height={512} loading={large ? "eager" : "lazy"} decoding="async" />
     );
   }
   return (
@@ -31,8 +31,8 @@ export function ProductsIndex() {
       kickerBn="WHYTRL প্রোডাক্ট"
       titleEn="One lab. A growing product family."
       titleBn="একটি ল্যাব। বাড়তে থাকা প্রোডাক্ট পরিবার।"
-      leadEn="Every WHYTRL product starts with কেন. Explore the family — security, artificial intelligence, business communication, the WHYTRL Code editor, and our partner URDHO."
-      leadBn="প্রতিটি WHYTRL প্রোডাক্ট শুরু হয় কেন দিয়ে। পরিবারটি দেখুন — নিরাপত্তা, কৃত্রিম বুদ্ধিমত্তা, বিজনেস কমিউনিকেশন, WHYTRL Code এডিটর, আর আমাদের পার্টনার URDHO।"
+      leadEn="Every WHYTRL product starts with কেন and is built with the same research-first method — security, artificial intelligence, business communication and the WHYTRL Code editor under one roof, with our partner URDHO alongside."
+      leadBn="প্রতিটি WHYTRL প্রোডাক্ট শুরু হয় কেন দিয়ে এবং তৈরি হয় একই গবেষণা-প্রথম পদ্ধতিতে — নিরাপত্তা, কৃত্রিম বুদ্ধিমত্তা, বিজনেস কমিউনিকেশন ও WHYTRL Code এডিটর এক ছাদের নিচে, পাশে আমাদের পার্টনার URDHO।"
     >
       <div className="launcher">
         {products.map((p) => (
@@ -42,13 +42,74 @@ export function ProductsIndex() {
             </span>
             <span className="launcher-status">{t(lang, p.en.status, p.bn.status)}</span>
             <h2>{p.name}</h2>
-            <p>{t(lang, p.en.tagline, p.bn.tagline)}</p>
+            <p>
+              <strong>{t(lang, p.en.tagline, p.bn.tagline)}</strong>
+            </p>
+            <p>{t(lang, p.en.relation, p.bn.relation)}</p>
             <span className="card-link" style={{ color: "var(--blue)", fontWeight: 800 }}>
               {t(lang, "Learn more →", "আরও জানুন →")}
             </span>
           </Link>
         ))}
       </div>
+
+      <section className="page-section">
+        <h2>{t(lang, "Why one roof?", "কেন এক ছাদের নিচে?")}</h2>
+        <p>
+          {t(
+            lang,
+            "These are not five unrelated bets. One lab researches each কেন, then engineers the কীভাবে — so what we learn building security sharpens how we build intelligence, and FIDARAR AI already works inside WHYTRL Code as its assistant. Shared method, shared standards, one family — and URDHO as the partner we build alongside, not a product we claim as our own.",
+            "এগুলো পাঁচটি সম্পর্কহীন বাজি নয়। একটি ল্যাব প্রতিটি কেন গবেষণা করে, তারপর কীভাবে তৈরি করে — ফলে নিরাপত্তা বানাতে গিয়ে যা শিখি তা বুদ্ধিমত্তা বানানোকে তীক্ষ্ণ করে, আর FIDARAR AI ইতিমধ্যেই WHYTRL Code-এর ভেতরে assistant হিসেবে কাজ করছে। ভাগ করা পদ্ধতি, ভাগ করা মান, একটি পরিবার — আর URDHO সেই পার্টনার যার পাশাপাশি আমরা বানাই, নিজেদের প্রোডাক্ট বলে দাবি করি না।",
+          )}
+        </p>
+      </section>
+
+      <section className="page-section">
+        <h2>{t(lang, "How to read our status badges", "আমাদের স্ট্যাটাস ব্যাজ কীভাবে পড়বেন")}</h2>
+        <p>
+          {t(
+            lang,
+            "A badge tells you exactly where a product stands today. We do not publish prices, launch dates, user counts or feature lists we cannot yet demonstrate — when something changes, the badge and the product page change with it.",
+            "ব্যাজ দেখলেই বুঝবেন প্রোডাক্টটি আজ ঠিক কোথায় আছে। যা এখনো দেখাতে পারি না, এমন দাম, লঞ্চের তারিখ, ব্যবহারকারীর সংখ্যা বা ফিচারের তালিকা আমরা প্রকাশ করি না — কিছু বদলালে ব্যাজ ও প্রোডাক্ট পেজও সাথে বদলায়।",
+          )}
+        </p>
+        <div className="card-grid" style={{ marginTop: 24 }}>
+          <article className="info-card">
+            <p className="launcher-status">{t(lang, "In development", "তৈরি হচ্ছে")}</p>
+            <h3>{t(lang, "Being built, not yet public", "তৈরি হচ্ছে, এখনো সবার জন্য নয়")}</h3>
+            <p>
+              {t(
+                lang,
+                "Cyberlocked, FIDARAR AI and FIDARAR Business are WHYTRL projects under active work. Ask us and we will share where each one stands.",
+                "Cyberlocked, FIDARAR AI ও FIDARAR Business সক্রিয়ভাবে চলমান WHYTRL প্রজেক্ট। জিজ্ঞেস করলে প্রতিটি কোথায় আছে জানিয়ে দেব।",
+              )}
+            </p>
+          </article>
+          <article className="info-card">
+            <p className="launcher-status">{t(lang, "Web version v3.1.0", "ওয়েব সংস্করণ v3.1.0")}</p>
+            <h3>{t(lang, "Real software, link not public yet", "বাস্তব সফটওয়্যার, লিংক এখনো সবার জন্য নয়")}</h3>
+            <p>
+              {t(
+                lang,
+                "WHYTRL Code is a working browser editor at v3.1.0. Its public link, download and price are not announced yet — the product page states its limits as plainly as its features.",
+                "WHYTRL Code v3.1.0-এ থাকা একটি কার্যকর ব্রাউজার এডিটর। এর public link, download ও দাম এখনো ঘোষণা হয়নি — প্রোডাক্ট পেজে ফিচারের মতোই সীমাবদ্ধতাও সোজাসুজি লেখা আছে।",
+              )}
+            </p>
+          </article>
+          <article className="info-card">
+            <p className="launcher-status">{t(lang, "Partner · Live", "পার্টনার · লাইভ")}</p>
+            <h3>{t(lang, "Live today, with our partner", "আজই লাইভ, আমাদের পার্টনারের সাথে")}</h3>
+            <p>
+              {t(
+                lang,
+                "URDHO's official website is live now — team, services and projects you can visit and judge directly.",
+                "URDHO-র অফিসিয়াল ওয়েবসাইট এখনই লাইভ — টিম, সেবা ও প্রজেক্ট সরাসরি দেখে বিচার করতে পারবেন।",
+              )}
+            </p>
+          </article>
+        </div>
+      </section>
+
       <CtaBand
         titleEn="Not sure which product fits your কেন?"
         titleBn="কোন প্রোডাক্ট আপনার কেন-এর জন্য ঠিক, বুঝতে পারছেন না?"
@@ -95,6 +156,13 @@ export function ProductDetail({ product }: { product: Product }) {
           {copy.body.map((para, i) => (
             <p key={i}>{para}</p>
           ))}
+          <p>
+            <strong>{t(lang, "Where it fits: ", "পরিবারে এর জায়গা: ")}</strong>
+            {copy.relation}{" "}
+            <Link href="/products" style={{ color: "var(--blue)", fontWeight: 800 }}>
+              {t(lang, "See the whole family →", "পুরো পরিবার দেখুন →")}
+            </Link>
+          </p>
           <div className="product-actions">
             <Link className="btn primary" href="/contact">
               {t(lang, `Ask about ${product.name}`, `${product.name} সম্পর্কে জিজ্ঞেস করুন`)} →
@@ -129,15 +197,21 @@ export function ProductDetail({ product }: { product: Product }) {
       </div>
 
       <section className="page-section other-products">
-        <h2>{t(lang, "More from WHYTRL", "WHYTRL থেকে আরও")}</h2>
+        <h2>{t(lang, "One family — more from WHYTRL", "একটি পরিবার — WHYTRL থেকে আরও")}</h2>
         <div className="launcher">
           {others.map((p) => (
             <Link key={p.slug} href={`/products/${p.slug}`} className="launcher-card">
               <span className="launcher-logo">
                 <ProductLogo product={p} />
               </span>
+              <span className="launcher-status">{t(lang, p.en.status, p.bn.status)}</span>
               <h3>{p.name}</h3>
-              <p>{t(lang, p.en.tagline, p.bn.tagline)}</p>
+              <p>
+                <strong>{t(lang, p.en.tagline, p.bn.tagline)}</strong>
+              </p>
+              <span className="card-link" style={{ color: "var(--blue)", fontWeight: 800 }}>
+                {t(lang, "Learn more →", "আরও জানুন →")}
+              </span>
             </Link>
           ))}
         </div>

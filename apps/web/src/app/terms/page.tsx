@@ -1,12 +1,11 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { TermsPage } from "@/components/pages/Info";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Terms of Use",
   description: "Plain-language terms for using the WHYTRL website and services.",
-  alternates: { canonical: "/terms" },
-  openGraph: { title: "Terms of Use — WHYTRL", description: "Plain-language terms for using the WHYTRL website and services." },
-};
+  path: "/terms",
+});
 
 export default function Page() {
   return <TermsPage />;

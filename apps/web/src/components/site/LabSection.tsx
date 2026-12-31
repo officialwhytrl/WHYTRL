@@ -6,7 +6,7 @@ import type { Lang } from "@/lib/i18n";
  */
 export function LabSection({ lang }: { lang: Lang }) {
   return (
-<section className={"sec tint"} id={"lab"}>
+<section className={"sec tint"} id={"lab"} data-reveal>
   <div className={"wrap"}>
     <div className={"sec-head"}>
       <div>

@@ -79,6 +79,71 @@ export function CompanyIndex() {
         </div>
       </section>
 
+      <section className="page-section">
+        <h2>{t(lang, "How we earn trust", "আমরা কীভাবে আস্থা অর্জন করি")}</h2>
+        <p>
+          {t(
+            lang,
+            "No invented numbers, no borrowed credibility. These are the commitments you can check on this website today:",
+            "বানানো সংখ্যা নয়, ধার করা বিশ্বাসযোগ্যতা নয়। আজ এই ওয়েবসাইটেই যাচাই করতে পারবেন এমন প্রতিশ্রুতিগুলো হলো:",
+          )}
+        </p>
+        <div className="card-grid" style={{ marginTop: 24 }}>
+          <article className="info-card">
+            <h3>{t(lang, "Honest product status", "সৎ প্রোডাক্ট স্ট্যাটাস")}</h3>
+            <p>
+              {t(
+                lang,
+                "Every product carries a status badge — in development, web version, or live with our partner. We publish no price, launch date or statistic we cannot stand behind.",
+                "প্রতিটি প্রোডাক্টে স্ট্যাটাস ব্যাজ আছে — তৈরি হচ্ছে, ওয়েব সংস্করণ, নাকি পার্টনারের সাথে লাইভ। যার পক্ষে দাঁড়াতে পারি না, এমন দাম, লঞ্চের তারিখ বা পরিসংখ্যান প্রকাশ করি না।",
+              )}
+            </p>
+            <Link className="card-link" href="/products">
+              {t(lang, "See the badges →", "ব্যাজগুলো দেখুন →")}
+            </Link>
+          </article>
+          <article className="info-card">
+            <h3>{t(lang, "One official inbox", "একটি অফিসিয়াল ইনবক্স")}</h3>
+            <p>
+              {t(
+                lang,
+                "Public contact is email-only: officialwhytrl@gmail.com. If a message claims to be WHYTRL from anywhere else, treat it with suspicion and write to us directly.",
+                "সবার জন্য যোগাযোগ শুধু ইমেইলে: officialwhytrl@gmail.com। অন্য কোথাও থেকে WHYTRL বলে কোনো বার্তা এলে সন্দেহ নিয়ে দেখুন এবং সরাসরি আমাদের লিখুন।",
+              )}
+            </p>
+            <a className="card-link" href="mailto:officialwhytrl@gmail.com">
+              officialwhytrl@gmail.com →
+            </a>
+          </article>
+          <article className="info-card">
+            <h3>{t(lang, "Security in the open", "খোলামেলা নিরাপত্তা")}</h3>
+            <p>
+              {t(
+                lang,
+                "How this platform protects accounts and data is documented on our security page, with a machine-readable security.txt for researchers.",
+                "এই প্ল্যাটফর্ম কীভাবে অ্যাকাউন্ট ও ডেটা রক্ষা করে তা আমাদের নিরাপত্তা পেজে লেখা আছে, গবেষকদের জন্য machine-readable security.txtসহ।",
+              )}
+            </p>
+            <Link className="card-link" href="/security">
+              {t(lang, "Read our security page →", "নিরাপত্তা পেজ পড়ুন →")}
+            </Link>
+          </article>
+          <article className="info-card">
+            <h3>{t(lang, "Live status, not uptime claims", "লাইভ স্ট্যাটাস, uptime দাবি নয়")}</h3>
+            <p>
+              {t(
+                lang,
+                "Our status page shows the platform's live health check — including anything not configured yet — instead of an uptime percentage.",
+                "আমাদের স্ট্যাটাস পেজে প্ল্যাটফর্মের লাইভ health check দেখা যায় — যা এখনো সেট হয়নি তাওসহ — uptime শতাংশের বদলে।",
+              )}
+            </p>
+            <Link className="card-link" href="/status">
+              {t(lang, "Check live status →", "লাইভ স্ট্যাটাস দেখুন →")}
+            </Link>
+          </article>
+        </div>
+      </section>
+
       <CtaBand
         titleEn="Have a কেন of your own?"
         titleBn="আপনার নিজের একটি কেন আছে?"
@@ -219,8 +284,8 @@ export function NewsroomPage({ posts = [] }: { posts?: DbPostCard[] }) {
           <p>
             {t(
               lang,
-              "WHYTRL's official website has grown into a full platform: a multi-page company site in English and বাংলা, product pages for Cyberlocked, FIDARAR AI and FIDARAR Business, an admin panel, Google/Microsoft sign-in and bot protection — built to deploy on Vercel and Render.",
-              "WHYTRL-এর অফিসিয়াল ওয়েবসাইট পূর্ণ প্ল্যাটফর্মে রূপ নিয়েছে: ইংরেজি ও বাংলায় বহু-পেজের কোম্পানি সাইট, Cyberlocked, FIDARAR AI ও FIDARAR Business-এর প্রোডাক্ট পেজ, অ্যাডমিন প্যানেল, Google/Microsoft সাইন-ইন ও বট সুরক্ষা — Vercel ও Render-এ deploy করার জন্য তৈরি।",
+              "WHYTRL's official website has grown into a full platform: a multi-page company site in English and বাংলা, product pages for Cyberlocked, FIDARAR AI, FIDARAR Business and WHYTRL Code, an admin panel, Google/Microsoft sign-in and bot protection — built to deploy on Vercel and Render.",
+              "WHYTRL-এর অফিসিয়াল ওয়েবসাইট পূর্ণ প্ল্যাটফর্মে রূপ নিয়েছে: ইংরেজি ও বাংলায় বহু-পেজের কোম্পানি সাইট, Cyberlocked, FIDARAR AI, FIDARAR Business ও WHYTRL Code-এর প্রোডাক্ট পেজ, অ্যাডমিন প্যানেল, Google/Microsoft সাইন-ইন ও বট সুরক্ষা — Vercel ও Render-এ deploy করার জন্য তৈরি।",
             )}
           </p>
         </article>
@@ -253,10 +318,18 @@ export function NewsroomPage({ posts = [] }: { posts?: DbPostCard[] }) {
         <p>
           {t(
             lang,
-            "For interviews, quotes or background on WHYTRL, Cyberlocked, FIDARAR AI or FIDARAR Business, email officialwhytrl@gmail.com.",
-            "WHYTRL, Cyberlocked, FIDARAR AI বা FIDARAR Business নিয়ে সাক্ষাৎকার, উদ্ধৃতি বা পটভূমির জন্য officialwhytrl@gmail.com-এ ইমেইল করুন।",
+            "For interviews, quotes or background on WHYTRL and its products, email officialwhytrl@gmail.com — our only public contact. Logos, brand colours and a true fact sheet are on the press page.",
+            "WHYTRL ও এর প্রোডাক্ট নিয়ে সাক্ষাৎকার, উদ্ধৃতি বা পটভূমির জন্য officialwhytrl@gmail.com-এ ইমেইল করুন — এটাই আমাদের একমাত্র সবার জন্য যোগাযোগ। লোগো, ব্র্যান্ড রঙ ও সত্য ফ্যাক্ট শিট প্রেস পেজে আছে।",
           )}
         </p>
+        <div className="product-actions">
+          <Link className="btn primary" href="/company/press">
+            {t(lang, "Press & brand assets", "প্রেস ও ব্র্যান্ড অ্যাসেট")} →
+          </Link>
+          <a className="btn" href="mailto:officialwhytrl@gmail.com?subject=Press">
+            officialwhytrl@gmail.com
+          </a>
+        </div>
       </section>
     </PageShell>
   );

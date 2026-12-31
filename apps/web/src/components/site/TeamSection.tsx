@@ -10,7 +10,7 @@ export function TeamSection({ lang }: { lang: Lang }) {
   const copy = member[lang];
 
   return (
-    <section className="sec" id="team">
+    <section className="sec" id="team" data-reveal>
       <div className="wrap">
         <div className="sec-head">
           <div>

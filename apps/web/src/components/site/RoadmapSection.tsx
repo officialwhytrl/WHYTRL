@@ -3,7 +3,7 @@ import { t, type Lang } from "@/lib/i18n";
 
 export function RoadmapSection({ lang }: { lang: Lang }) {
   return (
-    <section className="sec dark-sec" id="roadmap">
+    <section className="sec dark-sec" id="roadmap" data-reveal>
       <div className="wrap">
         <div className="sec-head">
           <div>

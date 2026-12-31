@@ -1,16 +1,12 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { PartnersPage } from "@/components/pages/Phase4Public";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Partners",
-  description:
-    "Partner with WHYTRL — Why Technology And Research Labs. Like URDHO, our partner team. Introduce your organisation and start with কেন.",
-  alternates: { canonical: "/partners" },
-  openGraph: {
-    title: "Partners — WHYTRL",
-    description: "Build with WHYTRL. Introduce your organisation and start with কেন.",
-  },
-};
+  description: "Partner with WHYTRL — Why Technology And Research Labs. Like URDHO, our partner team. Introduce your organisation and start with কেন.",
+  path: "/partners",
+  ogDescription: "Build with WHYTRL. Introduce your organisation and start with কেন.",
+});
 
 export default function Page() {
   return <PartnersPage />;

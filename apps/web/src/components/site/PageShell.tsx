@@ -128,7 +128,7 @@ export function CtaBand({
 }) {
   const { lang } = useLang();
   return (
-    <section className="cta-band" aria-label={t(lang, titleEn, titleBn)}>
+    <section className="cta-band" data-reveal="soft" aria-label={t(lang, titleEn, titleBn)}>
       <div>
         <h2>{t(lang, titleEn, titleBn)}</h2>
         <p>{t(lang, bodyEn, bodyBn)}</p>

@@ -1,13 +1,12 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { publishedPosts } from "@/lib/phase3";
 import { NewsroomPage } from "@/components/pages/Company";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Newsroom",
   description: "Announcements from WHYTRL — published when there is something real to announce.",
-  alternates: { canonical: "/company/newsroom" },
-  openGraph: { title: "Newsroom — WHYTRL", description: "Announcements from WHYTRL — published when there is something real to announce." },
-};
+  path: "/company/newsroom",
+});
 
 export const dynamic = "force-dynamic";
 

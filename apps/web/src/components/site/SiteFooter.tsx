@@ -101,6 +101,7 @@ export function SiteFooter({ lang: langProp }: { lang?: Lang } = {}) {
               alt="WHYTRL logo — interlocking blue and silver W"
               width={601}
               height={480}
+              sizes="88px"
             />
             <div>
               <span className="fname">WHYTRL</span>

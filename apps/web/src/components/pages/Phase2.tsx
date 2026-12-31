@@ -259,10 +259,11 @@ export function StatusPage() {
       kickerBn="সিস্টেম স্ট্যাটাস"
       titleEn="WHYTRL status"
       titleBn="WHYTRL স্ট্যাটাস"
-      leadEn="Live check of the WHYTRL platform, straight from our health endpoint. No invented uptime numbers."
-      leadBn="আমাদের health endpoint থেকে সরাসরি WHYTRL প্ল্যাটফর্মের লাইভ অবস্থা। বানানো uptime সংখ্যা নেই।"
+      leadEn="A live check of the WHYTRL platform, straight from our health endpoint — including anything not configured yet. No invented uptime numbers."
+      leadBn="আমাদের health endpoint থেকে সরাসরি WHYTRL প্ল্যাটফর্মের লাইভ অবস্থা — যা এখনো সেট হয়নি তাওসহ। বানানো uptime সংখ্যা নেই।"
     >
-      <section className="page-section">
+      <section className="page-section" style={{ marginTop: 0 }}>
+        <h2>{t(lang, "Current checks", "বর্তমান যাচাই")}</h2>
         {failed && (
           <p role="alert">
             {t(lang, "Could not reach the health endpoint — the API may be down.", "Health endpoint-এ পৌঁছানো যায়নি — API বন্ধ থাকতে পারে।")}
@@ -276,7 +277,8 @@ export function StatusPage() {
               <p className="status-pill">{label(health.status)}</p>
               <p>
                 <small>
-                  {t(lang, "Checked at", "যাচাইয়ের সময়")}: {new Date(health.time).toLocaleString()}
+                  {t(lang, "Checked at", "যাচাইয়ের সময়")}:{" "}
+                  {new Date(health.time).toLocaleString(lang === "bn" ? "bn-BD" : "en-GB")}
                 </small>
               </p>
             </article>
@@ -297,13 +299,32 @@ export function StatusPage() {
             ))}
           </div>
         )}
+      </section>
+
+      <section className="page-section">
+        <h2>{t(lang, "How to read this page", "এই পেজ কীভাবে পড়বেন")}</h2>
         <p>
           {t(
             lang,
-            "Something not working? Tell us at officialwhytrl@gmail.com.",
-            "কিছু কাজ না করলে officialwhytrl@gmail.com-এ জানান।",
+            "“Operational” means the check passed just now. “Configured” means that piece is switched on in this deployment. “Not configured yet” means it is not switched on here — we show that plainly instead of hiding it or claiming it works. This page reports the live check only; we do not publish an uptime percentage.",
+            "“চলছে” মানে যাচাইটি এইমাত্র সফল হয়েছে। “সেট করা আছে” মানে ওই অংশটি এই deployment-এ চালু আছে। “এখনো সেট হয়নি” মানে এখানে তা চালু নেই — লুকিয়ে না রেখে বা কাজ করছে বলে দাবি না করে আমরা তা সোজাসুজি দেখাই। এই পেজ শুধু লাইভ যাচাই জানায়; আমরা uptime শতাংশ প্রকাশ করি না।",
           )}
         </p>
+        <p>
+          {t(
+            lang,
+            "Something not working for you? Tell us what you saw at officialwhytrl@gmail.com — our only public contact.",
+            "আপনার ক্ষেত্রে কিছু কাজ না করলে যা দেখেছেন তা officialwhytrl@gmail.com-এ জানান — এটাই আমাদের একমাত্র সবার জন্য যোগাযোগ।",
+          )}
+        </p>
+        <div className="product-actions">
+          <a className="btn primary" href="mailto:officialwhytrl@gmail.com?subject=Status%20report">
+            officialwhytrl@gmail.com
+          </a>
+          <Link className="btn" href="/security">
+            {t(lang, "How we protect the platform", "প্ল্যাটফর্ম কীভাবে রক্ষা করি")}
+          </Link>
+        </div>
       </section>
     </PageShell>
   );

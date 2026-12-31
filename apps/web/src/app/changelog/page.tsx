@@ -1,12 +1,11 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { ChangelogPage } from "@/components/pages/Phase2";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Changelog",
   description: "Real milestones in the WHYTRL platform.",
-  alternates: { canonical: "/changelog" },
-  openGraph: { title: "Changelog — WHYTRL", description: "Real milestones in the WHYTRL platform." },
-};
+  path: "/changelog",
+});
 
 export default function Page() {
   return <ChangelogPage />;

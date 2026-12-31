@@ -27,7 +27,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/privacy",
     "/terms",
     "/search",
-    "/login",
+    // /login is noindex — it must not be advertised in the sitemap.
     "/insights",
     ...insights.map((a) => `/insights/${a.slug}`),
     "/accessibility",
@@ -42,6 +42,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return routes.map((route) => ({
     url: `${base}${route}`,
     changeFrequency: route === "" ? "weekly" : "monthly",
-    priority: route === "" ? 1 : route.startsWith("/products") ? 0.9 : 0.7,
+    priority:
+      route === ""
+        ? 1
+        : route === "/products" || route === "/courses" || route === "/services"
+          ? 0.9
+          : route.startsWith("/products/") || route.startsWith("/courses/")
+            ? 0.8
+            : 0.7,
   }));
 }

@@ -182,7 +182,7 @@ export function ContactSection({
   }
 
   return (
-    <section className="sec tint" id="contact">
+    <section className="sec tint" id="contact" data-reveal>
       <div className="wrap">
         <div className="contact-grid">
           <div>
@@ -244,7 +244,7 @@ export function ContactSection({
               >
                 <span className="urdho-plate">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src="/assets/brand/urdho-icon.jpg" alt="URDHO logo" width={470} height={478} />
+                  <img src="/assets/brand/urdho-icon.jpg" alt="URDHO logo" width={470} height={478} loading="lazy" decoding="async" />
                 </span>
                 <span>
                   <small>{t(lang, "Partner", "পার্টনার")}</small>

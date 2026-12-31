@@ -1,13 +1,12 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { SavedPage } from "@/components/pages/Phase2";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Saved",
   description: "Your saved WHYTRL courses and products, stored on this device.",
-  alternates: { canonical: "/saved" },
+  path: "/saved",
   robots: { index: false, follow: false },
-  openGraph: { title: "Saved — WHYTRL", description: "Your saved WHYTRL courses and products, stored on this device." },
-};
+});
 
 export default function Page() {
   return <SavedPage />;

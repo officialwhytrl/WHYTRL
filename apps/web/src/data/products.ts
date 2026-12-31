@@ -5,7 +5,10 @@ export interface ProductCopy {
   summary: string;
   /** Honest, non-invented detail paragraphs. */
   body: string[];
+  /** Honest status badge, e.g. "In development" — never a launch promise. */
   status: string;
+  /** How this product fits the WHYTRL family (ecosystem relation), 1–2 lines. */
+  relation: string;
 }
 
 export interface Product {
@@ -35,24 +38,28 @@ export const products: Product[] = [
     logo: "/assets/brand/cyberlocked-logo.jpg",
     logoAlt: "Cyberlocked logo — navy shield with a blue check mark",
     en: {
-      tagline: "Advanced security system platform",
+      tagline: "Advanced security platform — researched first, built to protect",
       summary:
         "Cyberlocked is WHYTRL's advanced security system platform — security researched and engineered as a product, not an afterthought.",
       body: [
         "Security is where the WHYTRL method matters most: ask কেন an attack works before deciding কীভাবে to stop it. Cyberlocked is being built under WHYTRL as an advanced security system platform, applying that research-first approach to protecting accounts, data and systems.",
         "We are not publishing a feature list or launch date until the platform is ready to be judged on what it actually does. If security is your কেন — for your business, your platform or your users — talk to us and we will share where Cyberlocked stands and how it could fit.",
       ],
-      status: "WHYTRL Project",
+      status: "WHYTRL Project · In development",
+      relation:
+        "The security arm of the family: the product where WHYTRL's কেন-first research is applied to protecting accounts, data and systems.",
     },
     bn: {
-      tagline: "অ্যাডভান্সড সিকিউরিটি সিস্টেম প্ল্যাটফর্ম",
+      tagline: "অ্যাডভান্সড নিরাপত্তা প্ল্যাটফর্ম — আগে গবেষণা, তারপর সুরক্ষা",
       summary:
         "Cyberlocked হলো WHYTRL-এর অ্যাডভান্সড সিকিউরিটি সিস্টেম প্ল্যাটফর্ম — নিরাপত্তা এখানে পরে ভাবা বিষয় নয়, গবেষণা করে তৈরি প্রোডাক্ট।",
       body: [
         "নিরাপত্তার ক্ষেত্রেই WHYTRL পদ্ধতি সবচেয়ে জরুরি: আক্রমণ কেন কাজ করে তা আগে জিজ্ঞেস করা, তারপর কীভাবে থামানো যায় তা ঠিক করা। Cyberlocked তৈরি হচ্ছে WHYTRL-এর অধীনে একটি অ্যাডভান্সড সিকিউরিটি সিস্টেম প্ল্যাটফর্ম হিসেবে, অ্যাকাউন্ট, ডেটা ও সিস্টেম রক্ষায় সেই গবেষণা-প্রথম পদ্ধতি প্রয়োগ করে।",
         "প্ল্যাটফর্মটি আসলে কী করতে পারে তার ভিত্তিতে বিচার করার মতো প্রস্তুত না হওয়া পর্যন্ত আমরা ফিচারের তালিকা বা লঞ্চের তারিখ প্রকাশ করছি না। নিরাপত্তাই যদি আপনার কেন হয় — আপনার ব্যবসা, প্ল্যাটফর্ম বা ব্যবহারকারীদের জন্য — আমাদের সাথে কথা বলুন, Cyberlocked এখন কোথায় আছে এবং কীভাবে কাজে লাগতে পারে তা জানিয়ে দেব।",
       ],
-      status: "WHYTRL প্রজেক্ট",
+      status: "WHYTRL প্রজেক্ট · তৈরি হচ্ছে",
+      relation:
+        "পরিবারের নিরাপত্তা শাখা: যে প্রোডাক্টে WHYTRL-এর কেন-প্রথম গবেষণা অ্যাকাউন্ট, ডেটা ও সিস্টেম রক্ষায় প্রয়োগ হয়।",
     },
   },
   {
@@ -60,24 +67,28 @@ export const products: Product[] = [
     name: "FIDARAR AI",
     glyph: "✦",
     en: {
-      tagline: "Artificial intelligence project",
+      tagline: "Artificial intelligence — question first, model second",
       summary:
         "FIDARAR AI is WHYTRL's artificial intelligence project — intelligence built the WHYTRL way: question first, model second.",
       body: [
         "FIDARAR AI is the artificial intelligence arm of the WHYTRL product family. True to the lab's name, it starts from কেন — what problem is actually worth solving with AI — before reaching for কীভাবে.",
         "We are deliberately not announcing capabilities, models or dates that we cannot yet demonstrate. If you have an AI problem you want researched and prototyped, bring us the কেন and we will explore it with you.",
       ],
-      status: "WHYTRL Project",
+      status: "WHYTRL Project · In development",
+      relation:
+        "The intelligence arm of the family — and already at work as the assistant inside WHYTRL Code, so the research reaches a real product.",
     },
     bn: {
-      tagline: "কৃত্রিম বুদ্ধিমত্তা প্রজেক্ট",
+      tagline: "কৃত্রিম বুদ্ধিমত্তা — আগে প্রশ্ন, তারপর মডেল",
       summary:
         "FIDARAR AI হলো WHYTRL-এর কৃত্রিম বুদ্ধিমত্তা প্রজেক্ট — WHYTRL পদ্ধতিতে তৈরি: আগে প্রশ্ন, তারপর মডেল।",
       body: [
         "FIDARAR AI হলো WHYTRL প্রোডাক্ট পরিবারের কৃত্রিম বুদ্ধিমত্তা শাখা। ল্যাবের নামের মতোই, এর শুরু কেন দিয়ে — AI দিয়ে আসলে কোন সমস্যাটা সমাধানের যোগ্য — তারপর আসে কীভাবে।",
         "যা এখনো দেখাতে পারি না, এমন সক্ষমতা, মডেল বা তারিখ আমরা ইচ্ছা করেই ঘোষণা করছি না। AI নিয়ে কোনো সমস্যা গবেষণা ও প্রোটোটাইপ করতে চাইলে কেন-টা নিয়ে আসুন, একসাথে খুঁজে দেখব।",
       ],
-      status: "WHYTRL প্রজেক্ট",
+      status: "WHYTRL প্রজেক্ট · তৈরি হচ্ছে",
+      relation:
+        "পরিবারের বুদ্ধিমত্তা শাখা — এবং ইতিমধ্যেই WHYTRL Code-এর ভেতরে assistant হিসেবে কাজ করছে, ফলে গবেষণা বাস্তব প্রোডাক্টে পৌঁছাচ্ছে।",
     },
   },
   {
@@ -85,24 +96,28 @@ export const products: Product[] = [
     name: "FIDARAR Business",
     glyph: "◎",
     en: {
-      tagline: "Chat-first business communication platform",
+      tagline: "Chat-first business communication that feels like everyday messaging",
       summary:
         "FIDARAR Business is a chat-first business communication platform under WHYTRL — business conversation with the ease of everyday messaging.",
       body: [
         "Businesses already talk to customers where messaging feels natural. FIDARAR Business is being built under WHYTRL as a chat-first business communication platform, designed around that familiar ease — so connecting and conversing with customers feels like the messaging people already know.",
         "We are not publishing pricing or a launch date yet. If chat-first customer communication is something your business needs, message us and we will share the current state of the platform and hear what you need from it.",
       ],
-      status: "WHYTRL Project",
+      status: "WHYTRL Project · In development",
+      relation:
+        "The communication arm of the family: customer conversation designed around the messaging ease people already know.",
     },
     bn: {
-      tagline: "চ্যাট-ফার্স্ট বিজনেস কমিউনিকেশন প্ল্যাটফর্ম",
+      tagline: "চ্যাট-ফার্স্ট বিজনেস যোগাযোগ — প্রতিদিনের মেসেজিংয়ের মতোই সহজ",
       summary:
         "FIDARAR Business হলো WHYTRL-এর অধীনে একটি চ্যাট-ফার্স্ট বিজনেস কমিউনিকেশন প্ল্যাটফর্ম — প্রতিদিনের মেসেজিংয়ের সহজ অভিজ্ঞতায় ব্যবসায়িক কথোপকথন।",
       body: [
         "ব্যবসাগুলো ইতিমধ্যেই সেখানে ক্রেতাদের সাথে কথা বলে, যেখানে মেসেজিং স্বাভাবিক মনে হয়। FIDARAR Business তৈরি হচ্ছে WHYTRL-এর অধীনে একটি চ্যাট-ফার্স্ট বিজনেস কমিউনিকেশন প্ল্যাটফর্ম হিসেবে, সেই পরিচিত সহজ অভিজ্ঞতা ঘিরে — যাতে ক্রেতাদের সাথে যুক্ত হওয়া ও কথা বলা পরিচিত মেসেজিংয়ের মতোই লাগে।",
         "আমরা এখনো দাম বা লঞ্চের তারিখ প্রকাশ করছি না। চ্যাট-ফার্স্ট ক্রেতা যোগাযোগ আপনার ব্যবসার দরকার হলে মেসেজ করুন — প্ল্যাটফর্মের বর্তমান অবস্থা জানাব এবং আপনার প্রয়োজন শুনব।",
       ],
-      status: "WHYTRL প্রজেক্ট",
+      status: "WHYTRL প্রজেক্ট · তৈরি হচ্ছে",
+      relation:
+        "পরিবারের যোগাযোগ শাখা: মানুষের পরিচিত মেসেজিংয়ের সহজ অভিজ্ঞতা ঘিরে ডিজাইন করা ক্রেতা কথোপকথন।",
     },
   },
   {
@@ -110,7 +125,7 @@ export const products: Product[] = [
     name: "WHYTRL Code",
     glyph: "</>",
     en: {
-      tagline: "Code editor for the web",
+      tagline: "Browser code editor with FIDARAR AI built in",
       summary:
         "WHYTRL Code is WHYTRL's code editor — a focused, browser-based workspace for writing, running and previewing code, built the WHYTRL way: ask কেন, build কীভাবে.",
       body: [
@@ -119,12 +134,14 @@ export const products: Product[] = [
         "A JavaScript debugger with breakpoints, stepping, watch expressions and variable inspection sits alongside a test runner, formatting, rename, go-to-definition, references, code folding and multi-cursor editing. JSON, CSV, image and Markdown files get rich views, and tasks, automations, a shortcuts editor, line comments and workspace sharing round out the workspace.",
         "WHYTRL Code also has a VS Code-style extension system. The Extensions view (Ctrl+Shift+X) offers search, categories, installed and enabled lists, and a details page for each extension with its README, publisher and permissions. The WHYTRL Extension Gallery includes 15 real, installable extensions — among them a FIDARAR AI Prompt Pack, Bangla snippets, TODO, JSON, Markdown and Git tools, themes and a বাংলা interface — with no invented download counts or ratings, and no hosted marketplace yet. Extensions declare a package.json-style manifest with contribution points for commands, keybindings, themes, snippets, languages, views and settings, run in a sandboxed extension host with lazy activation and a permissions consent prompt, and can be installed from a .whyext file or URL. You can also scaffold and package your own extension, with developer documentation included. Declarative VS Code themes and snippets can be imported; VS Code Marketplace code extensions are honestly not compatible, because the API and host are WHYTRL Code's own.",
         "JavaScript runs right in the editor, with results in the Output panel, and HTML and Markdown preview live with their linked CSS and JavaScript. Python and C++ files can be edited today; running them in the browser is not available yet, so those files are downloaded to run on your own computer. We would rather state that plainly than promise what the editor does not do yet.",
-        "WHYTRL Code is currently a web version under active development, and a public link is not yet available. There is no public download, price or launch date to announce yet — when there is, it will be announced here. If you want to try it, follow its progress, or tell us what your কেন needs from a code editor, contact WHYTRL.",
+        "WHYTRL Code is currently a web version (v3.1.0) under active development, and a public link is not yet available. There is no public download, price or launch date to announce yet — when there is, it will be announced here. If you want to try it, follow its progress, or tell us what your কেন needs from a code editor, contact WHYTRL.",
       ],
-      status: "WHYTRL Product · Web version",
+      status: "WHYTRL Product · Web version v3.1.0",
+      relation:
+        "The builder's workspace of the family — where FIDARAR AI is put to work inside a real editor, in বাংলা and English.",
     },
     bn: {
-      tagline: "ওয়েবের জন্য কোড এডিটর",
+      tagline: "ব্রাউজার কোড এডিটর, ভেতরে FIDARAR AI",
       summary:
         "WHYTRL Code হলো WHYTRL-এর কোড এডিটর — ব্রাউজারেই কোড লেখা, চালানো ও প্রিভিউ দেখার মনোযোগী ওয়ার্কস্পেস, WHYTRL পদ্ধতিতে তৈরি: আগে কেন, তারপর কীভাবে।",
       body: [
@@ -133,9 +150,11 @@ export const products: Product[] = [
         "Breakpoint, stepping, watch expression ও variable inspection সহ JavaScript debugger-এর পাশাপাশি আছে test runner, formatting, rename, go-to-definition, references, code folding ও multi-cursor editing। JSON, CSV, image ও Markdown ফাইলের rich view আছে; tasks, automations, shortcuts editor, line comment ও workspace sharing দিয়ে workspace পূর্ণ হয়।",
         "WHYTRL Code-এ VS Code-ধাঁচের extension system-ও আছে। Extensions view-তে (Ctrl+Shift+X) search, category, installed ও enabled তালিকা এবং প্রতিটি extension-এর README, publisher ও permission সহ details page পাওয়া যায়। WHYTRL Extension Gallery-তে আছে ১৫টি সত্যিকারের install করা যায় এমন extension — যার মধ্যে FIDARAR AI Prompt Pack, Bangla snippets, TODO, JSON, Markdown ও Git tools, theme এবং বাংলা interface রয়েছে — কোনো বানানো download সংখ্যা বা rating ছাড়া, আর hosted marketplace এখনো নেই। Extension-গুলো package.json-ধাঁচের manifest-এ commands, keybindings, themes, snippets, languages, views ও settings-এর contribution point ঘোষণা করে, sandboxed extension host-এ lazy activation ও permission consent prompt সহ চলে, এবং .whyext file বা URL থেকে install করা যায়। নিজের extension scaffold করে package-ও করা যায়, developer documentation সহ। Declarative VS Code theme ও snippet import করা যায়; তবে সৎভাবে বলতে হয়, VS Code Marketplace-এর code extension compatible নয়, কারণ API ও host WHYTRL Code-এর নিজের।",
         "JavaScript এডিটরের ভেতরেই চলে, ফলাফল দেখা যায় Output panel-এ; HTML ও Markdown linked CSS ও JavaScript সহ live preview হয়। Python ও C++ ফাইল এখন edit করা যায়; ব্রাউজারে সেগুলো চালানো এখনো যায় না, তাই ওই ফাইলগুলো download করে নিজের computer-এ চালাতে হয়। এডিটর যা এখনো করে না, তা প্রতিশ্রুতি দেওয়ার চেয়ে সোজাসুজি বলাই ভালো।",
-        "WHYTRL Code এখন সক্রিয় উন্নয়নের অধীনে থাকা একটি ওয়েব সংস্করণ, public link এখনো পাওয়া যাচ্ছে না। এখনো কোনো public download, দাম বা লঞ্চের তারিখ ঘোষণার মতো নেই — হলে এখানেই ঘোষণা হবে। চেষ্টা করে দেখতে, অগ্রগতি জানতে, বা কোড এডিটর থেকে আপনার কেন-এর কী দরকার তা জানাতে WHYTRL-এর সাথে যোগাযোগ করুন।",
+        "WHYTRL Code এখন সক্রিয় উন্নয়নের অধীনে থাকা একটি ওয়েব সংস্করণ (v3.1.0), public link এখনো পাওয়া যাচ্ছে না। এখনো কোনো public download, দাম বা লঞ্চের তারিখ ঘোষণার মতো নেই — হলে এখানেই ঘোষণা হবে। চেষ্টা করে দেখতে, অগ্রগতি জানতে, বা কোড এডিটর থেকে আপনার কেন-এর কী দরকার তা জানাতে WHYTRL-এর সাথে যোগাযোগ করুন।",
       ],
-      status: "WHYTRL প্রোডাক্ট · ওয়েব সংস্করণ",
+      status: "WHYTRL প্রোডাক্ট · ওয়েব সংস্করণ v3.1.0",
+      relation:
+        "পরিবারের নির্মাতার ওয়ার্কস্পেস — যেখানে FIDARAR AI বাস্তব এডিটরের ভেতরে কাজ করে, বাংলা ও English দুই ভাষাতেই।",
     },
   },
   {
@@ -147,7 +166,7 @@ export const products: Product[] = [
     externalUrl: "https://urdho-official-team-website-portfol.vercel.app/",
     partner: true,
     en: {
-      tagline: "Our partner — team, services and projects",
+      tagline: "Our partner — team, services and projects, live on the web",
       summary:
         "URDHO is WHYTRL's partner. Shared expertise and team members across both brands — two brands, one direction, growing together.",
       body: [
@@ -155,9 +174,11 @@ export const products: Product[] = [
         "WHYTRL is the technology and research company with the long-term ambition to serve people in every country; URDHO is the partner we build with. Visit the URDHO website to see its work directly.",
       ],
       status: "Partner · Live",
+      relation:
+        "Not a WHYTRL product but our partner: shared expertise and people across both brands — two brands, one direction.",
     },
     bn: {
-      tagline: "আমাদের পার্টনার — টিম, সেবা ও প্রজেক্ট",
+      tagline: "আমাদের পার্টনার — টিম, সেবা ও প্রজেক্ট, ওয়েবে লাইভ",
       summary:
         "URDHO হলো WHYTRL-এর পার্টনার। দুটি ব্র্যান্ড জুড়ে ভাগ করা দক্ষতা ও টিম সদস্য — দুটি ব্র্যান্ড, একটি দিক, একসাথে বেড়ে ওঠা।",
       body: [
@@ -165,6 +186,8 @@ export const products: Product[] = [
         "WHYTRL হলো টেকনোলজি ও গবেষণা কোম্পানি, যার দীর্ঘমেয়াদি লক্ষ্য পৃথিবীর সব দেশের মানুষকে সেবা দেওয়া; URDHO সেই পার্টনার যার সাথে আমরা বানাই। তাদের কাজ সরাসরি দেখতে URDHO ওয়েবসাইটে যান।",
       ],
       status: "পার্টনার · লাইভ",
+      relation:
+        "WHYTRL প্রোডাক্ট নয়, আমাদের পার্টনার: দুটি ব্র্যান্ড জুড়ে ভাগ করা দক্ষতা ও মানুষ — দুটি ব্র্যান্ড, একটি দিক।",
     },
   },
 ];

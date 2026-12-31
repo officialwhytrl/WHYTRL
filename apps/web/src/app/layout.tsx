@@ -9,6 +9,8 @@ import "./pages.css";
 import "./phase3.css";
 import "./phase3-admin.css";
 import "./phase4.css";
+import "./polish.css";
+import { ScrollReveal } from "@/components/widgets/ScrollReveal";
 import { announcementBanner } from "@/lib/phase3";
 import { AnnouncementBanner } from "@/components/pages/Phase3Public";
 
@@ -29,7 +31,17 @@ export const metadata: Metadata = {
       "Ask কেন? Build কীভাবে। A technology and research company from Dhaka, Bangladesh, building for every country.",
     type: "website",
     siteName: "WHYTRL",
-    images: ["/assets/brand/whytrl-logo.jpg"],
+    url: "/",
+    locale: "en_US",
+    alternateLocale: ["bn_BD"],
+    images: [
+      {
+        url: "/assets/brand/whytrl-logo.jpg",
+        width: 601,
+        height: 480,
+        alt: "WHYTRL logo — interlocking blue and silver W",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
@@ -94,7 +106,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         />
       </head>
       <body>
-        <LanguageProvider>{banner && <AnnouncementBanner textEn={banner.textEn} textBn={banner.textBn} href={banner.href} />}{children}<GlobalWidgets /></LanguageProvider>
+        <LanguageProvider>{banner && <AnnouncementBanner textEn={banner.textEn} textBn={banner.textBn} href={banner.href} />}{children}<ScrollReveal /><GlobalWidgets /></LanguageProvider>
       </body>
     </html>
   );

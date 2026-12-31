@@ -429,6 +429,8 @@ const PRESS_LOGOS: {
   file: string;
   noteEn: string;
   noteBn: string;
+  width: number;
+  height: number;
 }[] = [
   {
     name: "WHYTRL",
@@ -436,6 +438,8 @@ const PRESS_LOGOS: {
     file: "whytrl-logo.jpg",
     noteEn: "Official WHYTRL logo, exactly as used on this website.",
     noteBn: "অফিসিয়াল WHYTRL লোগো, এই ওয়েবসাইটে যেমন ব্যবহৃত হয় ঠিক তেমনই।",
+    width: 601,
+    height: 480,
   },
   {
     name: "URDHO",
@@ -443,6 +447,8 @@ const PRESS_LOGOS: {
     file: "urdho-icon.jpg",
     noteEn: "URDHO partner icon, exactly as provided — do not alter it.",
     noteBn: "URDHO পার্টনার আইকন, যেমন দেওয়া হয়েছে ঠিক তেমনই — বদলাবেন না।",
+    width: 470,
+    height: 478,
   },
   {
     name: "Cyberlocked",
@@ -450,6 +456,8 @@ const PRESS_LOGOS: {
     file: "cyberlocked-logo.jpg",
     noteEn: "Cyberlocked product logo, exactly as used on this website.",
     noteBn: "Cyberlocked প্রোডাক্ট লোগো, এই ওয়েবসাইটে যেমন ব্যবহৃত হয় ঠিক তেমনই।",
+    width: 2048,
+    height: 2048,
   },
 ];
 
@@ -488,7 +496,7 @@ export function PressPage() {
           {PRESS_LOGOS.map((logo) => (
             <article className="info-card p3-logo-card" key={logo.src}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={logo.src} alt={`${logo.name} logo`} />
+              <img src={logo.src} alt={`${logo.name} logo`} width={logo.width} height={logo.height} loading="lazy" decoding="async" />
               <h3>{logo.name}</h3>
               <p>{t(lang, logo.noteEn, logo.noteBn)}</p>
               <a className="btn small primary p3-download" href={logo.src} download={logo.file}>
@@ -544,7 +552,7 @@ export function PressPage() {
           </li>
           <li>
             <strong>{t(lang, "Products:", "প্রোডাক্ট:")}</strong> Cyberlocked,{" "}
-            FIDARAR AI, FIDARAR Business; URDHO{" "}
+            FIDARAR AI, FIDARAR Business, WHYTRL Code; URDHO{" "}
             {t(lang, "as a partner", "পার্টনার হিসেবে")}
           </li>
           <li>
@@ -555,8 +563,8 @@ export function PressPage() {
             <strong>{t(lang, "Languages:", "ভাষা:")}</strong> English / বাংলা
           </li>
           <li>
-            <strong>{t(lang, "Contact:", "যোগাযোগ:")}</strong> {EMAIL} ·{" "}
-            Email {EMAIL}
+            <strong>{t(lang, "Contact:", "যোগাযোগ:")}</strong>{" "}
+            {t(lang, "Email only —", "শুধু ইমেইল —")} {EMAIL}
           </li>
         </ul>
         <p>
@@ -599,6 +607,20 @@ export function PressPage() {
               "নামটি WHYTRL (সব বড় হাতের অক্ষরে) লিখুন। পুরো নাম Why Technology And Research Labs।",
             )}
           </li>
+          <li>
+            {t(
+              lang,
+              "Our AI product is FIDARAR AI. Please do not rename it — WHYTRL is the company, FIDARAR AI is the product.",
+              "আমাদের AI প্রোডাক্টের নাম FIDARAR AI। অনুগ্রহ করে নাম বদলাবেন না — WHYTRL কোম্পানি, FIDARAR AI প্রোডাক্ট।",
+            )}
+          </li>
+          <li>
+            {t(
+              lang,
+              "Product status badges on this website state where each product stands today. Please check the product page — or ask us — before publishing a price, launch date or statistic about WHYTRL.",
+              "এই ওয়েবসাইটের প্রোডাক্ট স্ট্যাটাস ব্যাজে লেখা থাকে প্রতিটি প্রোডাক্ট আজ কোথায় আছে। WHYTRL সম্পর্কে দাম, লঞ্চের তারিখ বা পরিসংখ্যান প্রকাশের আগে প্রোডাক্ট পেজ দেখুন — অথবা আমাদের জিজ্ঞেস করুন।",
+            )}
+          </li>
         </ul>
       </section>
 
@@ -610,8 +632,8 @@ export function PressPage() {
             <p>
               {t(
                 lang,
-                `For interviews, quotes or asset requests, email ${EMAIL} with “Press” in the subject.`,
-                `সাক্ষাৎকার, উদ্ধৃতি বা অ্যাসেটের অনুরোধের জন্য বিষয়ে “Press” লিখে ${EMAIL}-এ ইমেইল করুন।`,
+                `For interviews, quotes or asset requests, email ${EMAIL} with “Press” in the subject. Email is our only public contact.`,
+                `সাক্ষাৎকার, উদ্ধৃতি বা অ্যাসেটের অনুরোধের জন্য বিষয়ে “Press” লিখে ${EMAIL}-এ ইমেইল করুন। ইমেইলই আমাদের একমাত্র সবার জন্য যোগাযোগ।`,
               )}
             </p>
             <a className="card-link" href={`mailto:${EMAIL}?subject=Press`}>

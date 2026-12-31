@@ -8,7 +8,7 @@ export function FaqSection({ lang }: { lang: Lang }) {
   const [open, setOpen] = useState(0);
 
   return (
-    <section className="sec" id="faq">
+    <section className="sec" id="faq" data-reveal>
       <div className="wrap">
         <div className="sec-head">
           <div>

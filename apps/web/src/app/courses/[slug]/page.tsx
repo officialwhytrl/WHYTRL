@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { courseBySlug, courseCategories, courseSlug, courses } from "@/data/courses";
 import { CourseDetail } from "@/components/pages/Phase4Public";
 import { env } from "@/lib/env";
+import { pageMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
   return courses.map((c) => ({ slug: courseSlug(c.name) }));
@@ -18,16 +19,14 @@ export async function generateMetadata({
   if (!course) return { title: "Course not found" };
   const category = courseCategories.find((c) => c.id === course.category);
   const description = `Ask WHYTRL about the ${course.name} course${category ? ` (${category.en})` : ""} — one of 186 subjects in the WHYTRL catalogue. Scope and pace are agreed with you directly.`;
-  return {
+  return pageMetadata({
     title: `${course.name} course`,
     description,
-    alternates: { canonical: `/courses/${slug}` },
-    openGraph: {
-      title: `${course.name} course — WHYTRL`,
-      description,
-      ...(course.logo ? { images: [course.logo] } : {}),
-    },
-  };
+    path: `/courses/${slug}`,
+    ...(course.logo
+      ? { image: course.logo, imageAlt: `${course.name} logo` }
+      : {}),
+  });
 }
 
 export default async function Page({

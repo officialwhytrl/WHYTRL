@@ -252,3 +252,31 @@
 .p3-field input,.p3-field select,.p3-field textarea,.p3-search input{margin-bottom:0}
 .p3-field label,.p3-search label{margin-bottom:0}
 .p3-explorer-pre{max-width:100%}
+
+/* ===== Visual system polish (2026-12-31) ===== */
+.p3-form{gap:var(--s5)}
+.p3-form-grid{gap:var(--s4)}
+.p3-field{gap:var(--s2)}
+.p3-field > span{font-size:var(--text-body-sm)}
+.p3-field input,.p3-field select,.p3-field textarea{
+  border:var(--card-border);border-radius:var(--r-md);
+  padding:12px 16px;min-height:48px;line-height:1.55}
+.p3-field input:focus-visible,.p3-field select:focus-visible,
+.p3-field textarea:focus-visible,.p3-search input:focus-visible{
+  outline:3px solid var(--focus);outline-offset:1px;border-color:var(--blue)}
+.p3-success,.p3-ticket-result,.p3-explorer-form{
+  border:var(--card-border);border-radius:var(--r-lg);
+  box-shadow:var(--elev-1);padding:var(--s8)}
+.p3-reference{border-radius:var(--r-md)}
+.p3-search input{border:var(--card-border);min-height:52px;padding:12px 20px}
+.p3-logo-card img,.p3-swatch-card .p3-swatch{border-radius:var(--r-md)}
+.p3-explorer-pre{border-radius:var(--r-md);line-height:1.65}
+.p3-banner{padding:var(--s2) var(--s6)}
+.p3-banner-close{transition:background .16s ease}
+.p3-banner-close:hover{background:rgba(160,205,250,.16)}
+.p3-banner-close:focus-visible,.p3-banner-link:focus-visible{
+  outline:3px solid var(--sky);outline-offset:2px}
+.p3-banner-link{text-underline-offset:3px}
+@media (max-width:560px){
+  .p3-success,.p3-ticket-result,.p3-explorer-form{padding:var(--s6) var(--s5)}
+}

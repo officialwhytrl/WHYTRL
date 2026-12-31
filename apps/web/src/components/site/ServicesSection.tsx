@@ -14,7 +14,7 @@ export function ServicesSection({
   const [open, setOpen] = useState(0);
 
   return (
-    <section className="sec" id="services">
+    <section className="sec" id="services" data-reveal>
       <div className="wrap">
         <div className="sec-head">
           <div>

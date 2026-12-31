@@ -8,7 +8,9 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/admin", "/api/"],
+        // Private/auth surfaces only. Noindex pages (/login, /saved,
+        // /offline) stay crawlable so crawlers can see the noindex.
+        disallow: ["/admin", "/api/", "/account"],
       },
     ],
     sitemap: `${base}/sitemap.xml`,

@@ -1,12 +1,11 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { ProductsIndex } from "@/components/pages/Products";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Products",
   description: "The WHYTRL product family: Cyberlocked, FIDARAR AI, FIDARAR Business, WHYTRL Code and partner URDHO.",
-  alternates: { canonical: "/products" },
-  openGraph: { title: "Products — WHYTRL", description: "The WHYTRL product family: Cyberlocked, FIDARAR AI, FIDARAR Business, WHYTRL Code and partner URDHO." },
-};
+  path: "/products",
+});
 
 export default function Page() {
   return <ProductsIndex />;

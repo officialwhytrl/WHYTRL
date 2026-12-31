@@ -89,3 +89,34 @@ form.brief .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   .admin-main{padding:24px 14px}
   .admin-panel{padding:4px 12px 16px}
 }
+
+/* ===== Visual system polish (2026-12-31): auth + admin surfaces ===== */
+.auth-card{border:var(--card-border);border-radius:var(--r-xl);
+  box-shadow:var(--elev-2);padding:var(--s10) var(--s8)}
+.auth-card h1{font-size:1.75rem;letter-spacing:-.015em;line-height:1.2}
+html[lang="bn"] .auth-card h1{letter-spacing:0;line-height:1.4}
+.auth-card p{line-height:1.65}
+.auth-provider{border:var(--card-border);border-radius:var(--r-md);
+  box-shadow:var(--elev-1);
+  transition:border-color .16s ease,transform .16s ease,box-shadow .16s ease}
+.auth-provider:hover:not(:disabled){border-color:var(--blue);
+  transform:translateY(-1px);box-shadow:var(--elev-2)}
+.auth-provider:active:not(:disabled){transform:translateY(0);box-shadow:var(--elev-1)}
+.auth-error,.auth-setup,.form-status{border-radius:var(--r-md);line-height:1.55}
+.admin-card,.admin-panel{border:var(--card-border);border-radius:var(--r-lg);
+  box-shadow:var(--elev-1)}
+.admin-card{padding:var(--s6)}
+.admin-card b{letter-spacing:-.02em;margin-bottom:var(--s1)}
+.admin-main h1{letter-spacing:-.015em;line-height:1.15}
+html[lang="bn"] .admin-main h1{letter-spacing:0;line-height:1.35}
+.admin-nav a{border-radius:var(--r-sm);transition:background .16s ease}
+.admin-nav a:active{background:rgba(255,255,255,.14)}
+.admin-signout{border-radius:var(--r-md);transition:background .16s ease}
+.admin-signout:hover{background:rgba(255,255,255,.1)}
+.admin-table th{letter-spacing:.08em}
+.admin-table td{padding:14px 10px;line-height:1.55}
+.admin-select{border-radius:var(--r-sm)}
+@media (max-width:560px){.auth-card{padding:var(--s8) var(--s5)}}
+@media (prefers-reduced-motion:reduce){
+  .auth-provider:hover:not(:disabled){transform:none}
+}

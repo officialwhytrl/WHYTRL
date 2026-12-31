@@ -40,7 +40,7 @@ export function HeroSection({ lang }: { lang: Lang }) {
         <span>Fig. 01</span>
         <span>{lang === "en" ? "The WHYTRL mark" : "WHYTRL-এর চিহ্ন"}</span>
       </div>
-      <img src={"/assets/brand/whytrl-logo.jpg"} alt={"WHYTRL logo — a blue and a silver ribbon interlocking to form a W"} />
+      <img src={"/assets/brand/whytrl-logo.jpg"} alt={"WHYTRL logo — a blue and a silver ribbon interlocking to form a W"} width={601} height={480} fetchPriority="high" decoding="async" />
       <figcaption>
         <span className={"cap-name"}>WHYTRL</span>
         <span className={"legend"}>
