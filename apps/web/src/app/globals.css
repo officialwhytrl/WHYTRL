@@ -288,10 +288,11 @@
   .status.product{border-color:rgba(11,111,196,.6);color:var(--blue);background:#eaf4ff}
   .thumb.product-cyber{background:#fff}
   .thumb.product-cyber::before{background-image:none}
-  .thumb.product-cyber .fig-no{color:var(--blue)}
+  .thumb.product-cyber .fig-no{color:#0b6fc4}
   .thumb img.cyberlocked-logo{width:min(300px,82%);height:auto;aspect-ratio:1/1;object-fit:contain;mix-blend-mode:normal;display:block}
-  .product-cyber .product-kicker{color:var(--blue)}
-  .product-cyber .product-name{color:var(--ink)}
+  .product-cyber .product-kicker{color:#0b6fc4}
+  .product-cyber .product-name{color:#0a1628}
+  .product-cyber .product-name span{color:#0b6fc4}
   .thumb.product-ai{background:radial-gradient(430px 290px at 82% 0%,rgba(147,112,255,.42),transparent 66%),radial-gradient(380px 280px at 8% 105%,rgba(46,163,242,.4),transparent 65%),linear-gradient(160deg,#101d4d,#07182f 80%)}
   .thumb.product-biz{background:radial-gradient(430px 280px at 50% -8%,rgba(45,212,160,.32),transparent 68%),linear-gradient(165deg,#06382f,#041f22 80%)}
   .thumb.product-code{background:radial-gradient(430px 280px at 50% -8%,rgba(46,163,242,.38),transparent 68%),linear-gradient(165deg,#0a2a52,#04182e 80%)}
