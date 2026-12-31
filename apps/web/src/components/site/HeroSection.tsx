@@ -28,12 +28,12 @@ export function HeroSection({ lang }: { lang: Lang }) {
       <div className={"hero-contact"}>
         <a href={"mailto:officialwhytrl@gmail.com"}>{lang === "en" ? "Email us ↗" : "ইমেইল করুন ↗"}</a>
       </div>
-      <div className={"stats"} aria-label={"WHYTRL in numbers"}>
-        <div className={"stat"}><b>04</b><small>{lang === "en" ? "Team members" : "টিম সদস্য"}</small></div>
-        <div className={"stat"}><b>06</b><small>{lang === "en" ? "Products & projects" : "প্রোডাক্ট ও প্রজেক্ট"}</small></div>
-        <div className={"stat"}><b>02</b><small>{lang === "en" ? "Languages" : "ভাষা"}</small></div>
-        <div className={"stat"}><b>01<em>?</em></b><small>{lang === "en" ? "Big question" : "বড় প্রশ্ন"}</small></div>
-      </div>
+      <nav className={"hero-products"} aria-label={lang === "en" ? "WHYTRL products" : "WHYTRL প্রোডাক্ট"}>
+        <a href={"/products/cyberlocked"}>Cyberlocked</a>
+        <a href={"/products/fidarar-ai"}>FIDARAR AI</a>
+        <a href={"/products/fidarar-business"}>FIDARAR Business</a>
+        <a href={"/products/whytrl-code"}>WHYTRL Code</a>
+      </nav>
     </div>
     <figure className={"fig"}>
       <div className={"fig-head"}>
