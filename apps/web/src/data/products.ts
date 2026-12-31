@@ -124,6 +124,7 @@ export const products: Product[] = [
     slug: "whytrl-code",
     name: "WHYTRL Code",
     glyph: "</>",
+    externalUrl: "https://whytrl-code.vercel.app",
     en: {
       tagline: "Browser code editor with FIDARAR AI built in",
       summary:
@@ -134,9 +135,9 @@ export const products: Product[] = [
         "A JavaScript debugger with breakpoints, stepping, watch expressions and variable inspection sits alongside a test runner, formatting, rename, go-to-definition, references, code folding and multi-cursor editing. JSON, CSV, image and Markdown files get rich views, and tasks, automations, a shortcuts editor, line comments and workspace sharing round out the workspace.",
         "WHYTRL Code also has a VS Code-style extension system. The Extensions view (Ctrl+Shift+X) offers search, categories, installed and enabled lists, and a details page for each extension with its README, publisher and permissions. The WHYTRL Extension Gallery includes 15 real, installable extensions — among them a FIDARAR AI Prompt Pack, Bangla snippets, TODO, JSON, Markdown and Git tools, themes and a বাংলা interface — with no invented download counts or ratings, and no hosted marketplace yet. Extensions declare a package.json-style manifest with contribution points for commands, keybindings, themes, snippets, languages, views and settings, run in a sandboxed extension host with lazy activation and a permissions consent prompt, and can be installed from a .whyext file or URL. You can also scaffold and package your own extension, with developer documentation included. Declarative VS Code themes and snippets can be imported; VS Code Marketplace code extensions are honestly not compatible, because the API and host are WHYTRL Code's own.",
         "JavaScript runs right in the editor, with results in the Output panel, and HTML and Markdown preview live with their linked CSS and JavaScript. Python and C++ files can be edited today; running them in the browser is not available yet, so those files are downloaded to run on your own computer. We would rather state that plainly than promise what the editor does not do yet.",
-        "WHYTRL Code is currently a web version (v3.1.0) under active development, and a public link is not yet available. There is no public download, price or launch date to announce yet — when there is, it will be announced here. If you want to try it, follow its progress, or tell us what your কেন needs from a code editor, contact WHYTRL.",
+        "WHYTRL Code is live on the web (v3.1.0) at whytrl-code.vercel.app — open it in your browser and start writing, no install needed. It is under active development; there is no desktop download or price to announce yet. Try it, and tell us what your কেন needs from a code editor.",
       ],
-      status: "WHYTRL Product · Web version v3.1.0",
+      status: "WHYTRL Product · Live · Web version v3.1.0",
       relation:
         "The builder's workspace of the family — where FIDARAR AI is put to work inside a real editor, in বাংলা and English.",
     },
@@ -150,9 +151,9 @@ export const products: Product[] = [
         "Breakpoint, stepping, watch expression ও variable inspection সহ JavaScript debugger-এর পাশাপাশি আছে test runner, formatting, rename, go-to-definition, references, code folding ও multi-cursor editing। JSON, CSV, image ও Markdown ফাইলের rich view আছে; tasks, automations, shortcuts editor, line comment ও workspace sharing দিয়ে workspace পূর্ণ হয়।",
         "WHYTRL Code-এ VS Code-ধাঁচের extension system-ও আছে। Extensions view-তে (Ctrl+Shift+X) search, category, installed ও enabled তালিকা এবং প্রতিটি extension-এর README, publisher ও permission সহ details page পাওয়া যায়। WHYTRL Extension Gallery-তে আছে ১৫টি সত্যিকারের install করা যায় এমন extension — যার মধ্যে FIDARAR AI Prompt Pack, Bangla snippets, TODO, JSON, Markdown ও Git tools, theme এবং বাংলা interface রয়েছে — কোনো বানানো download সংখ্যা বা rating ছাড়া, আর hosted marketplace এখনো নেই। Extension-গুলো package.json-ধাঁচের manifest-এ commands, keybindings, themes, snippets, languages, views ও settings-এর contribution point ঘোষণা করে, sandboxed extension host-এ lazy activation ও permission consent prompt সহ চলে, এবং .whyext file বা URL থেকে install করা যায়। নিজের extension scaffold করে package-ও করা যায়, developer documentation সহ। Declarative VS Code theme ও snippet import করা যায়; তবে সৎভাবে বলতে হয়, VS Code Marketplace-এর code extension compatible নয়, কারণ API ও host WHYTRL Code-এর নিজের।",
         "JavaScript এডিটরের ভেতরেই চলে, ফলাফল দেখা যায় Output panel-এ; HTML ও Markdown linked CSS ও JavaScript সহ live preview হয়। Python ও C++ ফাইল এখন edit করা যায়; ব্রাউজারে সেগুলো চালানো এখনো যায় না, তাই ওই ফাইলগুলো download করে নিজের computer-এ চালাতে হয়। এডিটর যা এখনো করে না, তা প্রতিশ্রুতি দেওয়ার চেয়ে সোজাসুজি বলাই ভালো।",
-        "WHYTRL Code এখন সক্রিয় উন্নয়নের অধীনে থাকা একটি ওয়েব সংস্করণ (v3.1.0), public link এখনো পাওয়া যাচ্ছে না। এখনো কোনো public download, দাম বা লঞ্চের তারিখ ঘোষণার মতো নেই — হলে এখানেই ঘোষণা হবে। চেষ্টা করে দেখতে, অগ্রগতি জানতে, বা কোড এডিটর থেকে আপনার কেন-এর কী দরকার তা জানাতে WHYTRL-এর সাথে যোগাযোগ করুন।",
+        "WHYTRL Code এখন ওয়েবে live (v3.1.0) — whytrl-code.vercel.app-এ ব্রাউজারেই খুলে লেখা শুরু করুন, install লাগবে না। এটি সক্রিয় উন্নয়নের অধীনে আছে; desktop download বা দাম ঘোষণার মতো এখনো কিছু নেই। চেষ্টা করে দেখুন, আর কোড এডিটর থেকে আপনার কেন-এর কী দরকার তা আমাদের জানান।",
       ],
-      status: "WHYTRL প্রোডাক্ট · ওয়েব সংস্করণ v3.1.0",
+      status: "WHYTRL প্রোডাক্ট · Live · ওয়েব সংস্করণ v3.1.0",
       relation:
         "পরিবারের নির্মাতার ওয়ার্কস্পেস — যেখানে FIDARAR AI বাস্তব এডিটরের ভেতরে কাজ করে, বাংলা ও English দুই ভাষাতেই।",
     },

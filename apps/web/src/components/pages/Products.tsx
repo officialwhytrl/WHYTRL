@@ -86,13 +86,13 @@ export function ProductsIndex() {
             </p>
           </article>
           <article className="info-card">
-            <p className="launcher-status">{t(lang, "Web version v3.1.0", "ওয়েব সংস্করণ v3.1.0")}</p>
-            <h3>{t(lang, "Real software, link not public yet", "বাস্তব সফটওয়্যার, লিংক এখনো সবার জন্য নয়")}</h3>
+            <p className="launcher-status">{t(lang, "Live · Web version v3.1.0", "Live · ওয়েব সংস্করণ v3.1.0")}</p>
+            <h3>{t(lang, "Real software, live today", "বাস্তব সফটওয়্যার, আজই live")}</h3>
             <p>
               {t(
                 lang,
-                "WHYTRL Code is a working browser editor at v3.1.0. Its public link, download and price are not announced yet — the product page states its limits as plainly as its features.",
-                "WHYTRL Code v3.1.0-এ থাকা একটি কার্যকর ব্রাউজার এডিটর। এর public link, download ও দাম এখনো ঘোষণা হয়নি — প্রোডাক্ট পেজে ফিচারের মতোই সীমাবদ্ধতাও সোজাসুজি লেখা আছে।",
+                "WHYTRL Code is a working browser editor at v3.1.0, live at whytrl-code.vercel.app — open it and start writing. The product page states its limits as plainly as its features.",
+                "WHYTRL Code v3.1.0-এ থাকা একটি কার্যকর ব্রাউজার এডিটর, live আছে whytrl-code.vercel.app-এ — খুলেই লেখা শুরু করুন। প্রোডাক্ট পেজে ফিচারের মতোই সীমাবদ্ধতাও সোজাসুজি লেখা আছে।",
               )}
             </p>
           </article>
@@ -169,7 +169,7 @@ export function ProductDetail({ product }: { product: Product }) {
             </Link>
             {product.externalUrl && (
               <a className="btn" href={product.externalUrl} target="_blank" rel="noopener">
-                {t(lang, "Visit the URDHO website ↗", "URDHO ওয়েবসাইট দেখুন ↗")}
+                {product.slug === "whytrl-code" ? t(lang, "Open WHYTRL Code ↗", "WHYTRL Code খুলুন ↗") : t(lang, "Visit the URDHO website ↗", "URDHO ওয়েবসাইট দেখুন ↗")}
               </a>
             )}
             <a
