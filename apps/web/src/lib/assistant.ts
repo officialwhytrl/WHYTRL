@@ -116,11 +116,11 @@ export function answerQuestion(question: string, lang: Lang): AssistantAnswer {
     return {
       text: course
         ? bn
-          ? `হ্যাঁ, ${course.name} আমাদের ১৮৬টি কোর্স বিষয়ের তালিকায় আছে। কার্ডে ট্যাপ করলে বিবরণ পেজ খুলবে — সেখানে ফ্রি PDF ও অফিসিয়াল রিসোর্স পড়তে পারবেন।`
-          : `Yes — ${course.name} is in our catalogue of 186 course subjects. Tap its card to open the detail page with free PDFs and official resources to read.`
+          ? `হ্যাঁ, ${course.name} আমাদের ২২০টি কোর্স বিষয়ের তালিকায় আছে। কার্ডে ট্যাপ করলে বিবরণ পেজ খুলবে — সেখানে ফ্রি PDF ও অফিসিয়াল রিসোর্স পড়তে পারবেন।`
+          : `Yes — ${course.name} is in our catalogue of 220 course subjects. Tap its card to open the detail page with free PDFs and official resources to read.`
         : bn
-          ? "আমাদের তালিকায় ১৮৬টি কোর্স বিষয় আছে — প্রোগ্রামিং ভাষা থেকে ডিজাইন পর্যন্ত। কোর্স পেজে খুঁজে দেখুন, পছন্দেরটা সেভও করে রাখতে পারবেন।"
-          : "Our catalogue lists 186 course subjects, from programming languages to design. Search the courses page — you can also bookmark subjects to your saved list.",
+          ? "আমাদের তালিকায় ২২০টি কোর্স বিষয় আছে — প্রোগ্রামিং ভাষা থেকে ডিজাইন পর্যন্ত। কোর্স পেজে খুঁজে দেখুন, পছন্দেরটা সেভও করে রাখতে পারবেন।"
+          : "Our catalogue lists 220 course subjects, from programming languages to design. Search the courses page — you can also bookmark subjects to your saved list.",
       links: [
         ...(course
           ? [{ href: `/courses/${courseSlug(course.name)}`, label: `${course.name} ${bn ? "কোর্স" : "course"}` }]

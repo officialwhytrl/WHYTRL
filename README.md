@@ -15,7 +15,7 @@ CI: https://github.com/officialwhytrl/WHYTRL/actions/workflows/ci.yml
 
 | Area | Details |
 | --- | --- |
-| Public website | Multi-page company site: home (hero, About, Team, Work, Services, Courses, FAQ, Contact), `/products` + per-product pages (Cyberlocked, FIDARAR AI, FIDARAR Business, URDHO), `/services`, `/courses` (186 subjects, 132 real logos), `/company` + team/careers/newsroom, `/support`, `/contact`, `/security`, `/developers`, `/privacy`, `/terms`, `/search`, custom 404. Mega-menu header, site search with suggestions, dark/light mode, sitemap + robots + JSON-LD |
+| Public website | Multi-page company site: home (hero, About, Team, Work, Services, Courses, FAQ, Contact), `/products` + per-product pages (Cyberlocked, FIDARAR AI, FIDARAR Business, URDHO), `/services`, `/courses` (220 subjects, 145 real logos), `/company` + team/careers/newsroom, `/support`, `/contact`, `/security`, `/developers`, `/privacy`, `/terms`, `/search`, custom 404. Mega-menu header, site search with suggestions, dark/light mode, sitemap + robots + JSON-LD |
 | Languages | English / বাংলা toggle with equal-size segments, persisted across pages |
 | Login | Google and Microsoft Entra ID via Auth.js — WHYTRL never stores passwords |
 | Admin panel | `/admin` — dashboard, enquiries, users & roles, courses, security & audit logs |
@@ -53,7 +53,7 @@ whytrl-platform/
 npm install
 cp .env.example apps/web/.env.local   # then fill in values (see docs)
 npm run db:migrate                    # needs DATABASE_URL
-npm run db:seed                       # loads the 186-course catalogue
+npm run db:seed                       # loads the 220-course catalogue
 npm run dev                           # http://localhost:3000
 ```
 
@@ -169,7 +169,7 @@ Full details: [docs/SECURITY.md](docs/SECURITY.md).
   enrolment (manual entry + otpauth link), recovery codes (hashed, shown
   once), and a per-session step-up gate (`/admin/verify`) for admins with
   2FA enabled. Secrets are AES-256-GCM-encrypted at rest.
-- **Course detail pages** (`/courses/<slug>`, all 186): logo, category,
+- **Course detail pages** (`/courses/<slug>`, all 220): logo, category,
   related courses, ask-prefill to `/contact`, share buttons, honest
   Course JSON-LD (no price/duration claims), sitemap entries. Each page
   lists free PDFs & learning resources (444 verified links to official

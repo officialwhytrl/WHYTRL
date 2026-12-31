@@ -230,10 +230,10 @@ describe("quote estimator", () => {
 });
 
 describe("course slugs", () => {
-  it("all 186 slugs are unique and URL-safe", () => {
-    expect(courses).toHaveLength(186);
+  it("all 220 slugs are unique and URL-safe", () => {
+    expect(courses).toHaveLength(220);
     const slugs = courses.map((c) => courseSlug(c.name));
-    expect(new Set(slugs).size).toBe(186);
+    expect(new Set(slugs).size).toBe(220);
     for (const slug of slugs) expect(slug).toMatch(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
   });
 

@@ -5,11 +5,11 @@ export interface Course {
   symbol: string;
   color: string;
   category: CourseCategory;
-  /** Real brand/project logo under /public/assets/logos (132 courses). */
+  /** Real brand/project logo under /public/assets/logos (145 courses). */
   logo?: string;
   /** True when the logo is dark and needs a light plate on the dark card. */
   lightPlate?: boolean;
-  /** Generic subject icon key (54 subjects have no single official logo). */
+  /** Generic subject icon key (75 subjects have no single official logo). */
   icon?: string;
 }
 
@@ -26,7 +26,7 @@ export const courseCategories: { id: CourseCategory | "all"; en: string; bn: str
 ];
 
 /**
- * WHYTRL course catalogue — 186 subjects migrated from the original website.
+ * WHYTRL course catalogue — 220 subjects migrated from the original website.
  * Logo files live in public/assets/logos/. All product names and logos
  * belong to their respective owners; listing a course does not imply
  * endorsement or partnership.
@@ -510,6 +510,257 @@ export const courses: Course[] = [
     "color": "#ffcc66",
     "category": "languages",
     "icon": "regex"
+  },
+  {
+    "name": "Move",
+    "symbol": "MV",
+    "color": "#5a6b7a",
+    "category": "languages",
+    "icon": "code"
+  },
+  {
+    "name": "Vyper",
+    "symbol": "VY",
+    "color": "#3776AB",
+    "category": "languages",
+    "logo": "/assets/logos/vyper.png",
+    "lightPlate": false
+  },
+  {
+    "name": "Cairo",
+    "symbol": "CA",
+    "color": "#FF4F00",
+    "category": "languages",
+    "icon": "code"
+  },
+  {
+    "name": "Noir",
+    "symbol": "NO",
+    "color": "#8a8a8a",
+    "category": "languages",
+    "icon": "code"
+  },
+  {
+    "name": "Gleam",
+    "symbol": "GL",
+    "color": "#FFAFF3",
+    "category": "languages",
+    "logo": "/assets/logos/gleam.png",
+    "lightPlate": false
+  },
+  {
+    "name": "Odin",
+    "symbol": "OD",
+    "color": "#3882D2",
+    "category": "languages",
+    "logo": "/assets/logos/odin.png",
+    "lightPlate": false
+  },
+  {
+    "name": "V",
+    "symbol": "V",
+    "color": "#5D87BF",
+    "category": "languages",
+    "logo": "/assets/logos/vlang.png",
+    "lightPlate": false
+  },
+  {
+    "name": "Carbon",
+    "symbol": "CB",
+    "color": "#6b6b6b",
+    "category": "languages",
+    "icon": "code"
+  },
+  {
+    "name": "Mojo",
+    "symbol": "MJ",
+    "color": "#AF2528",
+    "category": "languages",
+    "icon": "code"
+  },
+  {
+    "name": "Elm",
+    "symbol": "ELM",
+    "color": "#1293D8",
+    "category": "languages",
+    "logo": "/assets/logos/elm.png",
+    "lightPlate": false
+  },
+  {
+    "name": "ReScript",
+    "symbol": "RS",
+    "color": "#E6484F",
+    "category": "languages",
+    "logo": "/assets/logos/rescript.png",
+    "lightPlate": false
+  },
+  {
+    "name": "PureScript",
+    "symbol": "PS",
+    "color": "#8a8fa3",
+    "category": "languages",
+    "logo": "/assets/logos/purescript.png",
+    "lightPlate": false
+  },
+  {
+    "name": "ClojureScript",
+    "symbol": "CLS",
+    "color": "#5881D8",
+    "category": "languages",
+    "logo": "/assets/logos/clojurescript.png",
+    "lightPlate": false
+  },
+  {
+    "name": "Racket",
+    "symbol": "RK",
+    "color": "#9F1D20",
+    "category": "languages",
+    "logo": "/assets/logos/racket.png",
+    "lightPlate": false
+  },
+  {
+    "name": "Common Lisp",
+    "symbol": "CL",
+    "color": "#8a8a8a",
+    "category": "languages",
+    "logo": "/assets/logos/commonlisp.png",
+    "lightPlate": false
+  },
+  {
+    "name": "Standard ML",
+    "symbol": "SML",
+    "color": "#B22222",
+    "category": "languages",
+    "icon": "code"
+  },
+  {
+    "name": "Idris",
+    "symbol": "ID",
+    "color": "#B30000",
+    "category": "languages",
+    "logo": "/assets/logos/idris.png",
+    "lightPlate": false
+  },
+  {
+    "name": "Agda",
+    "symbol": "AG",
+    "color": "#2E6DA4",
+    "category": "languages",
+    "icon": "code"
+  },
+  {
+    "name": "Lean",
+    "symbol": "LN",
+    "color": "#3D6AC9",
+    "category": "languages",
+    "icon": "code"
+  },
+  {
+    "name": "Rocq",
+    "symbol": "RQ",
+    "color": "#FF540A",
+    "category": "languages",
+    "icon": "code"
+  },
+  {
+    "name": "Forth",
+    "symbol": "4TH",
+    "color": "#5a5aa8",
+    "category": "languages",
+    "icon": "code"
+  },
+  {
+    "name": "APL",
+    "symbol": "APL",
+    "color": "#FF7F00",
+    "category": "languages",
+    "logo": "/assets/logos/apl.png",
+    "lightPlate": false
+  },
+  {
+    "name": "J",
+    "symbol": "J",
+    "color": "#5a5aa8",
+    "category": "languages",
+    "icon": "code"
+  },
+  {
+    "name": "Chapel",
+    "symbol": "CH",
+    "color": "#5a5aa8",
+    "category": "languages",
+    "icon": "code"
+  },
+  {
+    "name": "Haxe",
+    "symbol": "HX",
+    "color": "#EA8220",
+    "category": "languages",
+    "logo": "/assets/logos/haxe.png",
+    "lightPlate": false
+  },
+  {
+    "name": "Pony",
+    "symbol": "PO",
+    "color": "#FFC369",
+    "category": "languages",
+    "icon": "code"
+  },
+  {
+    "name": "BQN",
+    "symbol": "BQN",
+    "color": "#2B8C6F",
+    "category": "languages",
+    "icon": "code"
+  },
+  {
+    "name": "Koka",
+    "symbol": "KK",
+    "color": "#128270",
+    "category": "languages",
+    "icon": "code"
+  },
+  {
+    "name": "Roc",
+    "symbol": "ROC",
+    "color": "#7D59DD",
+    "category": "languages",
+    "icon": "code"
+  },
+  {
+    "name": "Unison",
+    "symbol": "UN",
+    "color": "#8a8fa3",
+    "category": "languages",
+    "icon": "code"
+  },
+  {
+    "name": "Grain",
+    "symbol": "GR",
+    "color": "#FF8200",
+    "category": "languages",
+    "icon": "code"
+  },
+  {
+    "name": "Janet",
+    "symbol": "JT",
+    "color": "#09A5B8",
+    "category": "languages",
+    "icon": "code"
+  },
+  {
+    "name": "Fennel",
+    "symbol": "FN",
+    "color": "#4CAF50",
+    "category": "languages",
+    "icon": "code"
+  },
+  {
+    "name": "Smalltalk",
+    "symbol": "ST",
+    "color": "#1277B4",
+    "category": "languages",
+    "icon": "code"
   },
   {
     "name": "React",
@@ -1169,302 +1420,302 @@ export const courses: Course[] = [
     "icon": "clapper"
   },
   {
-      "name": "Network Security",
-      "symbol": "NS",
-      "color": "#38bdf8",
-      "category": "security",
-      "icon": "shield"
+    "name": "Network Security",
+    "symbol": "NS",
+    "color": "#38bdf8",
+    "category": "security",
+    "icon": "shield"
   },
   {
-      "name": "Penetration Testing",
-      "symbol": "PT",
-      "color": "#f87171",
-      "category": "security",
-      "icon": "bug"
+    "name": "Penetration Testing",
+    "symbol": "PT",
+    "color": "#f87171",
+    "category": "security",
+    "icon": "bug"
   },
   {
-      "name": "Digital Forensics",
-      "symbol": "DF",
-      "color": "#a78bfa",
-      "category": "security",
-      "icon": "regex"
+    "name": "Digital Forensics",
+    "symbol": "DF",
+    "color": "#a78bfa",
+    "category": "security",
+    "icon": "regex"
   },
   {
-      "name": "Cryptography",
-      "symbol": "Cr",
-      "color": "#fbbf24",
-      "category": "security",
-      "icon": "lock"
+    "name": "Cryptography",
+    "symbol": "Cr",
+    "color": "#fbbf24",
+    "category": "security",
+    "icon": "lock"
   },
   {
-      "name": "Security Operations (SOC)",
-      "symbol": "SOC",
-      "color": "#34d399",
-      "category": "security",
-      "icon": "radar"
+    "name": "Security Operations (SOC)",
+    "symbol": "SOC",
+    "color": "#34d399",
+    "category": "security",
+    "icon": "radar"
   },
   {
-      "name": "Web Application Security",
-      "symbol": "WAS",
-      "color": "#fb7185",
-      "category": "security",
-      "icon": "shield"
+    "name": "Web Application Security",
+    "symbol": "WAS",
+    "color": "#fb7185",
+    "category": "security",
+    "icon": "shield"
   },
   {
-      "name": "Malware Analysis",
-      "symbol": "MA",
-      "color": "#ef4444",
-      "category": "security",
-      "icon": "bug"
+    "name": "Malware Analysis",
+    "symbol": "MA",
+    "color": "#ef4444",
+    "category": "security",
+    "icon": "bug"
   },
   {
-      "name": "Cloud Security",
-      "symbol": "CS",
-      "color": "#60a5fa",
-      "category": "security",
-      "icon": "cloud"
+    "name": "Cloud Security",
+    "symbol": "CS",
+    "color": "#60a5fa",
+    "category": "security",
+    "icon": "cloud"
   },
   {
-      "name": "CompTIA Security+",
-      "symbol": "S+",
-      "color": "#e11d48",
-      "category": "security",
-      "icon": "shield"
+    "name": "CompTIA Security+",
+    "symbol": "S+",
+    "color": "#e11d48",
+    "category": "security",
+    "icon": "shield"
   },
   {
-      "name": "Data Analyst",
-      "symbol": "DA",
-      "color": "#38bdf8",
-      "category": "data",
-      "icon": "chart-bar"
+    "name": "Data Analyst",
+    "symbol": "DA",
+    "color": "#38bdf8",
+    "category": "data",
+    "icon": "chart-bar"
   },
   {
-      "name": "Statistics",
-      "symbol": "St",
-      "color": "#818cf8",
-      "category": "data",
-      "icon": "chart-line"
+    "name": "Statistics",
+    "symbol": "St",
+    "color": "#818cf8",
+    "category": "data",
+    "icon": "chart-line"
   },
   {
-      "name": "Data Visualization",
-      "symbol": "DV",
-      "color": "#f472b6",
-      "category": "data",
-      "icon": "chart-bar"
+    "name": "Data Visualization",
+    "symbol": "DV",
+    "color": "#f472b6",
+    "category": "data",
+    "icon": "chart-bar"
   },
   {
-      "name": "Apache Spark",
-      "symbol": "Sp",
-      "color": "#e25a1c",
-      "category": "data",
-      "logo": "/assets/logos/apache-spark.png",
-      "lightPlate": false
+    "name": "Apache Spark",
+    "symbol": "Sp",
+    "color": "#e25a1c",
+    "category": "data",
+    "logo": "/assets/logos/apache-spark.png",
+    "lightPlate": false
   },
   {
-      "name": "Apache Kafka",
-      "symbol": "Kf",
-      "color": "#ffffff",
-      "category": "data",
-      "logo": "/assets/logos/apache-kafka.png",
-      "lightPlate": true
+    "name": "Apache Kafka",
+    "symbol": "Kf",
+    "color": "#ffffff",
+    "category": "data",
+    "logo": "/assets/logos/apache-kafka.png",
+    "lightPlate": true
   },
   {
-      "name": "Hadoop",
-      "symbol": "Hd",
-      "color": "#fbbf24",
-      "category": "data",
-      "logo": "/assets/logos/hadoop.png",
-      "lightPlate": false
+    "name": "Hadoop",
+    "symbol": "Hd",
+    "color": "#fbbf24",
+    "category": "data",
+    "logo": "/assets/logos/hadoop.png",
+    "lightPlate": false
   },
   {
-      "name": "Data Engineering",
-      "symbol": "DE",
-      "color": "#2dd4bf",
-      "category": "data",
-      "icon": "layers"
+    "name": "Data Engineering",
+    "symbol": "DE",
+    "color": "#2dd4bf",
+    "category": "data",
+    "icon": "layers"
   },
   {
-      "name": "Apache Airflow",
-      "symbol": "Af",
-      "color": "#017cee",
-      "category": "data",
-      "logo": "/assets/logos/apache-airflow.png",
-      "lightPlate": false
+    "name": "Apache Airflow",
+    "symbol": "Af",
+    "color": "#017cee",
+    "category": "data",
+    "logo": "/assets/logos/apache-airflow.png",
+    "lightPlate": false
   },
   {
-      "name": "dbt",
-      "symbol": "dbt",
-      "color": "#ff694b",
-      "category": "data",
-      "icon": "layers"
+    "name": "dbt",
+    "symbol": "dbt",
+    "color": "#ff694b",
+    "category": "data",
+    "icon": "layers"
   },
   {
-      "name": "Looker Studio",
-      "symbol": "LS",
-      "color": "#4285f4",
-      "category": "data",
-      "logo": "/assets/logos/looker-studio.png",
-      "lightPlate": false
+    "name": "Looker Studio",
+    "symbol": "LS",
+    "color": "#4285f4",
+    "category": "data",
+    "logo": "/assets/logos/looker-studio.png",
+    "lightPlate": false
   },
   {
-      "name": "Apache Cassandra",
-      "symbol": "Ca",
-      "color": "#1287b1",
-      "category": "tools",
-      "logo": "/assets/logos/apache-cassandra.png",
-      "lightPlate": false
+    "name": "Apache Cassandra",
+    "symbol": "Ca",
+    "color": "#1287b1",
+    "category": "tools",
+    "logo": "/assets/logos/apache-cassandra.png",
+    "lightPlate": false
   },
   {
-      "name": "Amazon DynamoDB",
-      "symbol": "Dy",
-      "color": "#527fff",
-      "category": "tools",
-      "icon": "database-stack"
+    "name": "Amazon DynamoDB",
+    "symbol": "Dy",
+    "color": "#527fff",
+    "category": "tools",
+    "icon": "database-stack"
   },
   {
-      "name": "Elasticsearch",
-      "symbol": "Es",
-      "color": "#00bfb3",
-      "category": "tools",
-      "logo": "/assets/logos/elasticsearch.png",
-      "lightPlate": false
+    "name": "Elasticsearch",
+    "symbol": "Es",
+    "color": "#00bfb3",
+    "category": "tools",
+    "logo": "/assets/logos/elasticsearch.png",
+    "lightPlate": false
   },
   {
-      "name": "Neo4j",
-      "symbol": "N4",
-      "color": "#008cc1",
-      "category": "tools",
-      "logo": "/assets/logos/neo4j.png",
-      "lightPlate": true
+    "name": "Neo4j",
+    "symbol": "N4",
+    "color": "#008cc1",
+    "category": "tools",
+    "logo": "/assets/logos/neo4j.png",
+    "lightPlate": true
   },
   {
-      "name": "ClickHouse",
-      "symbol": "CH",
-      "color": "#faff69",
-      "category": "tools",
-      "logo": "/assets/logos/clickhouse.png",
-      "lightPlate": false
+    "name": "ClickHouse",
+    "symbol": "CH",
+    "color": "#faff69",
+    "category": "tools",
+    "logo": "/assets/logos/clickhouse.png",
+    "lightPlate": false
   },
   {
-      "name": "Snowflake",
-      "symbol": "Sf",
-      "color": "#29b5e8",
-      "category": "tools",
-      "logo": "/assets/logos/snowflake.png",
-      "lightPlate": false
+    "name": "Snowflake",
+    "symbol": "Sf",
+    "color": "#29b5e8",
+    "category": "tools",
+    "logo": "/assets/logos/snowflake.png",
+    "lightPlate": false
   },
   {
-      "name": "Google BigQuery",
-      "symbol": "BQ",
-      "color": "#669df6",
-      "category": "tools",
-      "logo": "/assets/logos/bigquery.png",
-      "lightPlate": false
+    "name": "Google BigQuery",
+    "symbol": "BQ",
+    "color": "#669df6",
+    "category": "tools",
+    "logo": "/assets/logos/bigquery.png",
+    "lightPlate": false
   },
   {
-      "name": "Database Design",
-      "symbol": "DB",
-      "color": "#f59e0b",
-      "category": "tools",
-      "icon": "database"
+    "name": "Database Design",
+    "symbol": "DB",
+    "color": "#f59e0b",
+    "category": "tools",
+    "icon": "database"
   },
   {
-      "name": "Firestore",
-      "symbol": "Fs",
-      "color": "#ffca28",
-      "category": "tools",
-      "logo": "/assets/logos/firebase.png",
-      "lightPlate": false
+    "name": "Firestore",
+    "symbol": "Fs",
+    "color": "#ffca28",
+    "category": "tools",
+    "logo": "/assets/logos/firebase.png",
+    "lightPlate": false
   },
   {
-      "name": "Visual Studio Code",
-      "symbol": "VS",
-      "color": "#007acc",
-      "category": "tools",
-      "logo": "/assets/logos/vscode.png",
-      "lightPlate": false
+    "name": "Visual Studio Code",
+    "symbol": "VS",
+    "color": "#007acc",
+    "category": "tools",
+    "logo": "/assets/logos/vscode.png",
+    "lightPlate": false
   },
   {
-      "name": "Ansible",
-      "symbol": "An",
-      "color": "#ee0000",
-      "category": "tools",
-      "logo": "/assets/logos/ansible.png",
-      "lightPlate": true
+    "name": "Ansible",
+    "symbol": "An",
+    "color": "#ee0000",
+    "category": "tools",
+    "logo": "/assets/logos/ansible.png",
+    "lightPlate": true
   },
   {
-      "name": "Nginx",
-      "symbol": "Nx",
-      "color": "#009639",
-      "category": "tools",
-      "logo": "/assets/logos/nginx.png",
-      "lightPlate": false
+    "name": "Nginx",
+    "symbol": "Nx",
+    "color": "#009639",
+    "category": "tools",
+    "logo": "/assets/logos/nginx.png",
+    "lightPlate": false
   },
   {
-      "name": "Prometheus",
-      "symbol": "Pr",
-      "color": "#e6522c",
-      "category": "tools",
-      "logo": "/assets/logos/prometheus.png",
-      "lightPlate": false
+    "name": "Prometheus",
+    "symbol": "Pr",
+    "color": "#e6522c",
+    "category": "tools",
+    "logo": "/assets/logos/prometheus.png",
+    "lightPlate": false
   },
   {
-      "name": "Grafana",
-      "symbol": "Gr",
-      "color": "#f46800",
-      "category": "tools",
-      "logo": "/assets/logos/grafana.png",
-      "lightPlate": false
+    "name": "Grafana",
+    "symbol": "Gr",
+    "color": "#f46800",
+    "category": "tools",
+    "logo": "/assets/logos/grafana.png",
+    "lightPlate": false
   },
   {
-      "name": "GitHub Actions",
-      "symbol": "GA",
-      "color": "#2088ff",
-      "category": "tools",
-      "logo": "/assets/logos/github-actions.png",
-      "lightPlate": false
+    "name": "GitHub Actions",
+    "symbol": "GA",
+    "color": "#2088ff",
+    "category": "tools",
+    "logo": "/assets/logos/github-actions.png",
+    "lightPlate": false
   },
   {
-      "name": "CI/CD Pipelines",
-      "symbol": "CI",
-      "color": "#22d3ee",
-      "category": "tools",
-      "icon": "infinity"
+    "name": "CI/CD Pipelines",
+    "symbol": "CI",
+    "color": "#22d3ee",
+    "category": "tools",
+    "icon": "infinity"
   },
   {
-      "name": "Data Structures & Algorithms",
-      "symbol": "DSA",
-      "color": "#facc15",
-      "category": "core",
-      "icon": "nodes"
+    "name": "Data Structures & Algorithms",
+    "symbol": "DSA",
+    "color": "#facc15",
+    "category": "core",
+    "icon": "nodes"
   },
   {
-      "name": "Computer Networks",
-      "symbol": "CN",
-      "color": "#38bdf8",
-      "category": "core",
-      "icon": "api"
+    "name": "Computer Networks",
+    "symbol": "CN",
+    "color": "#38bdf8",
+    "category": "core",
+    "icon": "api"
   },
   {
-      "name": "Operating Systems",
-      "symbol": "OS",
-      "color": "#a3e635",
-      "category": "core",
-      "icon": "cpu"
+    "name": "Operating Systems",
+    "symbol": "OS",
+    "color": "#a3e635",
+    "category": "core",
+    "icon": "cpu"
   },
   {
-      "name": "Object-Oriented Programming",
-      "symbol": "OOP",
-      "color": "#fb923c",
-      "category": "core",
-      "icon": "blocks"
+    "name": "Object-Oriented Programming",
+    "symbol": "OOP",
+    "color": "#fb923c",
+    "category": "core",
+    "icon": "blocks"
   },
   {
-      "name": "Computer Architecture",
-      "symbol": "CA",
-      "color": "#e879f9",
-      "category": "core",
-      "icon": "cpu"
+    "name": "Computer Architecture",
+    "symbol": "CA",
+    "color": "#e879f9",
+    "category": "core",
+    "icon": "cpu"
   }
 ];
 
@@ -1508,7 +1759,7 @@ export const courseIcons: Record<string, string> = {
 
 /**
  * URL slug for a course detail page (/courses/<slug>). Deterministic and
- * unique across all 186 subjects (asserted in tests/phase4.test.ts).
+ * unique across all 220 subjects (asserted in tests/phase4.test.ts).
  * Symbols are spelled out so C, C++ and C# never collide.
  */
 const COURSE_SLUG_OVERRIDES: Record<string, string> = {

@@ -105,8 +105,8 @@ export function CourseDetail({ course }: { course: Course }) {
           <p>
             {t(
               lang,
-              `${course.name} is one of 186 subjects in the WHYTRL course catalogue${category ? `, in the ${category.en} category` : ""}. We do not publish prices or fixed durations here, because the right pace and scope depend on your goal — ask us and we will agree the details with you directly.`,
-              `${course.name} WHYTRL কোর্স ক্যাটালগের ১৮৬টি বিষয়ের একটি${category ? `, ${category.bn} ক্যাটাগরিতে` : ""}। এখানে আমরা দাম বা নির্দিষ্ট মেয়াদ প্রকাশ করি না, কারণ সঠিক গতি ও পরিধি আপনার লক্ষ্যের ওপর নির্ভর করে — জিজ্ঞেস করুন, বিবরণ সরাসরি আপনার সাথে ঠিক করে নেব।`,
+              `${course.name} is one of 220 subjects in the WHYTRL course catalogue${category ? `, in the ${category.en} category` : ""}. We do not publish prices or fixed durations here, because the right pace and scope depend on your goal — ask us and we will agree the details with you directly.`,
+              `${course.name} WHYTRL কোর্স ক্যাটালগের ২২০টি বিষয়ের একটি${category ? `, ${category.bn} ক্যাটাগরিতে` : ""}। এখানে আমরা দাম বা নির্দিষ্ট মেয়াদ প্রকাশ করি না, কারণ সঠিক গতি ও পরিধি আপনার লক্ষ্যের ওপর নির্ভর করে — জিজ্ঞেস করুন, বিবরণ সরাসরি আপনার সাথে ঠিক করে নেব।`,
             )}
           </p>
           <div className="product-actions">
@@ -193,7 +193,7 @@ export function CourseDetail({ course }: { course: Course }) {
         </div>
         <p style={{ marginTop: 20 }}>
           <Link className="btn small" href="/courses">
-            {t(lang, "← All 186 courses", "← সব ১৮৬টি কোর্স")}
+            {t(lang, "← All 220 courses", "← সব ২২০টি কোর্স")}
           </Link>
         </p>
       </section>
@@ -220,6 +220,7 @@ function CourseResources({
 }) {
   const { lang } = useLang();
   const [viewing, setViewing] = useState<CourseResource | null>(null);
+  const [showAll, setShowAll] = useState(false);
   const outline: CourseResource = {
     title: t(
       lang,
@@ -258,7 +259,7 @@ function CourseResources({
         )}
       </p>
       <div className="p4-resource-grid">
-        {resources.map((r) => (
+        {(showAll ? resources : resources.slice(0, 6)).map((r) => (
           <article key={r.url} className="p4-resource-card">
             <div className="p4-resource-meta">
               <span className={`p4-resource-badge ${r.kind}`}>
@@ -298,6 +299,23 @@ function CourseResources({
           </article>
         ))}
       </div>
+
+      {resources.length > 6 ? (
+        <button
+          type="button"
+          className="btn small"
+          aria-expanded={showAll}
+          onClick={() => setShowAll((v) => !v)}
+        >
+          {showAll
+            ? t(lang, "Show fewer resources", "কম রিসোর্স দেখান")
+            : t(
+                lang,
+                `Show all ${resources.length} resources`,
+                `সব ${resources.length}টি রিসোর্স দেখান`,
+              )}
+        </button>
+      ) : null}
 
       {viewing ? (
         <div

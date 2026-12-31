@@ -64,8 +64,8 @@ export function CoursesPage() {
       kickerBn="WHYTRL-এর সাথে শিখুন"
       titleEn="Our Courses"
       titleBn="আমাদের কোর্সসমূহ"
-      leadEn="186 subjects — programming languages, frameworks, tools, data, AI and design. Search, filter, and tap any course to see its details."
-      leadBn="১৮৬টি বিষয় — প্রোগ্রামিং ভাষা, ফ্রেমওয়ার্ক, টুল, ডেটা, AI ও ডিজাইন। খুঁজুন, বাছুন, আর যেকোনো কোর্সে ট্যাপ করে তার বিবরণ দেখুন।"
+      leadEn="220 subjects — programming languages, frameworks, tools, data, AI and design. Search, filter, and tap any course to see its details."
+      leadBn="২২০টি বিষয় — প্রোগ্রামিং ভাষা, ফ্রেমওয়ার্ক, টুল, ডেটা, AI ও ডিজাইন। খুঁজুন, বাছুন, আর যেকোনো কোর্সে ট্যাপ করে তার বিবরণ দেখুন।"
     >
       <CoursesSection
         standalone
@@ -638,7 +638,7 @@ export function NotFoundContent() {
   const popular = [
     { href: "/products/whytrl-code", en: "WHYTRL Code — live editor", bn: "WHYTRL Code — live এডিটর", descEn: "Write and run code in your browser, v3.3.0.", descBn: "ব্রাউজারেই কোড লিখুন ও চালান, v3.3.0।" },
     { href: "/products", en: "All products", bn: "সব প্রোডাক্ট", descEn: "Cyberlocked, FIDARAR AI, FIDARAR Business and more.", descBn: "Cyberlocked, FIDARAR AI, FIDARAR Business ও আরও।" },
-    { href: "/courses", en: "Our Courses", bn: "আমাদের কোর্সসমূহ", descEn: "186 subjects to learn with WHYTRL.", descBn: "WHYTRL-এর সাথে শেখার ১৮৬টি বিষয়।" },
+    { href: "/courses", en: "Our Courses", bn: "আমাদের কোর্সসমূহ", descEn: "220 subjects to learn with WHYTRL.", descBn: "WHYTRL-এর সাথে শেখার ২২০টি বিষয়।" },
     { href: "/contact", en: "Contact", bn: "যোগাযোগ", descEn: "Start with your why — email or brief builder.", descBn: "আপনার কেন দিয়ে শুরু করুন — ইমেইল বা ব্রিফ বিল্ডার।" },
   ];
   return (

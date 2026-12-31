@@ -151,7 +151,7 @@ export function courseOutlineLines(
       gapBefore: 22,
     },
     {
-      text: `Category: ${category}  |  One of 186 subjects in the WHYTRL course catalogue`,
+      text: `Category: ${category}  |  One of 220 subjects in the WHYTRL course catalogue`,
       size: 11,
       gapBefore: 8,
     },

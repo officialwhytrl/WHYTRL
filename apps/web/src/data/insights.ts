@@ -69,21 +69,21 @@ export const insights: Insight[] = [
     slug: "learning-in-public-courses",
     dateLabel: "December 2026",
     en: {
-      title: "Learning in public: why we catalogue 186 courses",
+      title: "Learning in public: why we catalogue 220 courses",
       summary:
         "Our courses catalogue maps the landscape we are learning and teaching across — from programming languages to design.",
       body: [
-        "The WHYTRL courses catalogue lists 186 subjects: programming languages, web and mobile frameworks, data and AI, tools, cloud, design and more. It is a map of the territory a modern software team needs to understand, drawn honestly — each subject with its real logo, searchable and filterable.",
+        "The WHYTRL courses catalogue lists 220 subjects: programming languages, web and mobile frameworks, data and AI, tools, cloud, design and more. It is a map of the territory a modern software team needs to understand, drawn honestly — each subject with its real logo, searchable and filterable.",
         "Cataloguing is itself the why step applied to learning. Before choosing what to study or teach next, you need to see the whole landscape: what exists, what connects to what, and where the gaps are. The catalogue makes that visible for us and for anyone who asks us about learning.",
         "If you want to learn a subject, tap its card and ask us — the enquiry form is pre-filled for you. We will reply honestly about what we can teach now and what we are still learning ourselves. Growing skills and growing the company are the same project at WHYTRL.",
       ],
     },
     bn: {
-      title: "প্রকাশ্যে শেখা: কেন আমরা ১৮৬টি কোর্সের তালিকা রেখেছি",
+      title: "প্রকাশ্যে শেখা: কেন আমরা ২২০টি কোর্সের তালিকা রেখেছি",
       summary:
         "আমাদের কোর্স তালিকা সেই ভূখণ্ডের মানচিত্র যেখানে আমরা শিখছি ও শেখাচ্ছি — প্রোগ্রামিং ভাষা থেকে ডিজাইন পর্যন্ত।",
       body: [
-        "WHYTRL কোর্স তালিকায় আছে ১৮৬টি বিষয়: প্রোগ্রামিং ভাষা, ওয়েব ও মোবাইল ফ্রেমওয়ার্ক, ডেটা ও AI, টুলস, ক্লাউড, ডিজাইন আরও অনেক কিছু। এটি আধুনিক সফটওয়্যার টিমের বোঝা দরকার এমন ভূখণ্ডের মানচিত্র, সৎভাবে আঁকা — প্রতিটি বিষয় তার আসল লোগোসহ, খোঁজা ও ফিল্টার করা যায়।",
+        "WHYTRL কোর্স তালিকায় আছে ২২০টি বিষয়: প্রোগ্রামিং ভাষা, ওয়েব ও মোবাইল ফ্রেমওয়ার্ক, ডেটা ও AI, টুলস, ক্লাউড, ডিজাইন আরও অনেক কিছু। এটি আধুনিক সফটওয়্যার টিমের বোঝা দরকার এমন ভূখণ্ডের মানচিত্র, সৎভাবে আঁকা — প্রতিটি বিষয় তার আসল লোগোসহ, খোঁজা ও ফিল্টার করা যায়।",
         "তালিকা করাটাই শেখার ক্ষেত্রে কেন ধাপ। এরপর কী শিখব বা শেখাব তা বাছার আগে পুরো ভূখণ্ডটা দেখা দরকার: কী আছে, কোনটা কোনটার সাথে যুক্ত, আর ফাঁক কোথায়। এই তালিকা তা আমাদের জন্য এবং শেখা নিয়ে যারা জিজ্ঞেস করে তাদের সবার জন্য দৃশ্যমান করে।",
         "কোনো বিষয় শিখতে চাইলে কার্ডে ট্যাপ করে জিজ্ঞেস করুন — ফর্মটি তৈরি করে দেওয়া হবে। এখন কী শেখাতে পারি আর নিজেরা এখনো কী শিখছি, তা সৎভাবে জানিয়ে দেব। WHYTRL-এ দক্ষতা বাড়ানো আর কোম্পানি বাড়ানো একই প্রজেক্ট।",
       ],

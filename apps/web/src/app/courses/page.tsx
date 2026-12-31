@@ -3,7 +3,7 @@ import { CoursesPage } from "@/components/pages/Info";
 
 export const metadata = pageMetadata({
   title: "Our Courses",
-  description: "186 WHYTRL course subjects: programming languages, frameworks, tools, data, AI and design.",
+  description: "220 WHYTRL course subjects: programming languages, frameworks, tools, data, AI and design.",
   path: "/courses",
 });
 
