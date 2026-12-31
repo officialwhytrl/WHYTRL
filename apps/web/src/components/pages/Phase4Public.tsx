@@ -113,13 +113,8 @@ export function CourseDetail({ course }: { course: Course }) {
             <button type="button" className="btn primary" onClick={ask}>
               {t(lang, `Ask about ${course.name}`, `${course.name} সম্পর্কে জানতে চাই`)} →
             </button>
-            <a
-              className="btn wa"
-              href="https://wa.me/8801595163116"
-              target="_blank"
-              rel="noopener"
-            >
-              WhatsApp · 01595-163116
+            <a className="btn" href="mailto:officialwhytrl@gmail.com">
+              ✉ officialwhytrl@gmail.com
             </a>
             <SavedButton
               item={{
@@ -234,8 +229,18 @@ function CourseResources({
     kind: "pdf",
     source: "WHYTRL",
     language: "English",
+    level: "beginner",
   };
-  const resources = [outline, ...resourcesForCourse(course.name)];
+  const levelOrder = { beginner: 0, intermediate: 1, advanced: 2 } as const;
+  const resources = [outline, ...resourcesForCourse(course.name)].sort(
+    (a, b) => levelOrder[a.level] - levelOrder[b.level],
+  );
+  const levelLabel = (l: CourseResource["level"]) =>
+    l === "beginner"
+      ? t(lang, "Beginner", "শুরু")
+      : l === "intermediate"
+        ? t(lang, "Intermediate", "মাঝারি")
+        : t(lang, "Advanced", "উন্নত");
   const kindLabel = (k: CourseResource["kind"]) =>
     k === "pdf" ? "PDF" : k === "book" ? t(lang, "Book", "বই") : t(lang, "Docs", "ডক্স");
 
@@ -247,8 +252,8 @@ function CourseResources({
       <p className="p4-muted">
         {t(
           lang,
-          `Free ${course.name} PDFs, official documentation and books — linked to their original publishers. Tap a PDF to read it here.`,
-          `${course.name}-এর ফ্রি PDF, অফিসিয়াল ডকুমেন্টেশন ও বই — মূল প্রকাশকের লিংকসহ। PDF-তে চাপ দিলে এখানেই পড়তে পারবেন।`,
+          `Free ${course.name} PDFs, official documentation and books — linked to their original publishers, arranged step by step from beginner to advanced. Tap a PDF to read it here.`,
+          `${course.name}-এর ফ্রি PDF, অফিসিয়াল ডকুমেন্টেশন ও বই — মূল প্রকাশকের লিংকসহ, শুরু থেকে উন্নত ধাপে ধাপে সাজানো। PDF-তে চাপ দিলে এখানেই পড়তে পারবেন।`,
         )}
       </p>
       <div className="p4-resource-grid">
@@ -257,6 +262,9 @@ function CourseResources({
             <div className="p4-resource-meta">
               <span className={`p4-resource-badge ${r.kind}`}>
                 {kindLabel(r.kind)}
+              </span>
+              <span className={`p4-resource-level ${r.level}`}>
+                {levelLabel(r.level)}
               </span>
               <span>{r.language}</span>
             </div>
@@ -534,8 +542,8 @@ export function QuotePage() {
           <p className="p4-muted">
             {t(
               lang,
-              "Sending attaches the scope summary above to your enquiry. Prefer chat? WhatsApp 01595-163116 or email officialwhytrl@gmail.com.",
-              "পাঠালে উপরের কাজের পরিধির সারাংশ আপনার জিজ্ঞাসার সাথে যুক্ত হবে। চ্যাট পছন্দ? WhatsApp 01595-163116 অথবা ইমেইল officialwhytrl@gmail.com।",
+              "Sending attaches the scope summary above to your enquiry. Email us at officialwhytrl@gmail.com.",
+              "পাঠালে উপরের কাজের পরিধির সারাংশ আপনার জিজ্ঞাসার সাথে যুক্ত হবে। ইমেইল করুন: officialwhytrl@gmail.com।",
             )}
           </p>
         </form>

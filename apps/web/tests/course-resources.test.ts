@@ -31,6 +31,19 @@ describe("course resources", () => {
     expect(withPdf.length).toBeGreaterThanOrEqual(70);
   });
 
+  it("every resource has a level and every course has a beginner resource", () => {
+    for (const course of courses) {
+      const resources = resourcesForCourse(course.name);
+      for (const r of resources) {
+        expect(["beginner", "intermediate", "advanced"], course.name).toContain(r.level);
+      }
+      expect(
+        resources.some((r) => r.level === "beginner"),
+        course.name,
+      ).toBe(true);
+    }
+  });
+
   it("outline PDF generation produces real PDF bytes for every course", () => {
     for (const course of courses) {
       const pdf = courseOutlinePdf(course, resourcesForCourse(course.name));

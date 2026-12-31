@@ -298,3 +298,10 @@ html[data-theme="dark"] .p4-resource-badge.pdf { color: #fca5a5; }
 .p4-pdf-frame { width: 100%; height: min(78vh, 900px); border: 0; display: block; background: #525659; }
 .p4-pdf-viewer .p4-muted { padding: 10px 16px 14px; margin: 0; }
 @media (max-width: 640px) { .p4-pdf-frame { height: 68vh; } }
+.p4-resource-level { padding: 3px 10px; border-radius: 999px; font-weight: 800; font-size: .78rem; background: rgba(74,222,128,.18); color: #15803d; }
+.p4-resource-level.intermediate { background: rgba(250,204,21,.22); color: #a16207; }
+.p4-resource-level.advanced { background: rgba(192,132,252,.2); color: #7e22ce; }
+html[data-theme="dark"] .p4-resource-level { color: #86efac; }
+html[data-theme="dark"] .p4-resource-level.intermediate { color: #fde047; }
+html[data-theme="dark"] .p4-resource-level.advanced { color: #d8b4fe; }
+.p4-resource-meta { flex-wrap: wrap; }

@@ -72,7 +72,7 @@ describe("site assistant (site knowledge only)", () => {
   it("routes unknown questions to humans instead of inventing", () => {
     const a = answerQuestion("What is the capital of Mars colony law?", "en");
     expect(a.matched).toBe(false);
-    expect(a.links.some((l) => l.href.includes("wa.me"))).toBe(true);
+    expect(a.links.some((l) => l.href.includes("mailto:officialwhytrl@gmail.com"))).toBe(true);
   });
   it("answers in Bangla", () => {
     const a = answerQuestion("যোগাযোগ কীভাবে করব?", "bn");
