@@ -22,10 +22,11 @@ const COURSE_PREVIEW = 24;
  */
 export function CoursesSection({
   lang,
-  onAsk,
 }: {
   lang: Lang;
-  onAsk: (courseName: string) => void;
+  // Kept for callers; cards now open the course detail page, where the
+  // ask-about action lives.
+  onAsk?: (courseName: string) => void;
 }) {
   const [category, setCategory] = useState<CourseCategory | "all">("all");
   const [query, setQuery] = useState("");
@@ -61,8 +62,8 @@ export function CoursesSection({
           <p className="sub">
             {t(
               lang,
-              "A catalogue of 146 courses — programming languages from HTML5, Python and Rust to COBOL and Fortran, plus frameworks, tools and design subjects. Search, filter by category, and tap any course to ask us about it.",
-              "১৪৬টি কোর্সের ক্যাটালগ — HTML5, Python ও Rust থেকে COBOL ও Fortran পর্যন্ত প্রোগ্রামিং ভাষা, সাথে ফ্রেমওয়ার্ক, টুল ও ডিজাইন বিষয়। খুঁজুন, ক্যাটাগরি অনুযায়ী বাছুন, আর যেকোনো কোর্সে ট্যাপ করে আমাদের কাছে জানতে চান।",
+              "A catalogue of 146 courses — programming languages from HTML5, Python and Rust to COBOL and Fortran, plus frameworks, tools and design subjects. Search, filter by category, and tap any course to see its details.",
+              "১৪৬টি কোর্সের ক্যাটালগ — HTML5, Python ও Rust থেকে COBOL ও Fortran পর্যন্ত প্রোগ্রামিং ভাষা, সাথে ফ্রেমওয়ার্ক, টুল ও ডিজাইন বিষয়। খুঁজুন, ক্যাটাগরি অনুযায়ী বাছুন, আর যেকোনো কোর্সে ট্যাপ করে তার বিবরণ দেখুন।",
             )}
           </p>
         </div>
@@ -135,12 +136,7 @@ export function CoursesSection({
             </p>
           ) : (
             shown.map((course) => (
-              <CourseCard
-                key={course.name}
-                course={course}
-                lang={lang}
-                onAsk={onAsk}
-              />
+              <CourseCard key={course.name} course={course} lang={lang} />
             ))
           )}
         </div>
@@ -186,28 +182,19 @@ export function CoursesSection({
   );
 }
 
-function CourseCard({
-  course,
-  lang,
-  onAsk,
-}: {
-  course: Course;
-  lang: Lang;
-  onAsk: (courseName: string) => void;
-}) {
+function CourseCard({ course, lang }: { course: Course; lang: Lang }) {
   const [logoFailed, setLogoFailed] = useState(false);
   const showLogo = Boolean(course.logo) && !logoFailed;
 
   return (
     <div className="course-card-wrap">
-    <button
-      type="button"
+    <Link
       className="course-card"
+      href={`/courses/${courseSlug(course.name)}`}
       aria-label={
-        (lang === "bn" ? "কোর্স সম্পর্কে জানতে চাই: " : "Ask about the course: ") +
+        (lang === "bn" ? "কোর্সের বিবরণ দেখুন: " : "View course details: ") +
         course.name
       }
-      onClick={() => onAsk(course.name)}
     >
       <span
         className={`course-tile${showLogo && course.lightPlate ? " light" : ""}`}
@@ -253,7 +240,10 @@ function CourseCard({
         )}
       </span>
       <span className="course-name">{course.name}</span>
-    </button>
+      <span className="course-details-hint">
+        {t(lang, "Details →", "বিবরণ →")}
+      </span>
+    </Link>
     <SavedButton
       item={{
         kind: "course",
@@ -262,15 +252,6 @@ function CourseCard({
         href: `/courses/${courseSlug(course.name)}`,
       }}
     />
-    <Link
-      className="p4-course-detail-link"
-      href={`/courses/${courseSlug(course.name)}`}
-      aria-label={
-        (lang === "bn" ? "কোর্সের বিবরণ: " : "Course details: ") + course.name
-      }
-    >
-      {t(lang, "Details →", "বিবরণ →")}
-    </Link>
     </div>
   );
 }

@@ -270,3 +270,12 @@
   letter-spacing: 0.3em;
   text-align: center;
 }
+
+/* Whole course card opens the detail page; hint sits inside the card. */
+.course-details-hint {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #7dd3fc;
+}
+a.course-card { text-decoration: none; cursor: pointer; }
+a.course-card:focus-visible { outline: 3px solid #7dd3fc; outline-offset: 3px; }
