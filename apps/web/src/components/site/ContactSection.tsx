@@ -40,7 +40,7 @@ const TIMELINE_BN: Record<string, string> = {
 /**
  * Contact section with the Project Brief Builder.
  * Submissions go to /api/enquiries (Turnstile + honeypot + rate limit +
- * validation + database). WhatsApp/email buttons remain as direct
+ * validation + database). Email button remains as direct
  * alternatives, exactly like the original website.
  */
 export function ContactSection({
@@ -192,7 +192,7 @@ export function ContactSection({
             </div>
             <h2 className="title">
               {t(lang, "Have a", "আপনার নিজের একটা")}{" "}
-              <span className="hl">কেন?</span>{" "}
+              <span className="hl">{t(lang, "why?", "কেন?")}</span>{" "}
               {t(lang, "of your own?", "আছে?")}
             </h2>
             <p className="sub">
@@ -213,7 +213,7 @@ export function ContactSection({
                 </span>
                 <span>
                   <small>{t(lang, "Email", "ইমেইল")}</small>
-                  <b>officialwhytrl@gmail.com</b>
+                  <b>{t(lang, "Email us", "ইমেইল করুন")}</b>
                   <span className="sub2">
                     {t(lang, "For projects, questions & documents", "প্রজেক্ট, প্রশ্ন ও ডকুমেন্টের জন্য")}
                   </span>
@@ -231,7 +231,7 @@ export function ContactSection({
                 <span>
                   <small>{t(lang, "Location", "অবস্থান")}</small>
                   <b>{t(lang, "Dhaka, Bangladesh", "ঢাকা, বাংলাদেশ")}</b>
-                  <span className="sub2">বাংলা / English</span>
+                  <span className="sub2">{t(lang, "Bangla / English", "বাংলা / English")}</span>
                 </span>
               </div>
 

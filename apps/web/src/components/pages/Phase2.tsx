@@ -102,7 +102,7 @@ export function InsightArticle({ article }: { article: Insight }) {
         </div>
       </section>
       <CtaBand
-        titleEn="Have a কেন of your own?"
+        titleEn="Have a why of your own?"
         titleBn="আপনার নিজের কেন আছে?"
         bodyEn="Bring us the problem. We will ask the right questions, prototype, then build."
         bodyBn="সমস্যাটা নিয়ে আসুন। সঠিক প্রশ্ন করব, প্রোটোটাইপ বানাব, তারপর তৈরি করব।"
@@ -153,8 +153,8 @@ export function AccessibilityPage() {
         <p>
           {t(
             lang,
-            "If any part of WHYTRL is hard to use, email officialwhytrl@gmail.com and tell us the page and the problem. Accessibility feedback goes to the top of our list.",
-            "WHYTRL-এর কোনো অংশ ব্যবহারে কঠিন হলে officialwhytrl@gmail.com-এ ইমেইল করে পেজ ও সমস্যাটা জানান। অ্যাক্সেসিবিলিটি মতামত আমাদের তালিকার সবার উপরে থাকে।",
+            "If any part of WHYTRL is hard to use, email us and tell us the page and the problem. Accessibility feedback goes to the top of our list.",
+            "WHYTRL-এর কোনো অংশ ব্যবহারে কঠিন হলে ইমেইল করে পেজ ও সমস্যাটা জানান। অ্যাক্সেসিবিলিটি মতামত আমাদের তালিকার সবার উপরে থাকে।",
           )}
         </p>
       </section>
@@ -313,13 +313,13 @@ export function StatusPage() {
         <p>
           {t(
             lang,
-            "Something not working for you? Tell us what you saw at officialwhytrl@gmail.com — our only public contact.",
-            "আপনার ক্ষেত্রে কিছু কাজ না করলে যা দেখেছেন তা officialwhytrl@gmail.com-এ জানান — এটাই আমাদের একমাত্র সবার জন্য যোগাযোগ।",
+            "Something not working for you? Tell us what you saw by email — our only public contact.",
+            "আপনার ক্ষেত্রে কিছু কাজ না করলে যা দেখেছেন তা ইমেইলে জানান — এটাই আমাদের একমাত্র সবার জন্য যোগাযোগ।",
           )}
         </p>
         <div className="product-actions">
           <a className="btn primary" href="mailto:officialwhytrl@gmail.com?subject=Status%20report">
-            officialwhytrl@gmail.com
+            {t(lang, "Email us", "ইমেইল করুন")}
           </a>
           <Link className="btn" href="/security">
             {t(lang, "How we protect the platform", "প্ল্যাটফর্ম কীভাবে রক্ষা করি")}
@@ -348,7 +348,7 @@ const CHANGELOG: { date: string; en: string; bn: string }[] = [
   },
   {
     date: "December 2026",
-    en: "WHYTRL official website launched in English and বাংলা with the কেন / কীভাবে identity, product family, 146-course catalogue with real logos, and direct email contact.",
+    en: "WHYTRL official website launched in English and Bangla with the why / how identity, product family, 146-course catalogue with real logos, and direct email contact.",
     bn: "কেন / কীভাবে পরিচয়, প্রোডাক্ট পরিবার, আসল লোগোসহ ১৪৬ কোর্সের তালিকা আর সরাসরি ইমেইল যোগাযোগ নিয়ে ইংরেজি ও বাংলায় WHYTRL অফিসিয়াল ওয়েবসাইট চালু।",
   },
 ];
@@ -357,18 +357,18 @@ export function ChangelogPage() {
   const { lang } = useLang();
   return (
     <PageShell
-      trail={[{ en: "Changelog", bn: "Changelog" }]}
+      trail={[{ en: "Changelog", bn: "পরিবর্তনের তালিকা" }]}
       kickerEn="What's new"
       kickerBn="নতুন কী"
       titleEn="Changelog"
-      titleBn="Changelog"
+      titleBn="পরিবর্তনের তালিকা"
       leadEn="Real milestones in the WHYTRL platform, newest first."
       leadBn="WHYTRL প্ল্যাটফর্মের বাস্তব মাইলফলক, নতুন থেকে পুরনো।"
     >
       <div className="card-grid">
         {CHANGELOG.map((entry, i) => (
           <article key={i} className="info-card">
-            <p className="launcher-status">{entry.date}</p>
+            <p className="launcher-status">{t(lang, entry.date, "ডিসেম্বর ২০২৬")}</p>
             <p>{t(lang, entry.en, entry.bn)}</p>
           </article>
         ))}
@@ -448,8 +448,8 @@ export function OfflinePage() {
         <p>
           {t(
             lang,
-            "Check your connection and try again. You can email us at officialwhytrl@gmail.com when you are back online.",
-            "সংযোগ যাচাই করে আবার চেষ্টা করুন। অনলাইনে ফিরলে officialwhytrl@gmail.com-এ ইমেইল করতে পারবেন।",
+            "Check your connection and try again. You can email us when you are back online.",
+            "সংযোগ যাচাই করে আবার চেষ্টা করুন। অনলাইনে ফিরলে ইমেইল করতে পারবেন।",
           )}
         </p>
         <p>

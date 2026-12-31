@@ -30,7 +30,7 @@ export function WorkSection({ lang, onAsk }: { lang: Lang; onAsk?: (brief: strin
         <div className={"entry"}><span className={"no"}>04</span><span>{lang === "en" ? "Products & selected work" : "প্রোডাক্ট ও নির্বাচিত কাজ"}</span></div>
         <h2 className={"title"}><span>{lang === "en" ? "One lab." : "একটি ল্যাব।"}</span> <span className={"hl"}>{lang === "en" ? "A growing product family." : "বাড়তে থাকা প্রোডাক্ট পরিবার।"}</span></h2>
       </div>
-      <p className={"sub"}>{lang === "en" ? "One method across four products: Cyberlocked for security, FIDARAR AI for intelligence, FIDARAR Business for customer conversation, and WHYTRL Code for building — each starting from কেন, with our partner URDHO alongside." : "চারটি প্রোডাক্ট জুড়ে একই পদ্ধতি: নিরাপত্তার জন্য Cyberlocked, বুদ্ধিমত্তার জন্য FIDARAR AI, ক্রেতা কথোপকথনের জন্য FIDARAR Business, আর তৈরির জন্য WHYTRL Code — প্রতিটির শুরু কেন দিয়ে, পাশে আমাদের পার্টনার URDHO।"}</p>
+      <p className={"sub"}>{lang === "en" ? "One method across four products: Cyberlocked for security, FIDARAR AI for intelligence, FIDARAR Business for customer conversation, and WHYTRL Code for building — each starting from why, with our partner URDHO alongside." : "চারটি প্রোডাক্ট জুড়ে একই পদ্ধতি: নিরাপত্তার জন্য Cyberlocked, বুদ্ধিমত্তার জন্য FIDARAR AI, ক্রেতা কথোপকথনের জন্য FIDARAR Business, আর তৈরির জন্য WHYTRL Code — প্রতিটির শুরু কেন দিয়ে, পাশে আমাদের পার্টনার URDHO।"}</p>
     </div>
     <div className={"filters"} role={"group"} aria-label={lang === "en" ? "Filter projects" : "প্রজেক্ট ফিল্টার করুন"}>
       <button type={"button"} className={filter === "all" ? "on" : undefined} aria-pressed={filter === "all"} onClick={() => setFilter("all")}>{lang === "en" ? "All" : "সব"}</button>
@@ -154,7 +154,7 @@ export function WorkSection({ lang, onAsk }: { lang: Lang; onAsk?: (brief: strin
           <h3>WHYTRL Code</h3>
           <p><strong>{whytrlCode.tagline}</strong></p>
           <p>{whytrlCode.summary}</p>
-          <div className={"tags"}><span>WHYTRL</span><span>FIDARAR AI</span><span>{lang === "en" ? "Web version v3.1.0" : "ওয়েব সংস্করণ v3.1.0"}</span></div>
+          <div className={"tags"}><span>WHYTRL</span><span>FIDARAR AI</span><span>{lang === "en" ? "Web version v3.3.0" : "ওয়েব সংস্করণ v3.3.0"}</span></div>
           <button type={"button"} className={"btn primary small product-ask"} onClick={() => onAsk?.("WHYTRL Code enquiry")}><span>{lang === "en" ? "Ask About WHYTRL Code" : "WHYTRL Code সম্পর্কে জিজ্ঞেস করুন"}</span> →</button>
           <a className={"btn small"} href={"https://whytrl-code.vercel.app"} target={"_blank"} rel={"noopener"}><span>{lang === "en" ? "Open WHYTRL Code" : "WHYTRL Code খুলুন"}</span> ↗</a>
           <a className={"btn small"} href={"/products/whytrl-code"}><span>{lang === "en" ? "Learn more" : "আরও জানুন"}</span> →</a>
@@ -172,7 +172,7 @@ export function WorkSection({ lang, onAsk }: { lang: Lang; onAsk?: (brief: strin
           <h3>URDHO</h3>
           <p><strong>{urdho.tagline}</strong></p>
           <p>{urdho.summary}</p>
-          <div className={"tags"}><span>{lang === "en" ? "Partner" : "পার্টনার"}</span><span>{lang === "en" ? "Live website" : "লাইভ ওয়েবসাইট"}</span><span>EN + বাংলা</span></div>
+          <div className={"tags"}><span>{lang === "en" ? "Partner" : "পার্টনার"}</span><span>{lang === "en" ? "Live website" : "লাইভ ওয়েবসাইট"}</span><span>{lang === "en" ? "EN + Bangla" : "EN + বাংলা"}</span></div>
           <a className={"btn small"} href={"/products/urdho"}><span>{lang === "en" ? "Learn more" : "আরও জানুন"}</span> →</a>
           <a className={"btn primary small"} href={"https://urdho-official-team-website-portfol.vercel.app/"} target={"_blank"} rel={"noopener"}><span>{lang === "en" ? "Visit Website" : "ওয়েবসাইট দেখুন"}</span> ↗</a>
         </div>
@@ -180,7 +180,7 @@ export function WorkSection({ lang, onAsk }: { lang: Lang; onAsk?: (brief: strin
       <article className={`proj${filter === "all" || filter === "tool" ? "" : " hide"}`} data-cat={"tool"}>
         <div className={"thumb"}>
           <span className={"fig-no"}>{lang === "en" ? "Fig. 07 — Tool" : "Fig. 07 — টুল"}</span>
-          <span className={"glyph"}>{"{"} কেন? {"}"}</span>
+          <span className={"glyph"}>{"{"} {lang === "en" ? "why?" : "কেন?"} {"}"}</span>
         </div>
         <div className={"body"}>
           <div className={"meta"}>
@@ -204,8 +204,8 @@ export function WorkSection({ lang, onAsk }: { lang: Lang; onAsk?: (brief: strin
             <span className={"cat"}>{lang === "en" ? "Web Development" : "ওয়েব ডেভেলপমেন্ট"}</span>
           </div>
           <h3>{lang === "en" ? "WHYTRL — Official Website" : "WHYTRL — অফিসিয়াল ওয়েবসাইট"}</h3>
-          <p>{lang === "en" ? "The official home of Why Technology And Research Labs, designed around our blue-and-silver mark: blueprint paper, research entries, and কেন / কীভাবে as the visual language. Fully bilingual, with direct email contact." : "Why Technology And Research Labs-এর অফিসিয়াল ঠিকানা, আমাদের নীল-সিলভার চিহ্ন ঘিরে ডিজাইন করা: ব্লুপ্রিন্ট কাগজ, গবেষণা এন্ট্রি, আর কেন / কীভাবে-ই দৃশ্যের ভাষা। পুরোপুরি দুই ভাষায়, সরাসরি ইমেইল যোগাযোগসহ।"}</p>
-          <div className={"tags"}><span>{lang === "en" ? "Web platforms" : "ওয়েব প্ল্যাটফর্ম"}</span><span>{lang === "en" ? "Software engineering" : "সফটওয়্যার ইঞ্জিনিয়ারিং"}</span><span>EN + বাংলা</span></div>
+          <p>{lang === "en" ? "The official home of Why Technology And Research Labs, designed around our blue-and-silver mark: blueprint paper, research entries, and why / how as the visual language. Fully bilingual, with direct email contact." : "Why Technology And Research Labs-এর অফিসিয়াল ঠিকানা, আমাদের নীল-সিলভার চিহ্ন ঘিরে ডিজাইন করা: ব্লুপ্রিন্ট কাগজ, গবেষণা এন্ট্রি, আর কেন / কীভাবে-ই দৃশ্যের ভাষা। পুরোপুরি দুই ভাষায়, সরাসরি ইমেইল যোগাযোগসহ।"}</p>
+          <div className={"tags"}><span>{lang === "en" ? "Web platforms" : "ওয়েব প্ল্যাটফর্ম"}</span><span>{lang === "en" ? "Software engineering" : "সফটওয়্যার ইঞ্জিনিয়ারিং"}</span><span>{lang === "en" ? "EN + Bangla" : "EN + বাংলা"}</span></div>
           <a className={"btn small"} href={"#home"}><span>{lang === "en" ? "You Are Here" : "আপনি এখানেই আছেন"}</span> ↑</a>
         </div>
       </article>

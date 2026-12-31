@@ -26,7 +26,7 @@ export function ServicesPage() {
       kickerBn="সেবা"
       titleEn="What we can build for you"
       titleBn="আপনার জন্য যা বানাতে পারি"
-      leadEn="Websites, software, design, marketing and research — every engagement starts with কেন and a prototype you can click."
+      leadEn="Websites, software, design, marketing and research — every engagement starts with why and a prototype you can click."
       leadBn="ওয়েবসাইট, সফটওয়্যার, ডিজাইন, মার্কেটিং ও গবেষণা — প্রতিটি কাজ শুরু হয় কেন দিয়ে এবং ক্লিক করা যায় এমন প্রোটোটাইপ দিয়ে।"
     >
       <div className="card-grid">
@@ -45,7 +45,7 @@ export function ServicesPage() {
         })}
       </div>
       <CtaBand
-        titleEn="Tell us your কেন"
+        titleEn="Tell us your why"
         titleBn="আপনার কেন জানান"
         bodyEn="Scope and price are agreed before we start — no surprise bills. Message us and we reply with a clear plan."
         bodyBn="শুরু করার আগেই কাজের পরিধি ও দাম ঠিক করা হয় — হঠাৎ বাড়তি বিল নয়। মেসেজ করুন, স্পষ্ট পরিকল্পনা নিয়ে উত্তর দেব।"
@@ -121,17 +121,17 @@ export function SupportPage() {
       />
       <div className="card-grid" style={{ marginBottom: 48 }}>
         <article className="info-card">
-          <h2>Email</h2>
+          <h2>{t(lang, "Email", "ইমেইল")}</h2>
           <p>{t(lang, "Fastest route. Message us any time; we reply as soon as we can.", "সবচেয়ে দ্রুত উপায়। যেকোনো সময় মেসেজ করুন; যত দ্রুত পারি উত্তর দেব।")}</p>
           <a className="card-link" href="mailto:officialwhytrl@gmail.com" target="_blank" rel="noopener">
-            officialwhytrl@gmail.com ↗
+            {t(lang, "Email us", "ইমেইল করুন")} ↗
           </a>
         </article>
         <article className="info-card">
           <h3>{t(lang, "Email", "ইমেইল")}</h3>
           <p>{t(lang, "For project briefs, partnerships and press.", "প্রজেক্ট ব্রিফ, পার্টনারশিপ ও প্রেসের জন্য।")}</p>
           <a className="card-link" href="mailto:officialwhytrl@gmail.com">
-            officialwhytrl@gmail.com
+            {t(lang, "Email us", "ইমেইল করুন")}
           </a>
         </article>
         <article className="info-card">
@@ -185,10 +185,10 @@ export function ContactPage({
       trail={[{ en: "Contact", bn: "যোগাযোগ" }]}
       kickerEn="Contact"
       kickerBn="যোগাযোগ"
-      titleEn="Start with your কেন"
+      titleEn="Start with your why"
       titleBn="আপনার কেন দিয়ে শুরু করুন"
-      leadEn="Email officialwhytrl@gmail.com, or use the project brief builder below — it writes the message for you."
-      leadBn="officialwhytrl@gmail.com-এ ইমেইল করুন, অথবা নিচের প্রজেক্ট ব্রিফ বিল্ডার ব্যবহার করুন — এটি আপনার জন্য মেসেজ লিখে দেয়।"
+      leadEn="Email us, or use the project brief builder below — it writes the message for you."
+      leadBn="আমাদের ইমেইল করুন, অথবা নিচের প্রজেক্ট ব্রিফ বিল্ডার ব্যবহার করুন — এটি আপনার জন্য মেসেজ লিখে দেয়।"
     >
       <ContactSection
         lang={lang}
@@ -223,7 +223,7 @@ export function SecurityPage() {
       bn: { h: "নিরাপদ সেশন ও হেডার", p: "সেশনে নিরাপদ HttpOnly কুকি ব্যবহার হয়। পেজে কনটেন্ট সিকিউরিটি পলিসি ও আধুনিক সিকিউরিটি হেডার থাকে, যা ব্রাউজার কী লোড ও এমবেড করতে পারবে তা সীমিত করে।" },
     },
     {
-      en: { h: "Cyberlocked", p: "Security is also a product at WHYTRL: Cyberlocked, our advanced security system platform, applies the same কেন-first research to protecting accounts, data and systems." },
+      en: { h: "Cyberlocked", p: "Security is also a product at WHYTRL: Cyberlocked, our advanced security system platform, applies the same why-first research to protecting accounts, data and systems." },
       bn: { h: "Cyberlocked", p: "WHYTRL-এ নিরাপত্তা একটি প্রোডাক্টও: Cyberlocked, আমাদের অ্যাডভান্সড সিকিউরিটি সিস্টেম প্ল্যাটফর্ম, অ্যাকাউন্ট, ডেটা ও সিস্টেম রক্ষায় একই কেন-প্রথম গবেষণা প্রয়োগ করে।" },
     },
   ];
@@ -234,7 +234,7 @@ export function SecurityPage() {
       kickerBn="নিরাপত্তা"
       titleEn="How WHYTRL protects you"
       titleBn="WHYTRL কীভাবে আপনাকে রক্ষা করে"
-      leadEn="The protections below are implemented in this platform's code — not aspirations, and not a certification claim. Ask কেন an attack works, then engineer কীভাবে to stop it."
+      leadEn="The protections below are implemented in this platform's code — not aspirations, and not a certification claim. Ask why an attack works, then engineer how to stop it."
       leadBn="নিচের সুরক্ষাগুলো এই প্ল্যাটফর্মের কোডেই বাস্তবায়িত — শুধু আশা নয়, কোনো সার্টিফিকেশনের দাবিও নয়। আক্রমণ কেন কাজ করে জিজ্ঞেস করুন, তারপর কীভাবে থামাতে হয় তা তৈরি করুন।"
     >
       <section className="page-section" style={{ marginTop: 0 }}>
@@ -261,8 +261,8 @@ export function SecurityPage() {
         <p>
           {t(
             lang,
-            "Found something that looks wrong? Email officialwhytrl@gmail.com — our only public contact — with the page, what you observed, and the steps to reproduce it, in English or বাংলা. Please do not access other people's data while investigating — tell us, and we will fix it.",
-            "কিছু ভুল মনে হচ্ছে? পেজ, যা দেখেছেন এবং আবার ঘটানোর ধাপসহ officialwhytrl@gmail.com-এ ইমেইল করুন — এটাই আমাদের একমাত্র সবার জন্য যোগাযোগ — ইংরেজি বা বাংলায়। অনুসন্ধানের সময় অন্যের ডেটায় প্রবেশ করবেন না — আমাদের জানান, আমরা ঠিক করব।",
+            "Found something that looks wrong? Email us — our only public contact — with the page, what you observed, and the steps to reproduce it, in English or Bangla. Please do not access other people's data while investigating — tell us, and we will fix it.",
+            "কিছু ভুল মনে হচ্ছে? পেজ, যা দেখেছেন এবং আবার ঘটানোর ধাপসহ আমাদের ইমেইল করুন — এটাই আমাদের একমাত্র সবার জন্য যোগাযোগ — ইংরেজি বা বাংলায়। অনুসন্ধানের সময় অন্যের ডেটায় প্রবেশ করবেন না — আমাদের জানান, আমরা ঠিক করব।",
           )}
         </p>
         <p>
@@ -274,7 +274,7 @@ export function SecurityPage() {
         </p>
         <div className="product-actions">
           <a className="btn primary" href="mailto:officialwhytrl@gmail.com?subject=Security%20report">
-            officialwhytrl@gmail.com
+            {t(lang, "Email us", "ইমেইল করুন")}
           </a>
           <a className="btn" href="/.well-known/security.txt">
             security.txt
@@ -392,9 +392,9 @@ export function PrivacyPage() {
             <h2>তৃতীয় পক্ষ</h2>
             <p>সাইন-ইনের জন্য Google ও Microsoft, মানব যাচাইয়ের জন্য Cloudflare Turnstile, এবং হোস্টিং/ডেটাবেস প্রোভাইডার আপনার ডেটা প্রক্রিয়া করতে পারে তাদের নিজস্ব নীতিমালা অনুযায়ী। ইমেইল বাটনে ক্লিক করলে সেই সেবার নিয়ম প্রযোজ্য হয়।</p>
             <h2>আপনার অধিকার</h2>
-            <p>সাইন-ইন করা ব্যবহারকারীরা যেকোনো সময় <Link href="/account/privacy">প্রাইভেসি সেন্টার</Link> থেকে ডেটা export বা মুছতে পারেন। officialwhytrl@gmail.com-এও লিখতে পারেন।</p>
+            <p>সাইন-ইন করা ব্যবহারকারীরা যেকোনো সময় <Link href="/account/privacy">প্রাইভেসি সেন্টার</Link> থেকে ডেটা export বা মুছতে পারেন। ইমেইলেও লিখতে পারেন।</p>
             <h2>যোগাযোগ</h2>
-            <p>WHYTRL — Why Technology And Research Labs, ঢাকা, বাংলাদেশ। ইমেইল: officialwhytrl@gmail.com।</p>
+            <p>WHYTRL — Why Technology And Research Labs, ঢাকা, বাংলাদেশ। যোগাযোগ: যোগাযোগ পেজ থেকে ইমেইল করুন।</p>
           </>
         ) : (
           <>
@@ -416,9 +416,9 @@ export function PrivacyPage() {
             <h2>Third parties</h2>
             <p>Google and Microsoft (sign-in), Cloudflare Turnstile (human verification), and our hosting/database providers may process your data under their own policies. If you use the email button, those services&apos; terms apply.</p>
             <h2>Your rights</h2>
-            <p>Signed-in users can export or delete their data anytime in the <Link href="/account/privacy">privacy center</Link>. You can also write to officialwhytrl@gmail.com; we respond within a reasonable time.</p>
+            <p>Signed-in users can export or delete their data anytime in the <Link href="/account/privacy">privacy center</Link>. You can also write to us by email; we respond within a reasonable time.</p>
             <h2>Contact</h2>
-            <p>WHYTRL — Why Technology And Research Labs, Dhaka, Bangladesh. Email: officialwhytrl@gmail.com.</p>
+            <p>WHYTRL — Why Technology And Research Labs, Dhaka, Bangladesh. Contact: email us via the contact page.</p>
           </>
         )}
       </div>
@@ -452,7 +452,7 @@ export function TermsPage() {
             <h2>দায় সীমাবদ্ধতা</h2>
             <p>সাইটটি “যেমন আছে” ভিত্তিতে দেওয়া হয়। আইন যতটা অনুমতি দেয়, সাইট ব্যবহার থেকে উদ্ভূত পরোক্ষ ক্ষতির জন্য WHYTRL দায়ী নয়।</p>
             <h2>যোগাযোগ</h2>
-            <p>প্রশ্ন থাকলে officialwhytrl@gmail.com-এ লিখুন।</p>
+            <p>প্রশ্ন থাকলে আমাদের ইমেইল করুন।</p>
           </>
         ) : (
           <>
@@ -467,7 +467,7 @@ export function TermsPage() {
             <h2>Limitation of liability</h2>
             <p>The site is provided “as is”. To the extent the law allows, WHYTRL is not liable for indirect losses arising from use of the site.</p>
             <h2>Contact</h2>
-            <p>Questions: officialwhytrl@gmail.com.</p>
+            <p>Questions? Email us.</p>
           </>
         )}
       </div>
@@ -569,7 +569,7 @@ export function NotFoundContent() {
       trail={[{ en: "Page not found", bn: "পেজ পাওয়া যায়নি" }]}
       kickerEn="404"
       kickerBn="৪০৪"
-      titleEn="This page asked কেন — and left."
+      titleEn="This page asked why — and left."
       titleBn="এই পেজটি কেন জিজ্ঞেস করে চলে গেছে।"
       leadEn="The page you are looking for does not exist, or may have moved as WHYTRL grows."
       leadBn="আপনি যে পেজটি খুঁজছেন তা নেই, অথবা WHYTRL বাড়ার সাথে সাথে সরে গেছে।"

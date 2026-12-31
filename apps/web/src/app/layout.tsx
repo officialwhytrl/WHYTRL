@@ -21,14 +21,14 @@ export const metadata: Metadata = {
     template: "%s — WHYTRL",
   },
   description:
-    "WHYTRL (Why Technology And Research Labs) is a technology and research company building websites, software and digital products — including Cyberlocked, FIDARAR AI, FIDARAR Business and WHYTRL Code. Ask কেন, build কীভাবে. Email officialwhytrl@gmail.com.",
+    "WHYTRL (Why Technology And Research Labs) is a technology and research company building websites, software and digital products — including Cyberlocked, FIDARAR AI, FIDARAR Business and WHYTRL Code. Ask why, build how. Email officialwhytrl@gmail.com.",
   icons: { icon: "/assets/brand/whytrl-logo.jpg" },
   manifest: "/manifest.webmanifest",
   alternates: { canonical: "/", types: { "application/rss+xml": "/feed.xml" } },
   openGraph: {
     title: "WHYTRL — Why Technology And Research Labs",
     description:
-      "Ask কেন? Build কীভাবে। A technology and research company from Dhaka, Bangladesh, building for every country.",
+      "Ask why? Build how. A technology and research company from Dhaka, Bangladesh, building for every country.",
     type: "website",
     siteName: "WHYTRL",
     url: "/",
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "WHYTRL — Why Technology And Research Labs",
     description:
-      "Ask কেন? Build কীভাবে। Websites, software and digital products from Dhaka, Bangladesh.",
+      "Ask why? Build how. Websites, software and digital products from Dhaka, Bangladesh.",
     images: ["/assets/brand/whytrl-logo.jpg"],
   },
 };

@@ -57,7 +57,7 @@
   .btn:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 rgba(10,33,66,.85)}
   .btn.primary{background:var(--ink);color:#fff}
   .btn.blue{background:var(--blue);border-color:var(--blue);color:#fff}
-  .btn.wa{background:var(--wa);border-color:var(--wa);color:#fff}
+  .btn.wa{background:var(--blue);border-color:var(--blue);color:#fff}
   .btn.small{padding:10px 20px;min-height:44px;font-size:.92rem}
   .btn svg{width:19px;height:19px;flex:0 0 auto}
 
@@ -444,10 +444,10 @@
   .foot-bottom .motto{font-family:"Hind Siliguri",sans-serif;color:#cfe5f8}
   .foot-bottom a{margin-left:auto;color:var(--sky);text-decoration:none;font-weight:800;padding:10px 2px}
 
-  /* ---------- floating whatsapp ---------- */
+  /* ---------- floating email ---------- */
   .wa-float{position:fixed;right:20px;z-index:55;display:inline-flex;align-items:center;gap:10px;text-decoration:none;
-    background:var(--wa);color:#fff;font-weight:800;border:1.5px solid #0b5c30;border-radius:999px;padding:13px 20px;min-height:52px;
-    box-shadow:0 16px 36px rgba(6,60,32,.4);bottom:calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    background:var(--blue);color:#fff;font-weight:800;border:1.5px solid #084e86;border-radius:999px;padding:13px 20px;min-height:52px;
+    box-shadow:0 16px 36px rgba(11,111,196,.4);bottom:calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
     transition:transform .16s}
   .wa-float:hover{transform:translateY(-3px)}
   .wa-float svg{width:23px;height:23px}

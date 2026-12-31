@@ -45,11 +45,28 @@ export function GlobalWidgets() {
     }
     const onPrompt = (e: Event) => {
       e.preventDefault();
-      setInstallEvent(e as BeforeInstallPromptEvent);
+      // Do not cover content on arrival: only offer install after the
+      // visitor has had time to read, and remember a dismissal for 30 days.
+      try {
+        const until = Number(localStorage.getItem("whytrl-install-dismissed-until") ?? 0);
+        if (Date.now() < until) return;
+      } catch { /* storage unavailable: still delay */ }
+      const ev = e as BeforeInstallPromptEvent;
+      window.setTimeout(() => setInstallEvent(ev), 30000);
     };
     window.addEventListener("beforeinstallprompt", onPrompt);
     return () => window.removeEventListener("beforeinstallprompt", onPrompt);
   }, []);
+
+  const dismissInstall = () => {
+    setInstallDismissed(true);
+    try {
+      localStorage.setItem(
+        "whytrl-install-dismissed-until",
+        String(Date.now() + 30 * 24 * 60 * 60 * 1000),
+      );
+    } catch { /* ignore */ }
+  };
 
   if (pathname.startsWith("/admin")) return null;
 
@@ -60,7 +77,7 @@ export function GlobalWidgets() {
       <CookieNotice />
       {installEvent && !installDismissed && (
         <div className="install-prompt" role="region" aria-label={t(lang, "Install WHYTRL app", "WHYTRL অ্যাপ ইনস্টল করুন")}>
-          <span>{t(lang, "Install WHYTRL on this device for quick access and offline reading.", "দ্রুত অ্যাক্সেস ও অফলাইন পড়ার জন্য এই ডিভাইসে WHYTRL ইনস্টল করুন।")}</span>
+          <span>{t(lang, "Install WHYTRL for offline reading.", "অফলাইন পড়ার জন্য WHYTRL ইনস্টল করুন।")}</span>
           <button
             type="button"
             className="btn small primary"
@@ -68,12 +85,12 @@ export function GlobalWidgets() {
               await installEvent.prompt();
               const choice = await installEvent.userChoice;
               if (choice.outcome === "accepted") setInstallEvent(null);
-              else setInstallDismissed(true);
+              else dismissInstall();
             }}
           >
             {t(lang, "Install", "ইনস্টল")}
           </button>
-          <button type="button" className="btn small" onClick={() => setInstallDismissed(true)}>
+          <button type="button" className="btn small" onClick={dismissInstall}>
             {t(lang, "Not now", "এখন নয়")}
           </button>
         </div>

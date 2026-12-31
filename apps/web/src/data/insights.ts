@@ -21,13 +21,13 @@ export const insights: Insight[] = [
     slug: "ask-keno-build-kivabe",
     dateLabel: "December 2026",
     en: {
-      title: "Ask কেন. Build কীভাবে. The WHYTRL research method",
+      title: "Ask why. Build how. The WHYTRL research method",
       summary:
         "Every WHYTRL project starts with a question, not a feature list. Here is the method behind our name.",
       body: [
-        "WHYTRL stands for Why Technology And Research Labs, and the name is the method. কেন means why; কীভাবে means how. Before we design or code anything, we ask why the problem exists, who it hurts, and what a good outcome actually looks like. Only then do we ask how to build it.",
-        "In practice the method has five steps: কেন (understand the problem), কীভাবে (research the approaches), prototype (build the smallest thing that tests the idea), build (engineer the real product), and learn (measure, listen, improve). Skipping the first two steps is how software gets built that nobody needed.",
-        "This is also how we work with clients. When you send us a brief, we reply with কেন questions before we quote — because a clear why makes the how cheaper, faster and more honest. If a project needs capabilities beyond our current scope, we say so before starting, not after.",
+        "WHYTRL stands for Why Technology And Research Labs, and the name is the method. Why comes first; how comes second. Before we design or code anything, we ask why the problem exists, who it hurts, and what a good outcome actually looks like. Only then do we ask how to build it.",
+        "In practice the method has five steps: why (understand the problem), how (research the approaches), prototype (build the smallest thing that tests the idea), build (engineer the real product), and learn (measure, listen, improve). Skipping the first two steps is how software gets built that nobody needed.",
+        "This is also how we work with clients. When you send us a brief, we reply with why questions before we quote — because a clear why makes the how cheaper, faster and more honest. If a project needs capabilities beyond our current scope, we say so before starting, not after.",
       ],
     },
     bn: {
@@ -74,7 +74,7 @@ export const insights: Insight[] = [
         "Our courses catalogue maps the landscape we are learning and teaching across — from programming languages to design.",
       body: [
         "The WHYTRL courses catalogue lists 186 subjects: programming languages, web and mobile frameworks, data and AI, tools, cloud, design and more. It is a map of the territory a modern software team needs to understand, drawn honestly — each subject with its real logo, searchable and filterable.",
-        "Cataloguing is itself the কেন step applied to learning. Before choosing what to study or teach next, you need to see the whole landscape: what exists, what connects to what, and where the gaps are. The catalogue makes that visible for us and for anyone who asks us about learning.",
+        "Cataloguing is itself the why step applied to learning. Before choosing what to study or teach next, you need to see the whole landscape: what exists, what connects to what, and where the gaps are. The catalogue makes that visible for us and for anyone who asks us about learning.",
         "If you want to learn a subject, tap its card and ask us — the enquiry form is pre-filled for you. We will reply honestly about what we can teach now and what we are still learning ourselves. Growing skills and growing the company are the same project at WHYTRL.",
       ],
     },

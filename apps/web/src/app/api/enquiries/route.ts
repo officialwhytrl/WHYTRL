@@ -97,7 +97,7 @@ export async function POST(req: Request) {
     return Response.json(
       {
         error:
-          "Enquiry storage is not configured yet. Please reach us by email at officialwhytrl@gmail.com instead.",
+          "Enquiry storage is not configured yet. Please use the contact form on our website instead.",
       },
       { status: 503 },
     );

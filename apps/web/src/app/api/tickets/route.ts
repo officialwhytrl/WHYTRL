@@ -42,7 +42,7 @@ export async function POST(req: Request) {
     return Response.json({ error: "Human verification failed. Please try again." }, { status: 403 });
   }
   const db = getDb();
-  if (!db) return Response.json({ error: "Ticket storage is not configured yet. Please reach us by email at officialwhytrl@gmail.com instead." }, { status: 503 });
+  if (!db) return Response.json({ error: "Ticket storage is not configured yet. Please use the contact form on our website instead." }, { status: 503 });
   const user = await getSessionUser().catch(() => null);
   for (let attempt = 0; attempt < 5; attempt++) {
     const reference = makeTicketReference();

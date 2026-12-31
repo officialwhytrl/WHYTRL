@@ -64,7 +64,7 @@ export async function POST(req: Request) {
   const db = getDb();
   if (!db) {
     return Response.json(
-      { error: "Application storage is not configured yet. Please email officialwhytrl@gmail.com instead." },
+      { error: "Application storage is not configured yet. Please use the contact form on our website instead." },
       { status: 503 },
     );
   }

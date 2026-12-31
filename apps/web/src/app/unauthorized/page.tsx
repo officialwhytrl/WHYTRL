@@ -14,7 +14,7 @@ export default function UnauthorizedPage() {
         <p>
           Your account does not have permission to open the WHYTRL admin panel.
           If you believe this is a mistake, contact{" "}
-          <a href="mailto:officialwhytrl@gmail.com">officialwhytrl@gmail.com</a>.
+          <a href="mailto:officialwhytrl@gmail.com">us by email</a>.
         </p>
         <p className="auth-note">
           <Link href="/">← Back to WHYTRL home</Link>

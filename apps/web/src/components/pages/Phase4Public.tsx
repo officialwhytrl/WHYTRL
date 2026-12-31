@@ -97,7 +97,7 @@ export function CourseDetail({ course }: { course: Course }) {
       kickerBn={category ? `আমাদের কোর্সসমূহ · ${category.bn}` : "আমাদের কোর্সসমূহ"}
       titleEn={`${course.name} course`}
       titleBn={`${course.name} কোর্স`}
-      leadEn={`Ask WHYTRL about learning ${course.name}. Tell us your কেন — what you want to build with it — and we will reply with how the course can work for you.`}
+      leadEn={`Ask WHYTRL about learning ${course.name}. Tell us your why — what you want to build with it — and we will reply with how the course can work for you.`}
       leadBn={`${course.name} শেখা সম্পর্কে WHYTRL-কে জিজ্ঞেস করুন। আপনার কেন জানান — এটি দিয়ে কী বানাতে চান — আমরা উত্তর দেব কোর্সটি আপনার জন্য কীভাবে কাজ করতে পারে।`}
     >
       <div className="p4-course-hero">
@@ -114,7 +114,7 @@ export function CourseDetail({ course }: { course: Course }) {
               {t(lang, `Ask about ${course.name}`, `${course.name} সম্পর্কে জানতে চাই`)} →
             </button>
             <a className="btn" href="mailto:officialwhytrl@gmail.com">
-              ✉ officialwhytrl@gmail.com
+              ✉ Email us
             </a>
             <SavedButton
               item={{
@@ -200,7 +200,7 @@ export function CourseDetail({ course }: { course: Course }) {
       <CtaBand
         titleEn="Not sure where to start?"
         titleBn="কোথা থেকে শুরু করবেন বুঝতে পারছেন না?"
-        bodyEn="Tell us what you want to build. We will suggest a learning path — কেন first, then কীভাবে."
+        bodyEn="Tell us what you want to build. We will suggest a learning path — why first, then how."
         bodyBn="কী বানাতে চান জানান। আমরা একটি শেখার পথ সাজিয়ে দেব — আগে কেন, তারপর কীভাবে।"
       />
     </PageShell>
@@ -428,7 +428,7 @@ export function QuotePage() {
       kickerBn="WHYTRL সেবা"
       titleEn="Estimate your project"
       titleBn="আপনার প্রজেক্টের ধারণা নিন"
-      leadEn="Choose the scope and see an honest effort range. This is not a price — the final quote is agreed after we discuss your কেন."
+      leadEn="Choose the scope and see an honest effort range. This is not a price — the final quote is agreed after we discuss your why."
       leadBn="কাজের পরিধি বেছে নিন এবং সৎ পরিশ্রমের ধারণা দেখুন। এটি কোনো দাম নয় — আপনার কেন নিয়ে আলোচনার পর চূড়ান্ত কোট ঠিক হবে।"
     >
       {state === "done" ? (
@@ -517,7 +517,7 @@ export function QuotePage() {
             </label>
           </div>
           <label className="p4-field">
-            <span>{t(lang, "About your project — the কেন", "আপনার প্রজেক্ট সম্পর্কে — কেন-টা")}</span>
+            <span>{t(lang, "About your project — the why", "আপনার প্রজেক্ট সম্পর্কে — কেন-টা")}</span>
             <textarea
               required
               rows={5}
@@ -543,8 +543,8 @@ export function QuotePage() {
           <p className="p4-muted">
             {t(
               lang,
-              "Sending attaches the scope summary above to your enquiry. Email us at officialwhytrl@gmail.com.",
-              "পাঠালে উপরের কাজের পরিধির সারাংশ আপনার জিজ্ঞাসার সাথে যুক্ত হবে। ইমেইল করুন: officialwhytrl@gmail.com।",
+              "Sending attaches the scope summary above to your enquiry. Reach us through the contact page.",
+              "পাঠালে উপরের কাজের পরিধির সারাংশ আপনার জিজ্ঞাসার সাথে যুক্ত হবে। আমাদের ইমেইল করুন।",
             )}
           </p>
         </form>
@@ -726,10 +726,10 @@ export function CareersApplyPage() {
         areaLabelBn="আগ্রহের ক্ষেত্র"
         nameLabelEn="Your name"
         nameLabelBn="আপনার নাম"
-        messagePlaceholderEn="Who you are, what you have made, and what you want to build next — and your কেন for joining WHYTRL."
+        messagePlaceholderEn="Who you are, what you have made, and what you want to build next — and your why for joining WHYTRL."
         messagePlaceholderBn="আপনি কে, কী বানিয়েছেন, আর এরপর কী বানাতে চান — এবং WHYTRL-এ যোগ দেওয়ার আপনার কেন।"
-        successEn="Thank you for introducing yourself. This does not confirm any role or interview — if a fitting opportunity opens, we will write to your email. You can also reach us at officialwhytrl@gmail.com."
-        successBn="পরিচয় দেওয়ার জন্য ধন্যবাদ। এটি কোনো পদ বা সাক্ষাৎকার নিশ্চিত করে না — উপযুক্ত সুযোগ এলে আপনার ইমেইলে লিখব। officialwhytrl@gmail.com-এও যোগাযোগ করতে পারেন।"
+        successEn="Thank you for introducing yourself. This does not confirm any role or interview — if a fitting opportunity opens, we will write to your email. You can also reach us by email."
+        successBn="পরিচয় দেওয়ার জন্য ধন্যবাদ। এটি কোনো পদ বা সাক্ষাৎকার নিশ্চিত করে না — উপযুক্ত সুযোগ এলে আপনার ইমেইলে লিখব। ইমেইলেও যোগাযোগ করতে পারেন।"
       />
       <p className="p4-muted" style={{ marginTop: 20 }}>
         {t(lang, "See how the lab works first:", "আগে দেখুন ল্যাব কীভাবে কাজ করে:")}{" "}
@@ -780,7 +780,7 @@ export function PartnersPage() {
           <p>
             {t(
               lang,
-              "With a conversation about কেন — the problem worth solving together — then a small prototype before any bigger commitment. Terms are agreed in writing, case by case; there is no standard programme to join automatically.",
+              "With a conversation about why — the problem worth solving together — then a small prototype before any bigger commitment. Terms are agreed in writing, case by case; there is no standard programme to join automatically.",
               "কেন নিয়ে কথোপকথন দিয়ে — একসাথে সমাধানের মতো সমস্যা — তারপর বড় কোনো অঙ্গীকারের আগে ছোট একটি প্রোটোটাইপ। শর্ত প্রতিটি ক্ষেত্রে লিখিতভাবে ঠিক হয়; স্বয়ংক্রিয়ভাবে যোগ দেওয়ার কোনো স্ট্যান্ডার্ড প্রোগ্রাম নেই।",
             )}
           </p>
@@ -795,7 +795,7 @@ export function PartnersPage() {
           areaLabelBn="পার্টনারশিপের ধরন"
           nameLabelEn="Your name / organisation"
           nameLabelBn="আপনার নাম / প্রতিষ্ঠান"
-          messagePlaceholderEn="Who you are, what you do, and the কেন behind partnering with WHYTRL."
+          messagePlaceholderEn="Who you are, what you do, and the why behind partnering with WHYTRL."
           messagePlaceholderBn="আপনি কে, কী করেন, এবং WHYTRL-এর সাথে পার্টনার হওয়ার পেছনের কেন।"
           successEn="Thank you. We will read your application and reply by email to start the conversation. Submitting does not create a partnership — that is agreed together, in writing."
           successBn="ধন্যবাদ। আপনার আবেদন পড়ে কথোপকথন শুরু করতে ইমেইলে উত্তর দেব। জমা দিলেই পার্টনারশিপ হয় না — সেটি একসাথে লিখিতভাবে ঠিক হয়।"

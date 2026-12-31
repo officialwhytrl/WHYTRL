@@ -79,7 +79,7 @@ export const NAV_GROUPS: NavGroup[] = [
         href: "/contact",
         en: "Start a project",
         bn: "প্রজেক্ট শুরু করুন",
-        descEn: "Tell us your কেন — we reply with a plan",
+        descEn: "Tell us your why — we reply with a plan",
         descBn: "আপনার কেন জানান — পরিকল্পনা নিয়ে উত্তর দেব",
       },
     ],
@@ -94,7 +94,7 @@ export const NAV_GROUPS: NavGroup[] = [
         href: "/company",
         en: "About WHYTRL",
         bn: "WHYTRL সম্পর্কে",
-        descEn: "Mission, vision and the কেন / কীভাবে philosophy",
+        descEn: "Mission, vision and the why / how philosophy",
         descBn: "মিশন, ভিশন ও কেন / কীভাবে দর্শন",
       },
       {
@@ -217,7 +217,7 @@ export interface SearchEntry {
 }
 
 const PAGE_ENTRIES: SearchEntry[] = [
-  { title: "Home", titleBn: "হোম", href: "/", kind: "page", desc: "WHYTRL — Ask কেন, build কীভাবে", descBn: "WHYTRL — আগে কেন, তারপর কীভাবে", keywords: "whytrl home main" },
+  { title: "Home", titleBn: "হোম", href: "/", kind: "page", desc: "WHYTRL — Ask why, build how", descBn: "WHYTRL — আগে কেন, তারপর কীভাবে", keywords: "whytrl home main" },
   { title: "Products", titleBn: "প্রোডাক্ট", href: "/products", kind: "page", desc: "The WHYTRL product family", descBn: "WHYTRL প্রোডাক্ট পরিবার", keywords: "products ecosystem family" },
   { title: "Services", titleBn: "সেবা", href: "/services", kind: "page", desc: "Websites, software, design, research", descBn: "ওয়েবসাইট, সফটওয়্যার, ডিজাইন, গবেষণা", keywords: "services website software design marketing" },
   { title: "Our Courses", titleBn: "আমাদের কোর্সসমূহ", href: "/courses", kind: "page", desc: "186 course subjects", descBn: "১৮৬টি কোর্স বিষয়", keywords: "courses learn programming languages" },

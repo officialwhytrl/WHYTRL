@@ -375,13 +375,18 @@ export function SiteHeader({
   );
 }
 
-const MARQUEE_WORDS = [
-  "কেন?", "WHY", "কীভাবে?", "HOW", "CYBERLOCKED", "FIDARAR AI",
-  "FIDARAR BUSINESS", "RESEARCH", "বানাও", "BUILD", "শেখো", "LEARN", "WHYTRL",
+const MARQUEE_WORDS_EN = [
+  "WHY?", "HOW?", "CYBERLOCKED", "FIDARAR AI", "FIDARAR BUSINESS",
+  "RESEARCH", "BUILD", "LEARN", "WHYTRL CODE", "WHYTRL",
+];
+const MARQUEE_WORDS_BN = [
+  "কেন?", "কীভাবে?", "CYBERLOCKED", "FIDARAR AI", "FIDARAR BUSINESS",
+  "গবেষণা", "বানাও", "শেখো", "WHYTRL CODE", "WHYTRL",
 ];
 
 export function Marquee() {
-  const half = MARQUEE_WORDS.map((word, i) => (
+  const { lang } = useLang();
+  const half = (lang === "en" ? MARQUEE_WORDS_EN : MARQUEE_WORDS_BN).map((word, i) => (
     <span key={i}>
       {word}
       <i>✦</i>

@@ -11,7 +11,7 @@ export function CompanyIndex() {
   const { lang } = useLang();
   const pillars = [
     {
-      en: { h: "Mission", p: "To research real problems and engineer websites, software and digital products that answer them — starting from কেন, always." },
+      en: { h: "Mission", p: "To research real problems and engineer websites, software and digital products that answer them — starting from why, always." },
       bn: { h: "মিশন", p: "বাস্তব সমস্যা গবেষণা করে তার উত্তর হিসেবে ওয়েবসাইট, সফটওয়্যার ও ডিজিটাল প্রোডাক্ট তৈরি করা — সবসময় কেন থেকে শুরু করে।" },
     },
     {
@@ -19,7 +19,7 @@ export function CompanyIndex() {
       bn: { h: "ভিশন", p: "ঢাকা, বাংলাদেশ থেকে বেড়ে Google ও Microsoft-এর মতো পৃথিবীর সব দেশের মানুষকে সেবা দেওয়া বৈশ্বিক প্রযুক্তি কোম্পানি হয়ে ওঠা।" },
     },
     {
-      en: { h: "Philosophy", p: "কেন (why) before কীভাবে (how). Every great product starts with a question; we research the problem, prototype quickly, build, and learn." },
+      en: { h: "Philosophy", p: "why before how. Every great product starts with a question; we research the problem, prototype quickly, build, and learn." },
       bn: { h: "দর্শন", p: "কীভাবে-র আগে কেন। প্রতিটি দারুণ প্রোডাক্ট শুরু হয় একটি প্রশ্ন থেকে; আমরা সমস্যা গবেষণা করি, দ্রুত প্রোটোটাইপ বানাই, তৈরি করি এবং শিখি।" },
     },
   ];
@@ -28,7 +28,7 @@ export function CompanyIndex() {
       trail={[{ en: "Company", bn: "কোম্পানি" }]}
       kickerEn="Company"
       kickerBn="কোম্পানি"
-      titleEn="Ask কেন? Build কীভাবে।"
+      titleEn="Ask why? Build how."
       titleBn="আগে কেন? তারপর কীভাবে।"
       leadEn="WHYTRL — Why Technology And Research Labs — is a technology and research company based in Dhaka, Bangladesh, building websites, software and a growing family of products."
       leadBn="WHYTRL — Why Technology And Research Labs — ঢাকা, বাংলাদেশ-ভিত্তিক একটি টেকনোলজি ও গবেষণা কোম্পানি, যা ওয়েবসাইট, সফটওয়্যার ও বাড়তে থাকা প্রোডাক্ট পরিবার তৈরি করছে।"
@@ -50,7 +50,7 @@ export function CompanyIndex() {
         <p>
           {t(
             lang,
-            "Five steps, every time: কেন — understand the problem; কীভাবে — design the approach; prototype — show something real early; build — engineer it properly; learn — measure, improve, repeat. That is the R in WHYTRL: research is not a department, it is the method.",
+            "Five steps, every time: why — understand the problem; how — design the approach; prototype — show something real early; build — engineer it properly; learn — measure, improve, repeat. That is the R in WHYTRL: research is not a department, it is the method.",
             "প্রতিবার পাঁচটি ধাপ: কেন — সমস্যা বোঝা; কীভাবে — পদ্ধতি ডিজাইন করা; প্রোটোটাইপ — আগেভাগে বাস্তব কিছু দেখানো; বানাও — ঠিকমতো তৈরি করা; শেখো — মাপা, উন্নত করা, আবার করা। এটাই WHYTRL-এর R: গবেষণা কোনো বিভাগ নয়, এটাই পদ্ধতি।",
           )}
         </p>
@@ -107,12 +107,12 @@ export function CompanyIndex() {
             <p>
               {t(
                 lang,
-                "Public contact is email-only: officialwhytrl@gmail.com. If a message claims to be WHYTRL from anywhere else, treat it with suspicion and write to us directly.",
-                "সবার জন্য যোগাযোগ শুধু ইমেইলে: officialwhytrl@gmail.com। অন্য কোথাও থেকে WHYTRL বলে কোনো বার্তা এলে সন্দেহ নিয়ে দেখুন এবং সরাসরি আমাদের লিখুন।",
+                "Public contact is email-only. If a message claims to be WHYTRL from anywhere else, treat it with suspicion and write to us directly.",
+                "সবার জন্য যোগাযোগ শুধু ইমেইলে। অন্য কোথাও থেকে WHYTRL বলে কোনো বার্তা এলে সন্দেহ নিয়ে দেখুন এবং সরাসরি আমাদের লিখুন।",
               )}
             </p>
             <a className="card-link" href="mailto:officialwhytrl@gmail.com">
-              officialwhytrl@gmail.com →
+              {t(lang, "Email us", "ইমেইল করুন")} →
             </a>
           </article>
           <article className="info-card">
@@ -145,7 +145,7 @@ export function CompanyIndex() {
       </section>
 
       <CtaBand
-        titleEn="Have a কেন of your own?"
+        titleEn="Have a why of your own?"
         titleBn="আপনার নিজের একটি কেন আছে?"
         bodyEn="Bring us the problem. We will research it, prototype an answer, and build it with you."
         bodyBn="সমস্যাটা নিয়ে আসুন। আমরা গবেষণা করব, উত্তরের প্রোটোটাইপ বানাব, এবং আপনার সাথে তৈরি করব।"
@@ -206,7 +206,7 @@ export function CareersPage() {
       kickerBn="কোম্পানি · ক্যারিয়ার"
       titleEn="Build the lab with us"
       titleBn="আমাদের সাথে ল্যাব গড়ুন"
-      leadEn="WHYTRL is growing from Dhaka toward every country. We hire for curiosity first: people who ask কেন before কীভাবে."
+      leadEn="WHYTRL is growing from Dhaka toward every country. We hire for curiosity first: people who ask why before how."
       leadBn="WHYTRL ঢাকা থেকে সব দেশের দিকে বাড়ছে। আমরা আগে কৌতূহল দেখি: যারা কীভাবে-র আগে কেন জিজ্ঞেস করে।"
     >
       <section className="page-section" style={{ marginTop: 0 }}>
@@ -224,13 +224,13 @@ export function CareersPage() {
         <p>
           {t(
             lang,
-            "If you build, design, research or grow communities — and the কেন / কীভাবে way of working sounds like you — write to officialwhytrl@gmail.com with who you are, what you have made, and what you want to build next. We read every introduction.",
-            "আপনি যদি বানান, ডিজাইন করেন, গবেষণা করেন বা কমিউনিটি বাড়ান — আর কেন / কীভাবে পদ্ধতি আপনার মতো শোনায় — officialwhytrl@gmail.com-এ লিখুন: আপনি কে, কী বানিয়েছেন, আর এরপর কী বানাতে চান। প্রতিটি পরিচয় আমরা পড়ি।",
+            "If you build, design, research or grow communities — and the why / how way of working sounds like you — write to us by email with who you are, what you have made, and what you want to build next. We read every introduction.",
+            "আপনি যদি বানান, ডিজাইন করেন, গবেষণা করেন বা কমিউনিটি বাড়ান — আর কেন / কীভাবে পদ্ধতি আপনার মতো শোনায় — আমাদের ইমেইল করুন: আপনি কে, কী বানিয়েছেন, আর এরপর কী বানাতে চান। প্রতিটি পরিচয় আমরা পড়ি।",
           )}
         </p>
         <div className="product-actions">
           <a className="btn primary" href="mailto:officialwhytrl@gmail.com?subject=Introducing%20myself%20to%20WHYTRL">
-            officialwhytrl@gmail.com
+            {t(lang, "Email us", "ইমেইল করুন")}
           </a>
           <Link className="btn" href="/company/careers/apply">
             {t(lang, "General application form", "সাধারণ আবেদন ফর্ম")}
@@ -279,18 +279,18 @@ export function NewsroomPage({ posts = [] }: { posts?: DbPostCard[] }) {
           </article>
         ))}
         <article className="info-card">
-          <p className="launcher-status">December 2026</p>
+          <p className="launcher-status">{t(lang, "December 2026", "ডিসেম্বর ২০২৬")}</p>
           <h3>{t(lang, "WHYTRL platform takes shape", "WHYTRL প্ল্যাটফর্ম রূপ নিচ্ছে")}</h3>
           <p>
             {t(
               lang,
-              "WHYTRL's official website has grown into a full platform: a multi-page company site in English and বাংলা, product pages for Cyberlocked, FIDARAR AI, FIDARAR Business and WHYTRL Code, an admin panel, Google/Microsoft sign-in and bot protection — built to deploy on Vercel and Render.",
+              "WHYTRL's official website has grown into a full platform: a multi-page company site in English and Bangla, product pages for Cyberlocked, FIDARAR AI, FIDARAR Business and WHYTRL Code, an admin panel, Google/Microsoft sign-in and bot protection — built to deploy on Vercel and Render.",
               "WHYTRL-এর অফিসিয়াল ওয়েবসাইট পূর্ণ প্ল্যাটফর্মে রূপ নিয়েছে: ইংরেজি ও বাংলায় বহু-পেজের কোম্পানি সাইট, Cyberlocked, FIDARAR AI, FIDARAR Business ও WHYTRL Code-এর প্রোডাক্ট পেজ, অ্যাডমিন প্যানেল, Google/Microsoft সাইন-ইন ও বট সুরক্ষা — Vercel ও Render-এ deploy করার জন্য তৈরি।",
             )}
           </p>
         </article>
         <article className="info-card">
-          <p className="launcher-status">December 2026</p>
+          <p className="launcher-status">{t(lang, "December 2026", "ডিসেম্বর ২০২৬")}</p>
           <h3>{t(lang, "Partner URDHO, live on the web", "পার্টনার URDHO, ওয়েবে লাইভ")}</h3>
           <p>
             {t(
@@ -318,8 +318,8 @@ export function NewsroomPage({ posts = [] }: { posts?: DbPostCard[] }) {
         <p>
           {t(
             lang,
-            "For interviews, quotes or background on WHYTRL and its products, email officialwhytrl@gmail.com — our only public contact. Logos, brand colours and a true fact sheet are on the press page.",
-            "WHYTRL ও এর প্রোডাক্ট নিয়ে সাক্ষাৎকার, উদ্ধৃতি বা পটভূমির জন্য officialwhytrl@gmail.com-এ ইমেইল করুন — এটাই আমাদের একমাত্র সবার জন্য যোগাযোগ। লোগো, ব্র্যান্ড রঙ ও সত্য ফ্যাক্ট শিট প্রেস পেজে আছে।",
+            "For interviews, quotes or background on WHYTRL and its products, email us — our only public contact. Logos, brand colours and a true fact sheet are on the press page.",
+            "WHYTRL ও এর প্রোডাক্ট নিয়ে সাক্ষাৎকার, উদ্ধৃতি বা পটভূমির জন্য আমাদের ইমেইল করুন — এটাই আমাদের একমাত্র সবার জন্য যোগাযোগ। লোগো, ব্র্যান্ড রঙ ও সত্য ফ্যাক্ট শিট প্রেস পেজে আছে।",
           )}
         </p>
         <div className="product-actions">
@@ -327,7 +327,7 @@ export function NewsroomPage({ posts = [] }: { posts?: DbPostCard[] }) {
             {t(lang, "Press & brand assets", "প্রেস ও ব্র্যান্ড অ্যাসেট")} →
           </Link>
           <a className="btn" href="mailto:officialwhytrl@gmail.com?subject=Press">
-            officialwhytrl@gmail.com
+            {t(lang, "Email us", "ইমেইল করুন")}
           </a>
         </div>
       </section>

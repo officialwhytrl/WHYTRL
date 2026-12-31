@@ -57,7 +57,7 @@ export const roadmap: RoadmapStep[] = [
     "en": {
       "w": "The Goal",
       "t": "A global technology company",
-      "x": "The long-term vision: serve people in every country — a global technology and research company from Bangladesh, in the spirit of Google and Microsoft. Ask কেন. Build কীভাবে."
+      "x": "The long-term vision: serve people in every country — a global technology and research company from Bangladesh, in the spirit of Google and Microsoft. Ask why. Build how."
     },
     "bn": {
       "w": "লক্ষ্য",

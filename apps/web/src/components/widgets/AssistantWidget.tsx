@@ -15,7 +15,7 @@ interface Message {
 /**
  * WHYTRL site assistant: answers from real site data only (see
  * lib/assistant.ts), labelled honestly, routes unknown questions to
- * WhatsApp/email. A real AI provider can be plugged in later via env.
+ * Email. A real AI provider can be plugged in later via env.
  */
 export function AssistantWidget() {
   const { lang } = useLang();

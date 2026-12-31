@@ -32,7 +32,7 @@ export async function GET() {
 <rss version="2.0"><channel>
 <title>WHYTRL — Why Technology And Research Labs</title>
 <link>${base}</link>
-<description>Insights and announcements from WHYTRL. Ask কেন, build কীভাবে.</description>
+<description>Insights and announcements from WHYTRL. Ask why, build how.</description>
 <language>en</language>
 ${items.map((i) => `<item><title>${esc(i.title)}</title><link>${i.link}</link><guid>${i.guid}</guid><pubDate>${i.date}</pubDate><description>${esc(i.description)}</description></item>`).join("\n")}
 </channel></rss>`;

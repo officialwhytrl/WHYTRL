@@ -9,7 +9,7 @@ import type { Lang } from "./i18n";
  *
  * Honest by design: it answers ONLY from real site data (FAQ, products,
  * services, course catalogue, contact/login help) and routes anything
- * else to WhatsApp/email. It is not a general AI model.
+ * else to Email. It is not a general AI model.
  *
  * Future AI provider plug-in: set AI_PROVIDER_API_KEY (and optionally
  * AI_PROVIDER_MODEL) in the environment and implement the provider call
@@ -24,7 +24,7 @@ export interface AssistantAnswer {
 
 const CONTACT_LINKS = (lang: Lang) => [
   { href: "/contact", label: lang === "bn" ? "যোগাযোগ পেজ" : "Contact page" },
-  { href: "mailto:officialwhytrl@gmail.com", label: "Email · officialwhytrl@gmail.com" },
+  { href: "mailto:officialwhytrl@gmail.com", label: "Email us" },
 ];
 
 const STOPWORDS = new Set([
@@ -61,8 +61,8 @@ export function answerQuestion(question: string, lang: Lang): AssistantAnswer {
   if (/(contact|email|phone|whatsapp|যোগাযোগ|ইমেইল|ফোন)/.test(q)) {
     return {
       text: bn
-        ? "আমাদের ইমেইল officialwhytrl@gmail.com। প্রজেক্টের ব্রিফ পাঠাতে যোগাযোগ পেজটাই সবচেয়ে সহজ।"
-        : "Email us at officialwhytrl@gmail.com. The contact page is the easiest way to send a project brief.",
+        ? "আমাদের ইমেইল করুন। প্রজেক্টের ব্রিফ পাঠাতে যোগাযোগ পেজটাই সবচেয়ে সহজ।"
+        : "Reach us through the contact page. The contact page is the easiest way to send a project brief.",
       links: CONTACT_LINKS(lang),
       matched: true,
     };

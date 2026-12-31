@@ -10,7 +10,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "WHYTRL — Why Technology And Research Labs",
     short_name: "WHYTRL",
     description:
-      "Ask কেন, build কীভাবে. WHYTRL products, services and courses in English and বাংলা.",
+      "Ask why, build how. WHYTRL products, services and courses in English and Bangla.",
     start_url: "/",
     display: "standalone",
     background_color: "#0b1220",

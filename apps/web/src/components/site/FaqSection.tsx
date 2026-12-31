@@ -18,7 +18,7 @@ export function FaqSection({ lang }: { lang: Lang }) {
             </div>
             <h2 className="title">
               {t(lang, "Before you ask", "জিজ্ঞেস করার আগে")}{" "}
-              <span className="hl">কেন?</span>
+              <span className="hl">{t(lang, "why?", "কেন?")}</span>
             </h2>
           </div>
           <p className="sub">

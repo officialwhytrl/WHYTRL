@@ -55,7 +55,7 @@ export function Breadcrumbs({ trail }: { trail: Crumb[] }) {
 
 /**
  * Shell for every inner page: global header, breadcrumbs, one dominant
- * message hero (Apple pattern), content, sitemap footer, WhatsApp float.
+ * message hero (Apple pattern), content, sitemap footer, email float.
  */
 export function PageShell({
   trail,
@@ -95,12 +95,12 @@ export function PageShell({
         </div>
       </main>
       <SiteFooter />
-      <WhatsAppFloat />
+      <EmailFloat />
     </>
   );
 }
 
-export function WhatsAppFloat() {
+export function EmailFloat() {
   return (
     <a
       className="wa-float"
@@ -143,7 +143,7 @@ export function CtaBand({
           target="_blank"
           rel="noopener"
         >
-          Email · officialwhytrl@gmail.com
+          {t(lang, "Email us", "ইমেইল করুন")}
         </a>
       </div>
     </section>

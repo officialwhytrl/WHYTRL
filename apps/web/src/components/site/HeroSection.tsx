@@ -9,13 +9,13 @@ export function HeroSection({ lang }: { lang: Lang }) {
 <>
 <section className={"hero"} id={"home"}>
   <div className={"hero-ambient"} aria-hidden={"true"}><span className={"glow glow-a"}></span><span className={"glow glow-b"}></span><span className={"glow glow-c"}></span><span className={"hero-sweep"}></span></div>
-  <div className={"ghost-q"} aria-hidden={"true"}>কেন?</div>
+  <div className={"ghost-q"} aria-hidden={"true"}>{lang === "en" ? "Why?" : "কেন?"}</div>
   <div className={"wrap hero-in"}>
     <div>
       <span className={"lab-tag"}><i></i><span>{lang === "en" ? "Technology & Research · Dhaka, Bangladesh · Open for new projects" : "টেকনোলজি ও গবেষণা · ঢাকা, বাংলাদেশ · নতুন প্রজেক্টের জন্য উন্মুক্ত"}</span></span>
       <h1>
-        <span>{lang === "en" ? "Ask" : "আগে"}</span> <span className={"bn-word"}>কেন?</span>
-        <span className={"line2"}><span>{lang === "en" ? "Build" : "তারপর"}</span> <span className={"bn-word"}>কীভাবে।</span></span>
+        <span>{lang === "en" ? "Ask" : "আগে"}</span> <span className={"bn-word"}>{lang === "en" ? "why?" : "কেন?"}</span>
+        <span className={"line2"}><span>{lang === "en" ? "Build" : "তারপর"}</span> <span className={"bn-word"}>{lang === "en" ? "how." : "কীভাবে।"}</span></span>
       </h1>
       <p className={"lead"}>
         <b>WHYTRL — Why Technology And Research Labs.</b>{" "}
@@ -26,7 +26,7 @@ export function HeroSection({ lang }: { lang: Lang }) {
         <a className={"btn"} href={"#work"}>{lang === "en" ? "See Our Work" : "আমাদের কাজ দেখুন"}</a>
       </div>
       <div className={"hero-contact"}>
-        <a href={"mailto:officialwhytrl@gmail.com"}>officialwhytrl@gmail.com</a>
+        <a href={"mailto:officialwhytrl@gmail.com"}>{lang === "en" ? "Email us ↗" : "ইমেইল করুন ↗"}</a>
       </div>
       <div className={"stats"} aria-label={"WHYTRL in numbers"}>
         <div className={"stat"}><b>04</b><small>{lang === "en" ? "Team members" : "টিম সদস্য"}</small></div>
@@ -44,8 +44,8 @@ export function HeroSection({ lang }: { lang: Lang }) {
       <figcaption>
         <span className={"cap-name"}>WHYTRL</span>
         <span className={"legend"}>
-          <span><i className={"dot-blue"}></i><span>{lang === "en" ? "Blue ribbon — কেন, the question" : "নীল ফিতা — কেন, প্রশ্ন"}</span></span>
-          <span><i className={"dot-silver"}></i><span>{lang === "en" ? "Silver ribbon — কীভাবে, the research" : "সিলভার ফিতা — কীভাবে, গবেষণা"}</span></span>
+          <span><i className={"dot-blue"}></i><span>{lang === "en" ? "Blue ribbon — why, the question" : "নীল ফিতা — কেন, প্রশ্ন"}</span></span>
+          <span><i className={"dot-silver"}></i><span>{lang === "en" ? "Silver ribbon — how, the research" : "সিলভার ফিতা — কীভাবে, গবেষণা"}</span></span>
         </span>
       </figcaption>
     </figure>

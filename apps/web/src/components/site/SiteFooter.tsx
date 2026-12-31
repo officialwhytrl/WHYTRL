@@ -110,7 +110,7 @@ export function SiteFooter({ lang: langProp }: { lang?: Lang } = {}) {
               </small>
               <small>{t(lang, "Dhaka, Bangladesh", "ঢাকা, বাংলাদেশ")}</small>
               <small className="foot-contact">
-                <a href="mailto:officialwhytrl@gmail.com">officialwhytrl@gmail.com</a>
+                <a href="mailto:officialwhytrl@gmail.com">{t(lang, "Email us ↗", "ইমেইল করুন ↗")}</a>
               </small>
             </div>
           </div>
@@ -138,9 +138,9 @@ export function SiteFooter({ lang: langProp }: { lang?: Lang } = {}) {
         </div>
         <div className="foot-bottom">
           <span>© 2026 WHYTRL</span>
-          <span className="motto">কেন জিজ্ঞেস করো। কীভাবে শেখো। বানাও।</span>
+          <span className="motto">{t(lang, "Ask why. Learn how. Build.", "কেন জিজ্ঞেস করো। কীভাবে শেখো। বানাও।")}</span>
           <span>
-            {t(lang, "This site is available in English and বাংলা.", "এই সাইট ইংরেজি ও বাংলায় পাওয়া যায়।")}
+            {t(lang, "This site is available in English and Bangla.", "এই সাইট ইংরেজি ও বাংলায় পাওয়া যায়।")}
           </span>
           <a href="#main-content">{t(lang, "Back to top ↑", "উপরে ফিরুন ↑")}</a>
         </div>

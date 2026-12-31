@@ -31,7 +31,7 @@ export function ProductsIndex() {
       kickerBn="WHYTRL প্রোডাক্ট"
       titleEn="One lab. A growing product family."
       titleBn="একটি ল্যাব। বাড়তে থাকা প্রোডাক্ট পরিবার।"
-      leadEn="Every WHYTRL product starts with কেন and is built with the same research-first method — security, artificial intelligence, business communication and the WHYTRL Code editor under one roof, with our partner URDHO alongside."
+      leadEn="Every WHYTRL product starts with why and is built with the same research-first method — security, artificial intelligence, business communication and the WHYTRL Code editor under one roof, with our partner URDHO alongside."
       leadBn="প্রতিটি WHYTRL প্রোডাক্ট শুরু হয় কেন দিয়ে এবং তৈরি হয় একই গবেষণা-প্রথম পদ্ধতিতে — নিরাপত্তা, কৃত্রিম বুদ্ধিমত্তা, বিজনেস কমিউনিকেশন ও WHYTRL Code এডিটর এক ছাদের নিচে, পাশে আমাদের পার্টনার URDHO।"
     >
       <div className="launcher">
@@ -58,7 +58,7 @@ export function ProductsIndex() {
         <p>
           {t(
             lang,
-            "These are not five unrelated bets. One lab researches each কেন, then engineers the কীভাবে — so what we learn building security sharpens how we build intelligence, and FIDARAR AI already works inside WHYTRL Code as its assistant. Shared method, shared standards, one family — and URDHO as the partner we build alongside, not a product we claim as our own.",
+            "These are not five unrelated bets. One lab researches each why, then engineers the how — so what we learn building security sharpens how we build intelligence, and FIDARAR AI already works inside WHYTRL Code as its assistant. Shared method, shared standards, one family — and URDHO as the partner we build alongside, not a product we claim as our own.",
             "এগুলো পাঁচটি সম্পর্কহীন বাজি নয়। একটি ল্যাব প্রতিটি কেন গবেষণা করে, তারপর কীভাবে তৈরি করে — ফলে নিরাপত্তা বানাতে গিয়ে যা শিখি তা বুদ্ধিমত্তা বানানোকে তীক্ষ্ণ করে, আর FIDARAR AI ইতিমধ্যেই WHYTRL Code-এর ভেতরে assistant হিসেবে কাজ করছে। ভাগ করা পদ্ধতি, ভাগ করা মান, একটি পরিবার — আর URDHO সেই পার্টনার যার পাশাপাশি আমরা বানাই, নিজেদের প্রোডাক্ট বলে দাবি করি না।",
           )}
         </p>
@@ -86,13 +86,13 @@ export function ProductsIndex() {
             </p>
           </article>
           <article className="info-card">
-            <p className="launcher-status">{t(lang, "Live · Web version v3.1.0", "Live · ওয়েব সংস্করণ v3.1.0")}</p>
+            <p className="launcher-status">{t(lang, "Live · Web version v3.3.0", "Live · ওয়েব সংস্করণ v3.3.0")}</p>
             <h3>{t(lang, "Real software, live today", "বাস্তব সফটওয়্যার, আজই live")}</h3>
             <p>
               {t(
                 lang,
-                "WHYTRL Code is a working browser editor at v3.1.0, live at whytrl-code.vercel.app — open it and start writing. The product page states its limits as plainly as its features.",
-                "WHYTRL Code v3.1.0-এ থাকা একটি কার্যকর ব্রাউজার এডিটর, live আছে whytrl-code.vercel.app-এ — খুলেই লেখা শুরু করুন। প্রোডাক্ট পেজে ফিচারের মতোই সীমাবদ্ধতাও সোজাসুজি লেখা আছে।",
+                "WHYTRL Code is a working browser editor at v3.3.0, live at whytrl-code.vercel.app — open it and start writing. The product page states its limits as plainly as its features.",
+                "WHYTRL Code v3.3.0-এ থাকা একটি কার্যকর ব্রাউজার এডিটর, live আছে whytrl-code.vercel.app-এ — খুলেই লেখা শুরু করুন। প্রোডাক্ট পেজে ফিচারের মতোই সীমাবদ্ধতাও সোজাসুজি লেখা আছে।",
               )}
             </p>
           </article>
@@ -111,7 +111,7 @@ export function ProductsIndex() {
       </section>
 
       <CtaBand
-        titleEn="Not sure which product fits your কেন?"
+        titleEn="Not sure which product fits your why?"
         titleBn="কোন প্রোডাক্ট আপনার কেন-এর জন্য ঠিক, বুঝতে পারছেন না?"
         bodyEn="Tell us the problem. We will point you to the right product — or research and prototype something new with you."
         bodyBn="সমস্যাটা জানান। সঠিক প্রোডাক্টের দিকে নির্দেশ দেব — অথবা আপনার সাথে নতুন কিছু গবেষণা ও প্রোটোটাইপ করব।"
@@ -178,7 +178,7 @@ export function ProductDetail({ product }: { product: Product }) {
               target="_blank"
               rel="noopener"
             >
-              Email · officialwhytrl@gmail.com
+              {t(lang, "Email us", "ইমেইল করুন")}
             </a>
             <SavedButton
               item={{

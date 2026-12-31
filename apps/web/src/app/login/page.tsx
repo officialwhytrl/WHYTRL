@@ -60,7 +60,7 @@ export default async function LoginPage({
           <div className="auth-error" role="alert">
             Sign-in could not be completed. Please try again, or contact{" "}
             <a href="mailto:officialwhytrl@gmail.com">
-              officialwhytrl@gmail.com
+              us by email
             </a>
             .
           </div>

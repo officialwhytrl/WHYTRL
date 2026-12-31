@@ -77,6 +77,7 @@ describe("site assistant (site knowledge only)", () => {
   it("answers in Bangla", () => {
     const a = answerQuestion("যোগাযোগ কীভাবে করব?", "bn");
     expect(a.matched).toBe(true);
-    expect(a.text).toContain("officialwhytrl@gmail.com");
+    expect(a.text).not.toContain("officialwhytrl@gmail.com");
+    expect(a.text).toContain("যোগাযোগ পেজ");
   });
 });

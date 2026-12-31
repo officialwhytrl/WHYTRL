@@ -12,8 +12,7 @@ import { TurnstileWidget } from "@/components/auth/TurnstileWidget";
 /* ------------------------------------------------------------------ */
 
 const EMAIL = "officialwhytrl@gmail.com";
-const WHATSAPP = "officialwhytrl@gmail.com";
-const WHATSAPP_LINK = "mailto:officialwhytrl@gmail.com";
+const EMAIL_LINK = "mailto:officialwhytrl@gmail.com";
 
 function Honeypot({
   value,
@@ -69,7 +68,7 @@ const HELP_ARTICLES: HelpArticle[] = [
     titleEn: "What is WHYTRL?",
     titleBn: "WHYTRL কী?",
     bodyEn:
-      "WHYTRL is Why Technology And Research Labs, based in Dhaka, Bangladesh. The name comes from asking কেন (why) and কীভাবে (how) before building. We build products, offer web and software services, and list courses — explore Products, Services and Courses from the main navigation.",
+      "WHYTRL is Why Technology And Research Labs, based in Dhaka, Bangladesh. The name comes from asking why and how before building. We build products, offer web and software services, and list courses — explore Products, Services and Courses from the main navigation.",
     bodyBn:
       "WHYTRL হলো Why Technology And Research Labs, ঢাকা, বাংলাদেশভিত্তিক। নামটি এসেছে তৈরি করার আগে কেন এবং কীভাবে জিজ্ঞেস করা থেকে। আমরা প্রোডাক্ট বানাই, ওয়েব ও সফটওয়্যার সার্ভিস দিই এবং কোর্সের তালিকা রাখি — মূল নেভিগেশন থেকে Products, Services ও Courses দেখুন।",
     href: "/company",
@@ -125,7 +124,7 @@ const HELP_ARTICLES: HelpArticle[] = [
     titleEn: "Accessibility settings and language",
     titleBn: "অ্যাক্সেসিবিলিটি সেটিংস ও ভাষা",
     bodyEn:
-      "You can switch the whole site between English and বাংলা with the language toggle, and adjust accessibility settings such as contrast and text size. Our accessibility statement explains what we aim for and how to tell us if something is hard to use.",
+      "You can switch the whole site between English and Bangla with the language toggle, and adjust accessibility settings such as contrast and text size. Our accessibility statement explains what we aim for and how to tell us if something is hard to use.",
     bodyBn:
       "ভাষা টগল দিয়ে পুরো সাইট English ও বাংলার মধ্যে বদলাতে পারবেন, আর কনট্রাস্ট ও লেখার আকারের মতো অ্যাক্সেসিবিলিটি সেটিংসও বদলাতে পারবেন। আমাদের অ্যাক্সেসিবিলিটি বিবৃতিতে আমাদের লক্ষ্য এবং কোনো কিছু ব্যবহারে কষ্ট হলে কীভাবে জানাবেন, তা বলা আছে।",
     href: "/accessibility",
@@ -247,8 +246,8 @@ const HELP_ARTICLES: HelpArticle[] = [
     categoryBn: "যোগাযোগ ও সাপোর্ট",
     titleEn: "Ways to contact WHYTRL",
     titleBn: "WHYTRL-এর সাথে যোগাযোগের মাধ্যম",
-    bodyEn: `Email ${EMAIL}, open a support ticket on this site, or request a consultation. For anything you want tracked with a reference code, a ticket is best. For a quick question, email is best.`,
-    bodyBn: `ইমেইল ${EMAIL}, এই সাইটে সাপোর্ট টিকিট খুলুন, অথবা পরামর্শের অনুরোধ করুন। রেফারেন্স কোডসহ ট্র্যাক করতে চাইলে টিকিট সবচেয়ে ভালো। দ্রুত প্রশ্নের জন্য ইমেইলই সবচেয়ে ভালো।`,
+    bodyEn: `Email us, open a support ticket on this site, or request a consultation. For anything you want tracked with a reference code, a ticket is best. For a quick question, email is best.`,
+    bodyBn: `ইমেইল করুন, এই সাইটে সাপোর্ট টিকিট খুলুন, অথবা পরামর্শের অনুরোধ করুন। রেফারেন্স কোডসহ ট্র্যাক করতে চাইলে টিকিট সবচেয়ে ভালো। দ্রুত প্রশ্নের জন্য ইমেইলই সবচেয়ে ভালো।`,
     href: "/contact",
     linkEn: "Contact page →",
     linkBn: "যোগাযোগ পেজ →",
@@ -405,8 +404,8 @@ export function HelpPage() {
             <p>
               {t(
                 lang,
-                `Email ${EMAIL}.`,
-                `ইমেইল ${EMAIL}।`,
+                `Email us.`,
+                `ইমেইল করুন।`,
               )}
             </p>
             <Link className="card-link" href="/contact">
@@ -546,7 +545,7 @@ export function PressPage() {
             <strong>{t(lang, "Idea:", "ধারণা:")}</strong>{" "}
             {t(
               lang,
-              "The “Why” stands for asking কেন (why) and কীভাবে (how) before building technology.",
+              "The “Why” stands for asking why and how before building technology.",
               "“Why” মানে প্রযুক্তি তৈরির আগে কেন এবং কীভাবে জিজ্ঞেস করা।",
             )}
           </li>
@@ -564,7 +563,7 @@ export function PressPage() {
           </li>
           <li>
             <strong>{t(lang, "Contact:", "যোগাযোগ:")}</strong>{" "}
-            {t(lang, "Email only —", "শুধু ইমেইল —")} {EMAIL}
+            {t(lang, "Email only", "শুধু ইমেইল")}
           </li>
         </ul>
         <p>
@@ -632,12 +631,12 @@ export function PressPage() {
             <p>
               {t(
                 lang,
-                `For interviews, quotes or asset requests, email ${EMAIL} with “Press” in the subject. Email is our only public contact.`,
-                `সাক্ষাৎকার, উদ্ধৃতি বা অ্যাসেটের অনুরোধের জন্য বিষয়ে “Press” লিখে ${EMAIL}-এ ইমেইল করুন। ইমেইলই আমাদের একমাত্র সবার জন্য যোগাযোগ।`,
+                `For interviews, quotes or asset requests, email us with “Press” in the subject. Email is our only public contact.`,
+                `সাক্ষাৎকার, উদ্ধৃতি বা অ্যাসেটের অনুরোধের জন্য বিষয়ে “Press” লিখে ইমেইল করুন। ইমেইলই আমাদের একমাত্র সবার জন্য যোগাযোগ।`,
               )}
             </p>
             <a className="card-link" href={`mailto:${EMAIL}?subject=Press`}>
-              {EMAIL} →
+              {t(lang, "Email us", "ইমেইল করুন")} →
             </a>
           </article>
         </div>
@@ -792,7 +791,7 @@ export function BookPage() {
                 onChange={(e) => setMessage(e.target.value)}
                 placeholder={t(
                   lang,
-                  "What would you like to discuss? The কেন (why) helps us prepare.",
+                  "What would you like to discuss? The why helps us prepare.",
                   "কী নিয়ে কথা বলতে চান? কেন-টা জানালে প্রস্তুতি নিতে সুবিধা হয়।",
                 )}
               />
@@ -824,17 +823,17 @@ export function BookPage() {
         <h2>{t(lang, "Prefer another route?", "অন্য মাধ্যম পছন্দ?")}</h2>
         <div className="card-grid">
           <article className="info-card">
-            <h3>Email</h3>
-            <p>{t(lang, `Message us at ${WHATSAPP}.`, `${WHATSAPP} নম্বরে মেসেজ দিন।`)}</p>
-            <a className="card-link" href={WHATSAPP_LINK} target="_blank" rel="noopener">
-              Email · {EMAIL} →
+            <h3>{t(lang, "Email", "ইমেইল")}</h3>
+            <p>{t(lang, "Message us by email.", "ইমেইলে মেসেজ দিন।")}</p>
+            <a className="card-link" href={EMAIL_LINK} target="_blank" rel="noopener">
+              Email · {t(lang, "Email us", "ইমেইল করুন")} →
             </a>
           </article>
           <article className="info-card">
             <h3>{t(lang, "Email", "ইমেইল")}</h3>
             <p>{t(lang, "Write to us any time.", "যেকোনো সময় লিখুন।")}</p>
             <a className="card-link" href={`mailto:${EMAIL}`}>
-              {EMAIL} →
+              {t(lang, "Email us", "ইমেইল করুন")} →
             </a>
           </article>
           <article className="info-card">
@@ -1195,17 +1194,17 @@ export function TicketsPage() {
             </Link>
           </article>
           <article className="info-card">
-            <h3>Email</h3>
-            <p>{t(lang, `Quick questions: ${WHATSAPP}.`, `দ্রুত প্রশ্ন: ${WHATSAPP}।`)}</p>
-            <a className="card-link" href={WHATSAPP_LINK} target="_blank" rel="noopener">
-              Email · {EMAIL} →
+            <h3>{t(lang, "Email", "ইমেইল")}</h3>
+            <p>{t(lang, "Quick questions? Email us.", "দ্রুত প্রশ্ন? ইমেইল করুন।")}</p>
+            <a className="card-link" href={EMAIL_LINK} target="_blank" rel="noopener">
+              Email · {t(lang, "Email us", "ইমেইল করুন")} →
             </a>
           </article>
           <article className="info-card">
             <h3>{t(lang, "Email", "ইমেইল")}</h3>
             <p>{t(lang, "Prefer email? Write to us.", "ইমেইল পছন্দ? আমাদের লিখুন।")}</p>
             <a className="card-link" href={`mailto:${EMAIL}`}>
-              {EMAIL} →
+              {t(lang, "Email us", "ইমেইল করুন")} →
             </a>
           </article>
         </div>

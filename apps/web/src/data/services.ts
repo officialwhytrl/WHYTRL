@@ -98,7 +98,7 @@ export const services: Service[] = [
     "brief": "Research & Prototyping",
     "en": {
       "t": "Research & Prototyping",
-      "x": "Turning a কেন? into a working first version you can test.",
+      "x": "Turning a why? into a working first version you can test.",
       "m": "This is the R in WHYTRL: we research the problem, prototype quickly, and show you something real before you commit to a full build."
     },
     "bn": {
