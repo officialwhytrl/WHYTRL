@@ -2,8 +2,8 @@
  * Free learning resources per course: official documentation and legally
  * free PDFs/books, linked to their original publishers (never mirrored).
  * Every URL was verified to resolve when curated (2026-12-31):
- * 502 resources across 146 courses, 143 of them PDFs; 123 courses
- * have an external PDF, 62 of them a beginner-level PDF.
+ * 622 resources across 186 courses, 180 of them PDFs; 153 courses
+ * have an external PDF, 71 of them a beginner-level PDF.
  * Each resource carries a level (beginner/intermediate/advanced) so a
  * learner can follow them step by step; the detail page sorts by level.
  * Courses without an external PDF rely on official docs plus the
@@ -4327,6 +4327,1046 @@ export const courseResources: Record<string, CourseResource[]> = {
       "language": "English",
       "level": "beginner"
     }
+  ],
+  "Cloud Security": [
+      {
+          "kind": "docs",
+          "language": "English",
+          "level": "beginner",
+          "source": "Amazon Web Services",
+          "title": "AWS Well-Architected Framework — Security Pillar",
+          "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/security.html"
+      },
+      {
+          "kind": "docs",
+          "language": "English",
+          "level": "intermediate",
+          "source": "Cloud Security Alliance",
+          "title": "Security Guidance for Cloud Computing v5",
+          "url": "https://cloudsecurityalliance.org/artifacts/security-guidance-v5"
+      },
+      {
+          "kind": "pdf",
+          "language": "English",
+          "level": "advanced",
+          "source": "NIST",
+          "title": "NIST SP 800-210: General Access Control Guidance for Cloud Systems",
+          "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-210.pdf"
+      }
+  ],
+  "CompTIA Security+": [
+      {
+          "kind": "pdf",
+          "language": "English",
+          "level": "beginner",
+          "source": "CompTIA (official)",
+          "title": "CompTIA Security+ SY0-701 Exam Objectives",
+          "url": "https://comptiacdn.azureedge.net/webcontent/docs/default-source/exam-objectives/comptia-security-sy0-701-exam-objectives-(6-0).pdf"
+      },
+      {
+          "kind": "docs",
+          "language": "English",
+          "level": "beginner",
+          "source": "NIST",
+          "title": "NIST Cybersecurity Framework",
+          "url": "https://www.nist.gov/cyberframework"
+      },
+      {
+          "kind": "pdf",
+          "language": "English",
+          "level": "advanced",
+          "source": "NIST",
+          "title": "NIST SP 800-53 Rev. 5: Security and Privacy Controls for Information Systems and Organizations",
+          "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf"
+      }
+  ],
+  "Cryptography": [
+      {
+          "kind": "docs",
+          "language": "English",
+          "level": "beginner",
+          "source": "NIST CSRC",
+          "title": "Cryptographic Standards and Guidelines",
+          "url": "https://csrc.nist.gov/projects/cryptographic-standards-and-guidelines"
+      },
+      {
+          "kind": "pdf",
+          "language": "English",
+          "level": "intermediate",
+          "source": "NIST",
+          "title": "NIST SP 800-57 Part 1 Rev. 5: Recommendation for Key Management — Part 1: General",
+          "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-57Pt1r5.pdf"
+      },
+      {
+          "kind": "pdf",
+          "language": "English",
+          "level": "advanced",
+          "source": "Dan Boneh & Victor Shoup (authors, free draft)",
+          "title": "A Graduate Course in Applied Cryptography (Boneh & Shoup)",
+          "url": "https://toc.cryptobook.us/book.pdf"
+      }
+  ],
+  "Digital Forensics": [
+      {
+          "kind": "docs",
+          "language": "English",
+          "level": "beginner",
+          "source": "The Sleuth Kit / Autopsy Project",
+          "title": "Autopsy Digital Forensics Platform Documentation",
+          "url": "https://www.sleuthkit.org/autopsy/"
+      },
+      {
+          "kind": "pdf",
+          "language": "English",
+          "level": "intermediate",
+          "source": "NIST",
+          "title": "NIST SP 800-86: Guide to Integrating Forensic Techniques into Incident Response",
+          "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-86.pdf"
+      },
+      {
+          "kind": "pdf",
+          "language": "English",
+          "level": "advanced",
+          "source": "NIST",
+          "title": "NIST SP 800-101 Rev. 1: Guidelines on Mobile Device Forensics",
+          "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-101r1.pdf"
+      }
+  ],
+  "Malware Analysis": [
+      {
+          "kind": "docs",
+          "language": "English",
+          "level": "beginner",
+          "source": "CISA",
+          "title": "StopRansomware Guide",
+          "url": "https://www.cisa.gov/stopransomware/ransomware-guide"
+      },
+      {
+          "kind": "pdf",
+          "language": "English",
+          "level": "intermediate",
+          "source": "NIST",
+          "title": "NIST SP 800-83 Rev. 1: Guide to Malware Incident Prevention and Handling for Desktops and Laptops",
+          "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-83r1.pdf"
+      },
+      {
+          "kind": "docs",
+          "language": "English",
+          "level": "advanced",
+          "source": "REMnux Project",
+          "title": "REMnux Documentation",
+          "url": "https://docs.remnux.org/"
+      }
+  ],
+  "Network Security": [
+      {
+          "kind": "docs",
+          "language": "English",
+          "level": "beginner",
+          "source": "CISA",
+          "title": "Best Practices to Protect You, Your Network, and Your Information",
+          "url": "https://www.cisa.gov/news-events/alerts/2015/07/31/best-practices-protect-you-your-network-and-your-information"
+      },
+      {
+          "kind": "pdf",
+          "language": "English",
+          "level": "intermediate",
+          "source": "NIST",
+          "title": "NIST SP 800-41 Rev. 1: Guidelines on Firewalls and Firewall Policy",
+          "url": "https://nvlpubs.nist.gov/nistpubs/legacy/sp/nistspecialpublication800-41r1.pdf"
+      },
+      {
+          "kind": "pdf",
+          "language": "English",
+          "level": "advanced",
+          "source": "NIST",
+          "title": "NIST SP 800-94: Guide to Intrusion Detection and Prevention Systems (IDPS)",
+          "url": "https://nvlpubs.nist.gov/nistpubs/legacy/sp/nistspecialpublication800-94.pdf"
+      }
+  ],
+  "Penetration Testing": [
+      {
+          "kind": "docs",
+          "language": "English",
+          "level": "beginner",
+          "source": "Kali Linux (OffSec)",
+          "title": "Kali Linux Documentation",
+          "url": "https://www.kali.org/docs/"
+      },
+      {
+          "kind": "pdf",
+          "language": "English",
+          "level": "intermediate",
+          "source": "NIST",
+          "title": "NIST SP 800-115: Technical Guide to Information Security Testing and Assessment",
+          "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-115.pdf"
+      },
+      {
+          "kind": "docs",
+          "language": "English",
+          "level": "advanced",
+          "source": "OWASP",
+          "title": "OWASP Web Security Testing Guide",
+          "url": "https://wstg.owasp.org/"
+      }
+  ],
+  "Security Operations (SOC)": [
+      {
+          "kind": "docs",
+          "language": "English",
+          "level": "beginner",
+          "source": "Microsoft Learn",
+          "title": "Microsoft Sentinel Overview",
+          "url": "https://learn.microsoft.com/en-us/azure/sentinel/overview"
+      },
+      {
+          "kind": "docs",
+          "language": "English",
+          "level": "intermediate",
+          "source": "MITRE",
+          "title": "MITRE ATT&CK Knowledge Base",
+          "url": "https://attack.mitre.org/"
+      },
+      {
+          "kind": "pdf",
+          "language": "English",
+          "level": "intermediate",
+          "source": "NIST",
+          "title": "NIST SP 800-61 Rev. 3: Incident Response Recommendations and Considerations for Cybersecurity Risk Management",
+          "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r3.pdf"
+      }
+  ],
+  "Web Application Security": [
+      {
+          "kind": "docs",
+          "language": "English",
+          "level": "beginner",
+          "source": "OWASP",
+          "title": "OWASP Top 10:2021",
+          "url": "https://top10.owasp.org/2021/"
+      },
+      {
+          "kind": "docs",
+          "language": "English",
+          "level": "intermediate",
+          "source": "OWASP",
+          "title": "OWASP Cheat Sheet Series",
+          "url": "https://cheatsheetseries.owasp.org/"
+      },
+      {
+          "kind": "pdf",
+          "language": "English",
+          "level": "advanced",
+          "source": "OWASP (official GitHub release)",
+          "title": "OWASP Web Security Testing Guide v4.2 (PDF)",
+          "url": "https://github.com/OWASP/wstg/releases/download/v4.2/wstg-v4.2.pdf"
+      }
+  ],
+  "Amazon DynamoDB": [
+      {
+          "kind": "docs",
+          "language": "English",
+          "level": "beginner",
+          "source": "Amazon Web Services",
+          "title": "What is Amazon DynamoDB? (Developer Guide)",
+          "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html"
+      },
+      {
+          "kind": "pdf",
+          "language": "English",
+          "level": "intermediate",
+          "source": "Amazon Web Services",
+          "title": "Amazon DynamoDB Developer Guide (PDF)",
+          "url": "https://docs.aws.amazon.com/pdfs/amazondynamodb/latest/developerguide/dynamodb-dg.pdf"
+      },
+      {
+          "kind": "docs",
+          "language": "English",
+          "level": "advanced",
+          "source": "Amazon Web Services",
+          "title": "Best Practices for Designing and Using Partition Keys Effectively",
+          "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/best-practices.html"
+      }
+  ],
+  "Apache Airflow": [
+      {
+          "kind": "docs",
+          "language": "English",
+          "level": "beginner",
+          "source": "Apache Software Foundation",
+          "title": "Apache Airflow Tutorial",
+          "url": "https://airflow.apache.org/docs/apache-airflow/stable/tutorial/"
+      },
+      {
+          "kind": "docs",
+          "language": "English",
+          "level": "beginner",
+          "source": "Astronomer",
+          "title": "Learn Apache Airflow (Astronomer Docs)",
+          "url": "https://www.astronomer.io/docs/learn/"
+      },
+      {
+          "kind": "pdf",
+          "language": "English",
+          "level": "advanced",
+          "source": "Astronomer / Manning",
+          "title": "Data Pipelines with Apache Airflow, Second Edition (MEAP, sponsored by Astronomer)",
+          "url": "https://www.astronomer.io/uploads/deruiter_MEAP_v18_Astronomer.pdf"
+      }
+  ],
+  "Apache Cassandra": [
+      {
+          "kind": "docs",
+          "language": "English",
+          "level": "beginner",
+          "source": "Apache Software Foundation",
+          "title": "Getting Started with Apache Cassandra",
+          "url": "https://cassandra.apache.org/doc/latest/cassandra/getting-started/index.html"
+      },
+      {
+          "kind": "docs",
+          "language": "English",
+          "level": "intermediate",
+          "source": "Apache Software Foundation",
+          "title": "Apache Cassandra Documentation",
+          "url": "https://cassandra.apache.org/doc/latest/"
+      },
+      {
+          "kind": "docs",
+          "language": "English",
+          "level": "intermediate",
+          "source": "DataStax",
+          "title": "Data Modeling Concepts (CQL)",
+          "url": "https://docs.datastax.com/en/cql-oss/3.3/cql/ddl/dataModelingApproach.html"
+      }
+  ],
+  "Apache Kafka": [
+      {
+          "kind": "docs",
+          "language": "English",
+          "level": "beginner",
+          "source": "Apache Software Foundation",
+          "title": "Apache Kafka Quickstart",
+          "url": "https://kafka.apache.org/quickstart"
+      },
+      {
+          "kind": "book",
+          "language": "English",
+          "level": "intermediate",
+          "source": "Confluent / O'Reilly",
+          "title": "Kafka: The Definitive Guide (free eBook)",
+          "url": "https://www.confluent.io/resources/ebook/kafka-the-definitive-guide/"
+      },
+      {
+          "kind": "pdf",
+          "language": "English",
+          "level": "intermediate",
+          "source": "Confluent",
+          "title": "Kafka in the Cloud: Why It's 10x Better With Confluent",
+          "url": "https://assets.confluent.io/m/3ecd5dbe84f2a1a8/original/20221028-EB-Kafka_in_the_Cloud_10x.pdf?session_ref=direct"
+      }
+  ],
+  "Apache Spark": [
+      {
+          "kind": "docs",
+          "language": "English",
+          "level": "beginner",
+          "source": "Apache Software Foundation",
+          "title": "Apache Spark Quick Start",
+          "url": "https://spark.apache.org/docs/latest/quick-start.html"
+      },
+      {
+          "kind": "docs",
+          "language": "English",
+          "level": "intermediate",
+          "source": "Apache Software Foundation",
+          "title": "Apache Spark Documentation",
+          "url": "https://spark.apache.org/docs/latest/"
+      },
+      {
+          "kind": "pdf",
+          "language": "English",
+          "level": "beginner",
+          "source": "Databricks",
+          "title": "8 Steps for a Developer to Learn Apache Spark with Delta Lake",
+          "url": "https://www.databricks.com/wp-content/uploads/2021/06/Ebook_8-Steps-V2.pdf"
+      }
+  ],
+  "ClickHouse": [
+      {
+          "kind": "docs",
+          "language": "English",
+          "level": "beginner",
+          "source": "ClickHouse",
+          "title": "Introduction to ClickHouse",
+          "url": "https://clickhouse.com/docs/en/intro"
+      },
+      {
+          "kind": "docs",
+          "language": "English",
+          "level": "intermediate",
+          "source": "ClickHouse",
+          "title": "ClickHouse Guides",
+          "url": "https://clickhouse.com/docs/guides/clickhouse"
+      },
+      {
+          "kind": "pdf",
+          "language": "English",
+          "level": "advanced",
+          "source": "Altinity",
+          "title": "So That's Why It's So Fast! An Introduction to ClickHouse Internals",
+          "url": "https://altinity.com/wp-content/uploads/2022/05/So-Thats-Why-Its-So-Fast-An-Introduction-to-ClickHouse-Internals-2022-05-16.pdf"
+      }
+  ],
+  "Data Analyst": [
+      {
+          "kind": "docs",
+          "language": "English",
+          "level": "beginner",
+          "source": "Microsoft Learn",
+          "title": "Get started with Microsoft data analytics",
+          "url": "https://learn.microsoft.com/en-us/training/paths/data-analytics-microsoft/"
+      },
+      {
+          "kind": "book",
+          "language": "English",
+          "level": "intermediate",
+          "source": "Wes McKinney (author)",
+          "title": "Python for Data Analysis (3rd Edition, online book)",
+          "url": "https://wesmckinney.com/book/"
+      },
+      {
+          "kind": "pdf",
+          "language": "English",
+          "level": "intermediate",
+          "source": "Microsoft",
+          "title": "Study guide for Exam PL-300: Microsoft Power BI Data Analyst",
+          "url": "https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/final/en-us/microsoft-brand/documents/RWREll.pdf"
+      }
+  ],
+  "Data Engineering": [
+      {
+          "kind": "docs",
+          "language": "English",
+          "level": "beginner",
+          "source": "DataTalks.Club",
+          "title": "Data Engineering Zoomcamp",
+          "url": "https://github.com/DataTalksClub/data-engineering-zoomcamp"
+      },
+      {
+          "kind": "docs",
+          "language": "English",
+          "level": "intermediate",
+          "source": "Google Cloud",
+          "title": "Professional Data Engineer Certification (learning path)",
+          "url": "https://cloud.google.com/learn/certification/data-engineer"
+      },
+      {
+          "kind": "pdf",
+          "language": "English",
+          "level": "intermediate",
+          "source": "Databricks",
+          "title": "The Big Book of Data Engineering",
+          "url": "https://www.databricks.com/sites/default/files/2026-09/big-book-data-engineering.pdf"
+      }
+  ],
+  "Data Visualization": [
+      {
+          "kind": "book",
+          "language": "English",
+          "level": "beginner",
+          "source": "Claus O. Wilke (author)",
+          "title": "Fundamentals of Data Visualization",
+          "url": "https://clauswilke.com/dataviz/"
+      },
+      {
+          "kind": "book",
+          "language": "English",
+          "level": "intermediate",
+          "source": "Kieran Healy (author)",
+          "title": "Data Visualization: A Practical Introduction",
+          "url": "https://socviz.co/"
+      },
+      {
+          "kind": "pdf",
+          "language": "English",
+          "level": "beginner",
+          "source": "Posit (RStudio)",
+          "title": "Data Visualization with ggplot2 Cheat Sheet",
+          "url": "https://rstudio.github.io/cheatsheets/data-visualization.pdf"
+      }
+  ],
+  "Database Design": [
+      {
+          "kind": "docs",
+          "language": "English",
+          "level": "beginner",
+          "source": "PostgreSQL Global Development Group",
+          "title": "PostgreSQL Tutorial",
+          "url": "https://www.postgresql.org/docs/current/tutorial.html"
+      },
+      {
+          "kind": "book",
+          "language": "English",
+          "level": "intermediate",
+          "source": "Silberschatz, Korth & Sudarshan (authors)",
+          "title": "Database System Concepts (author site)",
+          "url": "https://www.db-book.com/"
+      },
+      {
+          "kind": "pdf",
+          "language": "English",
+          "level": "advanced",
+          "source": "PostgreSQL Global Development Group",
+          "title": "PostgreSQL 17 Documentation (PDF)",
+          "url": "https://www.postgresql.org/files/documentation/pdf/17/postgresql-17-A4.pdf"
+      }
+  ],
+  "Elasticsearch": [
+      {
+          "kind": "docs",
+          "language": "English",
+          "level": "beginner",
+          "source": "Elastic",
+          "title": "Elasticsearch Documentation Hub",
+          "url": "https://www.elastic.co/docs/products/elasticsearch"
+      },
+      {
+          "kind": "book",
+          "language": "English",
+          "level": "intermediate",
+          "source": "Elastic / O'Reilly",
+          "title": "Elasticsearch: The Definitive Guide",
+          "url": "https://www.elastic.co/guide/en/elasticsearch/guide/current/index.html"
+      },
+      {
+          "kind": "pdf",
+          "language": "English",
+          "level": "intermediate",
+          "source": "Elastic",
+          "title": "Implementing Search for Your Knowledge Base (eBook)",
+          "url": "https://www.elastic.co/pdf/elastic-implementing-search-for-your-knowledge-base-public-sector-version.pdf"
+      }
+  ],
+  "Firestore": [
+      {
+          "kind": "docs",
+          "language": "English",
+          "level": "beginner",
+          "source": "Google Firebase",
+          "title": "Cloud Firestore Quickstart",
+          "url": "https://firebase.google.com/docs/firestore/quickstart"
+      },
+      {
+          "kind": "docs",
+          "language": "English",
+          "level": "beginner",
+          "source": "Google Firebase",
+          "title": "Cloud Firestore Documentation",
+          "url": "https://firebase.google.com/docs/firestore"
+      },
+      {
+          "kind": "docs",
+          "language": "English",
+          "level": "intermediate",
+          "source": "Google Firebase",
+          "title": "Cloud Firestore Data Model",
+          "url": "https://firebase.google.com/docs/firestore/data-model"
+      }
+  ],
+  "Google BigQuery": [
+      {
+          "kind": "docs",
+          "language": "English",
+          "level": "beginner",
+          "source": "Google Cloud Documentation",
+          "title": "Introduction to BigQuery",
+          "url": "https://cloud.google.com/bigquery/docs/introduction"
+      },
+      {
+          "kind": "docs",
+          "language": "English",
+          "level": "intermediate",
+          "source": "Google Cloud Documentation",
+          "title": "BigQuery Documentation",
+          "url": "https://cloud.google.com/bigquery/docs"
+      },
+      {
+          "kind": "docs",
+          "language": "English",
+          "level": "intermediate",
+          "source": "Google Cloud Documentation",
+          "title": "GoogleSQL Query Syntax",
+          "url": "https://cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax"
+      }
+  ],
+  "Hadoop": [
+      {
+          "kind": "docs",
+          "language": "English",
+          "level": "beginner",
+          "source": "Apache Software Foundation",
+          "title": "Setting up a Single Node Cluster (Apache Hadoop)",
+          "url": "https://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-common/SingleCluster.html"
+      },
+      {
+          "kind": "docs",
+          "language": "English",
+          "level": "intermediate",
+          "source": "Apache Software Foundation",
+          "title": "MapReduce Tutorial",
+          "url": "https://hadoop.apache.org/docs/stable/hadoop-mapreduce-client/hadoop-mapreduce-client-core/MapReduceTutorial.html"
+      },
+      {
+          "kind": "pdf",
+          "language": "English",
+          "level": "beginner",
+          "source": "Cloudera",
+          "title": "Cloudera QuickStart Guide (CDH 5)",
+          "url": "https://docs.cloudera.com/documentation/enterprise/5-11-x/PDF/cloudera-quickstart.pdf"
+      }
+  ],
+  "Looker Studio": [
+      {
+          "kind": "docs",
+          "language": "English",
+          "level": "beginner",
+          "source": "Google Cloud Documentation",
+          "title": "Welcome to Data Studio (formerly Looker Studio)",
+          "url": "https://docs.cloud.google.com/data-studio/welcome"
+      },
+      {
+          "kind": "docs",
+          "language": "English",
+          "level": "beginner",
+          "source": "Google Cloud Documentation",
+          "title": "Tutorial: Create a new report",
+          "url": "https://docs.cloud.google.com/data-studio/tutorial-create-a-new-report"
+      },
+      {
+          "kind": "docs",
+          "language": "English",
+          "level": "intermediate",
+          "source": "Google Cloud Documentation",
+          "title": "Add data to a report",
+          "url": "https://docs.cloud.google.com/data-studio/add-data-to-a-report"
+      }
+  ],
+  "Neo4j": [
+      {
+          "kind": "docs",
+          "language": "English",
+          "level": "beginner",
+          "source": "Neo4j",
+          "title": "Neo4j Getting Started",
+          "url": "https://neo4j.com/docs/getting-started/"
+      },
+      {
+          "kind": "docs",
+          "language": "English",
+          "level": "intermediate",
+          "source": "Neo4j",
+          "title": "Neo4j Cypher Manual",
+          "url": "https://neo4j.com/docs/cypher-manual/current/"
+      },
+      {
+          "kind": "pdf",
+          "language": "English",
+          "level": "beginner",
+          "source": "Neo4j / Packt",
+          "title": "Learning Neo4j (free eBook)",
+          "url": "https://go.neo4j.com/rs/710-RRC-335/images/LearningNeo4j_eBook.pdf"
+      }
+  ],
+  "Snowflake": [
+      {
+          "kind": "docs",
+          "language": "English",
+          "level": "beginner",
+          "source": "Snowflake",
+          "title": "Getting Started with Snowflake",
+          "url": "https://docs.snowflake.com/en/user-guide-getting-started"
+      },
+      {
+          "kind": "docs",
+          "language": "English",
+          "level": "intermediate",
+          "source": "Snowflake",
+          "title": "Snowflake Documentation",
+          "url": "https://docs.snowflake.com/"
+      },
+      {
+          "kind": "pdf",
+          "language": "English",
+          "level": "intermediate",
+          "source": "Snowflake",
+          "title": "5 Best Practices for Data Warehouse Development (eBook)",
+          "url": "https://www.snowflake.com/wp-content/uploads/2019/07/5-best-practices-for-data-warehouse-development-1.pdf"
+      }
+  ],
+  "Statistics": [
+      {
+          "kind": "book",
+          "language": "English",
+          "level": "beginner",
+          "source": "OpenIntro",
+          "title": "OpenIntro Statistics (4th Edition)",
+          "url": "https://www.openintro.org/book/os/"
+      },
+      {
+          "kind": "pdf",
+          "language": "English",
+          "level": "beginner",
+          "source": "Allen B. Downey / Green Tea Press",
+          "title": "Think Stats: Probability and Statistics for Programmers (2nd Edition)",
+          "url": "https://greenteapress.com/thinkstats2/thinkstats2.pdf"
+      },
+      {
+          "kind": "docs",
+          "language": "English",
+          "level": "intermediate",
+          "source": "NIST",
+          "title": "NIST/SEMATECH e-Handbook of Statistical Methods",
+          "url": "https://www.itl.nist.gov/div898/handbook/"
+      }
+  ],
+  "dbt": [
+      {
+          "kind": "docs",
+          "language": "English",
+          "level": "beginner",
+          "source": "dbt Labs",
+          "title": "What is dbt? (dbt Developer Hub)",
+          "url": "https://docs.getdbt.com/docs/introduction"
+      },
+      {
+          "kind": "docs",
+          "language": "English",
+          "level": "intermediate",
+          "source": "dbt Labs",
+          "title": "dbt Best Practice Guides",
+          "url": "https://docs.getdbt.com/best-practices"
+      },
+      {
+          "kind": "pdf",
+          "language": "English",
+          "level": "intermediate",
+          "source": "dbt Labs",
+          "title": "Accelerators for Cloud Data Platform Transitions",
+          "url": "https://www.getdbt.com/dbt-assets/dbt-cdwguide-final"
+      }
+  ],
+  "Visual Studio Code": [
+      {
+          "title": "Basic Editing in Visual Studio Code",
+          "url": "https://code.visualstudio.com/docs/editing/codebasics",
+          "kind": "docs",
+          "source": "Microsoft (official VS Code docs)",
+          "language": "English",
+          "level": "beginner"
+      },
+      {
+          "title": "Visual Studio Code Keyboard Shortcuts Reference (Windows)",
+          "url": "https://code.visualstudio.com/shortcuts/keyboard-shortcuts-windows.pdf",
+          "kind": "pdf",
+          "source": "Microsoft (official VS Code docs)",
+          "language": "English",
+          "level": "intermediate"
+      },
+      {
+          "title": "Visual Studio Code Extension API",
+          "url": "https://code.visualstudio.com/api",
+          "kind": "docs",
+          "source": "Microsoft (official VS Code docs)",
+          "language": "English",
+          "level": "advanced"
+      }
+  ],
+  "Ansible": [
+      {
+          "title": "Getting Started with Ansible",
+          "url": "https://docs.ansible.com/projects/ansible/latest/getting_started/index.html",
+          "kind": "docs",
+          "source": "Ansible Community Documentation (official)",
+          "language": "English",
+          "level": "beginner"
+      },
+      {
+          "title": "Introduction to Playbooks",
+          "url": "https://docs.ansible.com/projects/ansible/latest/playbook_guide/playbooks_intro.html",
+          "kind": "docs",
+          "source": "Ansible Community Documentation (official)",
+          "language": "English",
+          "level": "intermediate"
+      },
+      {
+          "title": "Protecting Sensitive Data with Ansible Vault",
+          "url": "https://docs.ansible.com/projects/ansible/latest/vault_guide/vault.html",
+          "kind": "docs",
+          "source": "Ansible Community Documentation (official)",
+          "language": "English",
+          "level": "advanced"
+      }
+  ],
+  "Nginx": [
+      {
+          "title": "Beginner's Guide to NGINX",
+          "url": "https://nginx.org/en/docs/beginners_guide.html",
+          "kind": "docs",
+          "source": "nginx.org (official)",
+          "language": "English",
+          "level": "beginner"
+      },
+      {
+          "title": "NGINX Admin Guide",
+          "url": "https://docs.f5.com/nginx/admin-guide/",
+          "kind": "docs",
+          "source": "F5 NGINX Documentation (official)",
+          "language": "English",
+          "level": "intermediate"
+      },
+      {
+          "title": "HTTP Load Balancing with NGINX",
+          "url": "https://docs.f5.com/nginx/admin-guide/load-balancer/http-load-balancer/",
+          "kind": "docs",
+          "source": "F5 NGINX Documentation (official)",
+          "language": "English",
+          "level": "advanced"
+      }
+  ],
+  "Prometheus": [
+      {
+          "title": "Prometheus Overview",
+          "url": "https://prometheus.io/docs/introduction/overview/",
+          "kind": "docs",
+          "source": "Prometheus Project (official, CNCF)",
+          "language": "English",
+          "level": "beginner"
+      },
+      {
+          "title": "Querying Basics (PromQL)",
+          "url": "https://prometheus.io/docs/prometheus/latest/querying/basics/",
+          "kind": "docs",
+          "source": "Prometheus Project (official, CNCF)",
+          "language": "English",
+          "level": "intermediate"
+      },
+      {
+          "title": "Instrumentation Best Practices",
+          "url": "https://prometheus.io/docs/practices/instrumentation/",
+          "kind": "docs",
+          "source": "Prometheus Project (official, CNCF)",
+          "language": "English",
+          "level": "advanced"
+      }
+  ],
+  "Grafana": [
+      {
+          "title": "Get Started with Grafana",
+          "url": "https://grafana.com/docs/grafana/latest/fundamentals/getting-started/",
+          "kind": "docs",
+          "source": "Grafana Labs (official docs)",
+          "language": "English",
+          "level": "beginner"
+      },
+      {
+          "title": "Grafana Dashboards",
+          "url": "https://grafana.com/docs/grafana/latest/visualizations/dashboards/",
+          "kind": "docs",
+          "source": "Grafana Labs (official docs)",
+          "language": "English",
+          "level": "intermediate"
+      },
+      {
+          "title": "Grafana Alerting",
+          "url": "https://grafana.com/docs/grafana/latest/alerting/",
+          "kind": "docs",
+          "source": "Grafana Labs (official docs)",
+          "language": "English",
+          "level": "advanced"
+      }
+  ],
+  "GitHub Actions": [
+      {
+          "title": "Quickstart for GitHub Actions",
+          "url": "https://docs.github.com/en/actions/get-started/quickstart",
+          "kind": "docs",
+          "source": "GitHub Docs (official)",
+          "language": "English",
+          "level": "beginner"
+      },
+      {
+          "title": "Workflow Syntax for GitHub Actions",
+          "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax",
+          "kind": "docs",
+          "source": "GitHub Docs (official)",
+          "language": "English",
+          "level": "intermediate"
+      },
+      {
+          "title": "Secure Use Reference for GitHub Actions",
+          "url": "https://docs.github.com/en/actions/reference/security/secure-use",
+          "kind": "docs",
+          "source": "GitHub Docs (official)",
+          "language": "English",
+          "level": "advanced"
+      }
+  ],
+  "CI/CD Pipelines": [
+      {
+          "title": "Get Started with GitLab CI/CD",
+          "url": "https://docs.gitlab.com/ci/",
+          "kind": "docs",
+          "source": "GitLab Documentation (official)",
+          "language": "English",
+          "level": "beginner"
+      },
+      {
+          "title": "DevOps Capabilities (Continuous Integration & Delivery)",
+          "url": "https://docs.cloud.google.com/architecture/devops",
+          "kind": "docs",
+          "source": "Google Cloud Architecture Center / DORA (official)",
+          "language": "English",
+          "level": "intermediate"
+      },
+      {
+          "title": "Continuous Delivery Capability Guide",
+          "url": "https://dora.dev/capabilities/continuous-delivery/",
+          "kind": "docs",
+          "source": "DORA (Google, official)",
+          "language": "English",
+          "level": "advanced"
+      }
+  ],
+  "Data Structures & Algorithms": [
+      {
+          "title": "Open Data Structures (Java Edition)",
+          "url": "https://opendatastructures.org/ods-java.pdf",
+          "kind": "pdf",
+          "source": "Pat Morin / Open Data Structures (author, CC-licensed open textbook)",
+          "language": "English",
+          "level": "beginner"
+      },
+      {
+          "title": "Algorithms, 4th Edition (online book site)",
+          "url": "https://algs4.cs.princeton.edu/home/",
+          "kind": "book",
+          "source": "Sedgewick & Wayne, Princeton University (authors)",
+          "language": "English",
+          "level": "intermediate"
+      },
+      {
+          "title": "Algorithms",
+          "url": "https://jeffe.cs.illinois.edu/teaching/algorithms/book/Algorithms-JeffE.pdf",
+          "kind": "pdf",
+          "source": "Jeff Erickson, University of Illinois (author, free open textbook)",
+          "language": "English",
+          "level": "advanced"
+      }
+  ],
+  "Computer Networks": [
+      {
+          "title": "An Introduction to Computer Networks (2nd Edition)",
+          "url": "https://intronetworks.cs.luc.edu/current2/ComputerNetworks.pdf",
+          "kind": "pdf",
+          "source": "Peter L. Dordal, Loyola University Chicago (author, CC-licensed open textbook)",
+          "language": "English",
+          "level": "beginner"
+      },
+      {
+          "title": "Computer Networks: A Systems Approach (open online edition)",
+          "url": "https://book.systemsapproach.org/",
+          "kind": "book",
+          "source": "Peterson & Davie / Systems Approach project (authors, CC BY 4.0)",
+          "language": "English",
+          "level": "intermediate"
+      },
+      {
+          "title": "RFC 9293: Transmission Control Protocol (TCP)",
+          "url": "https://www.rfc-editor.org/rfc/rfc9293.pdf",
+          "kind": "pdf",
+          "source": "IETF / RFC Editor (official standard)",
+          "language": "English",
+          "level": "advanced"
+      }
+  ],
+  "Operating Systems": [
+      {
+          "title": "Operating Systems: Three Easy Pieces — Introduction Chapter",
+          "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/intro.pdf",
+          "kind": "pdf",
+          "source": "Arpaci-Dusseau & Arpaci-Dusseau, University of Wisconsin–Madison (authors, free book)",
+          "language": "English",
+          "level": "beginner"
+      },
+      {
+          "title": "Operating Systems: Three Easy Pieces (full free book)",
+          "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/",
+          "kind": "book",
+          "source": "Arpaci-Dusseau & Arpaci-Dusseau, University of Wisconsin–Madison (authors, free book)",
+          "language": "English",
+          "level": "intermediate"
+      },
+      {
+          "title": "xv6: A Simple Unix-like Teaching Operating System (book)",
+          "url": "https://pdos.csail.mit.edu/6.828/2023/xv6/book-riscv-rev3.pdf",
+          "kind": "pdf",
+          "source": "MIT PDOS / CSAIL (official course book)",
+          "language": "English",
+          "level": "advanced"
+      }
+  ],
+  "Object-Oriented Programming": [
+      {
+          "title": "Object-Oriented Programming Concepts (Java Tutorials)",
+          "url": "https://docs.oracle.com/javase/tutorial/java/concepts/",
+          "kind": "docs",
+          "source": "Oracle (official Java Tutorials)",
+          "language": "English",
+          "level": "beginner"
+      },
+      {
+          "title": "Think Java: How to Think Like a Computer Scientist (2nd Edition)",
+          "url": "https://greenteapress.com/thinkjava7/thinkjava2.pdf",
+          "kind": "pdf",
+          "source": "Allen B. Downey / Green Tea Press (author, CC-licensed)",
+          "language": "English",
+          "level": "intermediate"
+      },
+      {
+          "title": "Blueprints: Creating, Describing, and Implementing Designs for Larger-scale Software Projects",
+          "url": "https://open.umn.edu/opentextbooks/textbooks/842",
+          "kind": "book",
+          "source": "Stephen Davies, University of Mary Washington / Open Textbook Library (open textbook)",
+          "language": "English",
+          "level": "advanced"
+      }
+  ],
+  "Computer Architecture": [
+      {
+          "title": "Computation Structures (6.004, Spring 2017)",
+          "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/",
+          "kind": "docs",
+          "source": "MIT OpenCourseWare (official)",
+          "language": "English",
+          "level": "beginner"
+      },
+      {
+          "title": "RISC-V Unprivileged ISA Specification (ratified, online)",
+          "url": "https://docs.riscv.org/reference/isa/v20260120/unpriv/colophon.html",
+          "kind": "docs",
+          "source": "RISC-V International (official)",
+          "language": "English",
+          "level": "intermediate"
+      },
+      {
+          "title": "The RISC-V Instruction Set Manual, Volume I: Unprivileged ISA (20191213)",
+          "url": "https://github.com/riscv/riscv-isa-manual/releases/download/Ratified-IMAFDQC/riscv-spec-20191213.pdf",
+          "kind": "pdf",
+          "source": "RISC-V International (official GitHub release, CC BY 4.0)",
+          "language": "English",
+          "level": "advanced"
+      }
   ]
 };
 

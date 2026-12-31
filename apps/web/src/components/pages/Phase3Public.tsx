@@ -164,12 +164,12 @@ const HELP_ARTICLES: HelpArticle[] = [
     id: "courses-overview",
     categoryEn: "Courses",
     categoryBn: "কোর্স",
-    titleEn: "Browsing the 146 courses",
-    titleBn: "১৪৬টি কোর্স দেখা",
+    titleEn: "Browsing the 186 courses",
+    titleBn: "১৮৬টি কোর্স দেখা",
     bodyEn:
-      "The Courses section lists 146 subjects. Browse or search the catalogue, open a subject to see what it covers, and save courses you want to come back to. Course pages describe the subject; for current availability, timing and fees, send an enquiry and we will confirm directly.",
+      "The Courses section lists 186 subjects. Browse or search the catalogue, open a subject to see what it covers, and save courses you want to come back to. Course pages describe the subject; for current availability, timing and fees, send an enquiry and we will confirm directly.",
     bodyBn:
-      "Courses বিভাগে ১৪৬টি বিষয়ের তালিকা আছে। ক্যাটালগ দেখুন বা খুঁজুন, কোনো বিষয় খুলে দেখুন তাতে কী আছে, আর যেসব কোর্সে ফিরে আসতে চান সেগুলো সেভ করুন। কোর্স পেজে বিষয়টির বর্ণনা থাকে; বর্তমান প্রাপ্যতা, সময় ও ফি জানতে জিজ্ঞাসা পাঠান, আমরা সরাসরি নিশ্চিত করব।",
+      "Courses বিভাগে ১৮৬টি বিষয়ের তালিকা আছে। ক্যাটালগ দেখুন বা খুঁজুন, কোনো বিষয় খুলে দেখুন তাতে কী আছে, আর যেসব কোর্সে ফিরে আসতে চান সেগুলো সেভ করুন। কোর্স পেজে বিষয়টির বর্ণনা থাকে; বর্তমান প্রাপ্যতা, সময় ও ফি জানতে জিজ্ঞাসা পাঠান, আমরা সরাসরি নিশ্চিত করব।",
     href: "/courses",
     linkEn: "Browse courses →",
     linkBn: "কোর্স দেখুন →",
@@ -549,7 +549,7 @@ export function PressPage() {
           </li>
           <li>
             <strong>{t(lang, "Courses:", "কোর্স:")}</strong>{" "}
-            {t(lang, "146 subjects listed on this website", "এই ওয়েবসাইটে ১৪৬টি বিষয়ের তালিকা আছে")}
+            {t(lang, "186 subjects listed on this website", "এই ওয়েবসাইটে ১৮৬টি বিষয়ের তালিকা আছে")}
           </li>
           <li>
             <strong>{t(lang, "Languages:", "ভাষা:")}</strong> English / বাংলা
@@ -1221,8 +1221,8 @@ const API_ENDPOINTS: {
     id: "courses",
     label: "GET /api/v1/courses?q=&category=&limit=&offset=",
     path: "/api/v1/courses",
-    descEn: "Search the 146-course catalogue. All parameters are optional.",
-    descBn: "১৪৬টি কোর্সের ক্যাটালগ খুঁজুন। সব প্যারামিটার ঐচ্ছিক।",
+    descEn: "Search the 186-course catalogue. All parameters are optional.",
+    descBn: "১৮৬টি কোর্সের ক্যাটালগ খুঁজুন। সব প্যারামিটার ঐচ্ছিক।",
   },
   {
     id: "openapi",

@@ -4,13 +4,13 @@ import { courseResources, resourcesForCourse } from "@/data/course-resources";
 import { courseOutlinePdf } from "@/lib/course-outline-pdf";
 
 describe("course resources", () => {
-  it("covers every one of the 146 courses with 2+ resources", () => {
-    expect(courses).toHaveLength(146);
+  it("covers every one of the 186 courses with 2+ resources", () => {
+    expect(courses).toHaveLength(186);
     for (const course of courses) {
       const resources = resourcesForCourse(course.name);
       expect(resources.length, course.name).toBeGreaterThanOrEqual(2);
     }
-    expect(Object.keys(courseResources)).toHaveLength(146);
+    expect(Object.keys(courseResources)).toHaveLength(186);
   });
 
   it("has valid unique URLs and no pirate sources", () => {

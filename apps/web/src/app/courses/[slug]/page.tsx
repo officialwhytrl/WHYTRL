@@ -17,7 +17,7 @@ export async function generateMetadata({
   const course = courseBySlug(slug);
   if (!course) return { title: "Course not found" };
   const category = courseCategories.find((c) => c.id === course.category);
-  const description = `Ask WHYTRL about the ${course.name} course${category ? ` (${category.en})` : ""} — one of 146 subjects in the WHYTRL catalogue. Scope and pace are agreed with you directly.`;
+  const description = `Ask WHYTRL about the ${course.name} course${category ? ` (${category.en})` : ""} — one of 186 subjects in the WHYTRL catalogue. Scope and pace are agreed with you directly.`;
   return {
     title: `${course.name} course`,
     description,

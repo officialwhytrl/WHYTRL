@@ -79,6 +79,28 @@ const ROADMAPS: Record<Course["category"], string[]> = {
     "Working with clients and teams",
     "Next steps and specialisation",
   ],
+  security: [
+    "Security foundations: threats, risk and defence in depth",
+    "Lab setup: safe, legal practice environment",
+    "Core concepts and common attack patterns",
+    "Tools of the trade, hands on",
+    "Detection, logging and response basics",
+    "Hardening real systems step by step",
+    "A complete guided scenario end to end",
+    "Ethics, law and responsible disclosure",
+    "Certifications path and next steps",
+  ],
+  core: [
+    "Foundations and key vocabulary",
+    "Core concepts with worked examples",
+    "Problem solving practice, step by step",
+    "How it connects to real software",
+    "Common pitfalls and how to avoid them",
+    "Deeper theory where it matters",
+    "A small project applying the ideas",
+    "Interview-style questions and revision",
+    "Next steps and further reading",
+  ],
 };
 
 function esc(s: string): string {
@@ -129,7 +151,7 @@ export function courseOutlineLines(
       gapBefore: 22,
     },
     {
-      text: `Category: ${category}  |  One of 146 subjects in the WHYTRL course catalogue`,
+      text: `Category: ${category}  |  One of 186 subjects in the WHYTRL course catalogue`,
       size: 11,
       gapBefore: 8,
     },

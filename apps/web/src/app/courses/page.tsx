@@ -3,9 +3,9 @@ import { CoursesPage } from "@/components/pages/Info";
 
 export const metadata: Metadata = {
   title: "Our Courses",
-  description: "146 WHYTRL course subjects: programming languages, frameworks, tools, data, AI and design.",
+  description: "186 WHYTRL course subjects: programming languages, frameworks, tools, data, AI and design.",
   alternates: { canonical: "/courses" },
-  openGraph: { title: "Our Courses — WHYTRL", description: "146 WHYTRL course subjects: programming languages, frameworks, tools, data, AI and design." },
+  openGraph: { title: "Our Courses — WHYTRL", description: "186 WHYTRL course subjects: programming languages, frameworks, tools, data, AI and design." },
 };
 
 export default function Page() {

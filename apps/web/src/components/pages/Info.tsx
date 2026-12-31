@@ -64,8 +64,8 @@ export function CoursesPage() {
       kickerBn="WHYTRL-এর সাথে শিখুন"
       titleEn="Our Courses"
       titleBn="আমাদের কোর্সসমূহ"
-      leadEn="146 subjects — programming languages, frameworks, tools, data, AI and design. Search, filter, and tap any course to see its details."
-      leadBn="১৪৬টি বিষয় — প্রোগ্রামিং ভাষা, ফ্রেমওয়ার্ক, টুল, ডেটা, AI ও ডিজাইন। খুঁজুন, বাছুন, আর যেকোনো কোর্সে ট্যাপ করে তার বিবরণ দেখুন।"
+      leadEn="186 subjects — programming languages, frameworks, tools, data, AI and design. Search, filter, and tap any course to see its details."
+      leadBn="১৮৬টি বিষয় — প্রোগ্রামিং ভাষা, ফ্রেমওয়ার্ক, টুল, ডেটা, AI ও ডিজাইন। খুঁজুন, বাছুন, আর যেকোনো কোর্সে ট্যাপ করে তার বিবরণ দেখুন।"
     >
       <CoursesSection
         lang={lang}

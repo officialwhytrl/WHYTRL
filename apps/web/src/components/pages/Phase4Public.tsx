@@ -105,8 +105,8 @@ export function CourseDetail({ course }: { course: Course }) {
           <p>
             {t(
               lang,
-              `${course.name} is one of 146 subjects in the WHYTRL course catalogue${category ? `, in the ${category.en} category` : ""}. We do not publish prices or fixed durations here, because the right pace and scope depend on your goal — ask us and we will agree the details with you directly.`,
-              `${course.name} WHYTRL কোর্স ক্যাটালগের ১৪৬টি বিষয়ের একটি${category ? `, ${category.bn} ক্যাটাগরিতে` : ""}। এখানে আমরা দাম বা নির্দিষ্ট মেয়াদ প্রকাশ করি না, কারণ সঠিক গতি ও পরিধি আপনার লক্ষ্যের ওপর নির্ভর করে — জিজ্ঞেস করুন, বিবরণ সরাসরি আপনার সাথে ঠিক করে নেব।`,
+              `${course.name} is one of 186 subjects in the WHYTRL course catalogue${category ? `, in the ${category.en} category` : ""}. We do not publish prices or fixed durations here, because the right pace and scope depend on your goal — ask us and we will agree the details with you directly.`,
+              `${course.name} WHYTRL কোর্স ক্যাটালগের ১৮৬টি বিষয়ের একটি${category ? `, ${category.bn} ক্যাটাগরিতে` : ""}। এখানে আমরা দাম বা নির্দিষ্ট মেয়াদ প্রকাশ করি না, কারণ সঠিক গতি ও পরিধি আপনার লক্ষ্যের ওপর নির্ভর করে — জিজ্ঞেস করুন, বিবরণ সরাসরি আপনার সাথে ঠিক করে নেব।`,
             )}
           </p>
           <div className="product-actions">
@@ -192,7 +192,7 @@ export function CourseDetail({ course }: { course: Course }) {
         </div>
         <p style={{ marginTop: 20 }}>
           <Link className="btn small" href="/courses">
-            {t(lang, "← All 146 courses", "← সব ১৪৬টি কোর্স")}
+            {t(lang, "← All 186 courses", "← সব ১৮৬টি কোর্স")}
           </Link>
         </p>
       </section>

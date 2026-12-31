@@ -16,8 +16,8 @@ import { SavedButton } from "@/components/widgets/SavedButton";
 const COURSE_PREVIEW = 24;
 
 /**
- * Our Courses catalogue: 146 subjects with search + category filters.
- * 114 cards show the real brand/project logo from /public/assets/logos;
+ * Our Courses catalogue: 186 subjects with search + category filters.
+ * 132 cards show the real brand/project logo from /public/assets/logos;
  * 32 general subjects use a generic line icon (no single official logo).
  */
 export function CoursesSection({
@@ -62,8 +62,8 @@ export function CoursesSection({
           <p className="sub">
             {t(
               lang,
-              "A catalogue of 146 courses — programming languages from HTML5, Python and Rust to COBOL and Fortran, plus frameworks, tools and design subjects. Search, filter by category, and tap any course to see its details.",
-              "১৪৬টি কোর্সের ক্যাটালগ — HTML5, Python ও Rust থেকে COBOL ও Fortran পর্যন্ত প্রোগ্রামিং ভাষা, সাথে ফ্রেমওয়ার্ক, টুল ও ডিজাইন বিষয়। খুঁজুন, ক্যাটাগরি অনুযায়ী বাছুন, আর যেকোনো কোর্সে ট্যাপ করে তার বিবরণ দেখুন।",
+              "A catalogue of 186 courses — programming languages from HTML5, Python and Rust to COBOL and Fortran, plus frameworks, tools and design subjects. Search, filter by category, and tap any course to see its details.",
+              "১৮৬টি কোর্সের ক্যাটালগ — HTML5, Python ও Rust থেকে COBOL ও Fortran পর্যন্ত প্রোগ্রামিং ভাষা, সাথে ফ্রেমওয়ার্ক, টুল ও ডিজাইন বিষয়। খুঁজুন, ক্যাটাগরি অনুযায়ী বাছুন, আর যেকোনো কোর্সে ট্যাপ করে তার বিবরণ দেখুন।",
             )}
           </p>
         </div>

@@ -1,15 +1,15 @@
-export type CourseCategory = "languages" | "web" | "mobile" | "data" | "tools" | "design";
+export type CourseCategory = "languages" | "web" | "mobile" | "data" | "tools" | "design" | "security" | "core";
 
 export interface Course {
   name: string;
   symbol: string;
   color: string;
   category: CourseCategory;
-  /** Real brand/project logo under /public/assets/logos (114 courses). */
+  /** Real brand/project logo under /public/assets/logos (132 courses). */
   logo?: string;
   /** True when the logo is dark and needs a light plate on the dark card. */
   lightPlate?: boolean;
-  /** Generic subject icon key (32 subjects have no single official logo). */
+  /** Generic subject icon key (54 subjects have no single official logo). */
   icon?: string;
 }
 
@@ -21,10 +21,12 @@ export const courseCategories: { id: CourseCategory | "all"; en: string; bn: str
   { id: "data", en: "Data & AI", bn: "ডেটা ও AI" },
   { id: "tools", en: "Tools", bn: "টুলস" },
   { id: "design", en: "Design & More", bn: "ডিজাইন ও আরও" },
+  { id: "security", en: "Cyber Security", bn: "সাইবার সিকিউরিটি" },
+  { id: "core", en: "Computer Science", bn: "কম্পিউটার সায়েন্স" },
 ];
 
 /**
- * WHYTRL course catalogue — 146 subjects migrated from the original website.
+ * WHYTRL course catalogue — 186 subjects migrated from the original website.
  * Logo files live in public/assets/logos/. All product names and logos
  * belong to their respective owners; listing a course does not imply
  * endorsement or partnership.
@@ -1107,14 +1109,14 @@ export const courses: Course[] = [
     "name": "Cyber Security",
     "symbol": "CS",
     "color": "#34d399",
-    "category": "design",
+    "category": "security",
     "icon": "shield"
   },
   {
     "name": "Ethical Hacking",
     "symbol": "EH",
     "color": "#22c55e",
-    "category": "design",
+    "category": "security",
     "icon": "bug"
   },
   {
@@ -1165,6 +1167,304 @@ export const courses: Course[] = [
     "color": "#e879f9",
     "category": "design",
     "icon": "clapper"
+  },
+  {
+      "name": "Network Security",
+      "symbol": "NS",
+      "color": "#38bdf8",
+      "category": "security",
+      "icon": "shield"
+  },
+  {
+      "name": "Penetration Testing",
+      "symbol": "PT",
+      "color": "#f87171",
+      "category": "security",
+      "icon": "bug"
+  },
+  {
+      "name": "Digital Forensics",
+      "symbol": "DF",
+      "color": "#a78bfa",
+      "category": "security",
+      "icon": "regex"
+  },
+  {
+      "name": "Cryptography",
+      "symbol": "Cr",
+      "color": "#fbbf24",
+      "category": "security",
+      "icon": "lock"
+  },
+  {
+      "name": "Security Operations (SOC)",
+      "symbol": "SOC",
+      "color": "#34d399",
+      "category": "security",
+      "icon": "radar"
+  },
+  {
+      "name": "Web Application Security",
+      "symbol": "WAS",
+      "color": "#fb7185",
+      "category": "security",
+      "icon": "shield"
+  },
+  {
+      "name": "Malware Analysis",
+      "symbol": "MA",
+      "color": "#ef4444",
+      "category": "security",
+      "icon": "bug"
+  },
+  {
+      "name": "Cloud Security",
+      "symbol": "CS",
+      "color": "#60a5fa",
+      "category": "security",
+      "icon": "cloud"
+  },
+  {
+      "name": "CompTIA Security+",
+      "symbol": "S+",
+      "color": "#e11d48",
+      "category": "security",
+      "icon": "shield"
+  },
+  {
+      "name": "Data Analyst",
+      "symbol": "DA",
+      "color": "#38bdf8",
+      "category": "data",
+      "icon": "chart-bar"
+  },
+  {
+      "name": "Statistics",
+      "symbol": "St",
+      "color": "#818cf8",
+      "category": "data",
+      "icon": "chart-line"
+  },
+  {
+      "name": "Data Visualization",
+      "symbol": "DV",
+      "color": "#f472b6",
+      "category": "data",
+      "icon": "chart-bar"
+  },
+  {
+      "name": "Apache Spark",
+      "symbol": "Sp",
+      "color": "#e25a1c",
+      "category": "data",
+      "logo": "/assets/logos/apache-spark.png",
+      "lightPlate": false
+  },
+  {
+      "name": "Apache Kafka",
+      "symbol": "Kf",
+      "color": "#ffffff",
+      "category": "data",
+      "logo": "/assets/logos/apache-kafka.png",
+      "lightPlate": true
+  },
+  {
+      "name": "Hadoop",
+      "symbol": "Hd",
+      "color": "#fbbf24",
+      "category": "data",
+      "logo": "/assets/logos/hadoop.png",
+      "lightPlate": false
+  },
+  {
+      "name": "Data Engineering",
+      "symbol": "DE",
+      "color": "#2dd4bf",
+      "category": "data",
+      "icon": "layers"
+  },
+  {
+      "name": "Apache Airflow",
+      "symbol": "Af",
+      "color": "#017cee",
+      "category": "data",
+      "logo": "/assets/logos/apache-airflow.png",
+      "lightPlate": false
+  },
+  {
+      "name": "dbt",
+      "symbol": "dbt",
+      "color": "#ff694b",
+      "category": "data",
+      "icon": "layers"
+  },
+  {
+      "name": "Looker Studio",
+      "symbol": "LS",
+      "color": "#4285f4",
+      "category": "data",
+      "logo": "/assets/logos/looker-studio.png",
+      "lightPlate": false
+  },
+  {
+      "name": "Apache Cassandra",
+      "symbol": "Ca",
+      "color": "#1287b1",
+      "category": "tools",
+      "logo": "/assets/logos/apache-cassandra.png",
+      "lightPlate": false
+  },
+  {
+      "name": "Amazon DynamoDB",
+      "symbol": "Dy",
+      "color": "#527fff",
+      "category": "tools",
+      "icon": "database-stack"
+  },
+  {
+      "name": "Elasticsearch",
+      "symbol": "Es",
+      "color": "#00bfb3",
+      "category": "tools",
+      "logo": "/assets/logos/elasticsearch.png",
+      "lightPlate": false
+  },
+  {
+      "name": "Neo4j",
+      "symbol": "N4",
+      "color": "#008cc1",
+      "category": "tools",
+      "logo": "/assets/logos/neo4j.png",
+      "lightPlate": true
+  },
+  {
+      "name": "ClickHouse",
+      "symbol": "CH",
+      "color": "#faff69",
+      "category": "tools",
+      "logo": "/assets/logos/clickhouse.png",
+      "lightPlate": false
+  },
+  {
+      "name": "Snowflake",
+      "symbol": "Sf",
+      "color": "#29b5e8",
+      "category": "tools",
+      "logo": "/assets/logos/snowflake.png",
+      "lightPlate": false
+  },
+  {
+      "name": "Google BigQuery",
+      "symbol": "BQ",
+      "color": "#669df6",
+      "category": "tools",
+      "logo": "/assets/logos/bigquery.png",
+      "lightPlate": false
+  },
+  {
+      "name": "Database Design",
+      "symbol": "DB",
+      "color": "#f59e0b",
+      "category": "tools",
+      "icon": "database"
+  },
+  {
+      "name": "Firestore",
+      "symbol": "Fs",
+      "color": "#ffca28",
+      "category": "tools",
+      "logo": "/assets/logos/firebase.png",
+      "lightPlate": false
+  },
+  {
+      "name": "Visual Studio Code",
+      "symbol": "VS",
+      "color": "#007acc",
+      "category": "tools",
+      "logo": "/assets/logos/vscode.png",
+      "lightPlate": false
+  },
+  {
+      "name": "Ansible",
+      "symbol": "An",
+      "color": "#ee0000",
+      "category": "tools",
+      "logo": "/assets/logos/ansible.png",
+      "lightPlate": true
+  },
+  {
+      "name": "Nginx",
+      "symbol": "Nx",
+      "color": "#009639",
+      "category": "tools",
+      "logo": "/assets/logos/nginx.png",
+      "lightPlate": false
+  },
+  {
+      "name": "Prometheus",
+      "symbol": "Pr",
+      "color": "#e6522c",
+      "category": "tools",
+      "logo": "/assets/logos/prometheus.png",
+      "lightPlate": false
+  },
+  {
+      "name": "Grafana",
+      "symbol": "Gr",
+      "color": "#f46800",
+      "category": "tools",
+      "logo": "/assets/logos/grafana.png",
+      "lightPlate": false
+  },
+  {
+      "name": "GitHub Actions",
+      "symbol": "GA",
+      "color": "#2088ff",
+      "category": "tools",
+      "logo": "/assets/logos/github-actions.png",
+      "lightPlate": false
+  },
+  {
+      "name": "CI/CD Pipelines",
+      "symbol": "CI",
+      "color": "#22d3ee",
+      "category": "tools",
+      "icon": "infinity"
+  },
+  {
+      "name": "Data Structures & Algorithms",
+      "symbol": "DSA",
+      "color": "#facc15",
+      "category": "core",
+      "icon": "nodes"
+  },
+  {
+      "name": "Computer Networks",
+      "symbol": "CN",
+      "color": "#38bdf8",
+      "category": "core",
+      "icon": "api"
+  },
+  {
+      "name": "Operating Systems",
+      "symbol": "OS",
+      "color": "#a3e635",
+      "category": "core",
+      "icon": "cpu"
+  },
+  {
+      "name": "Object-Oriented Programming",
+      "symbol": "OOP",
+      "color": "#fb923c",
+      "category": "core",
+      "icon": "blocks"
+  },
+  {
+      "name": "Computer Architecture",
+      "symbol": "CA",
+      "color": "#e879f9",
+      "category": "core",
+      "icon": "cpu"
   }
 ];
 
@@ -1201,12 +1501,14 @@ export const courseIcons: Record<string, string> = {
   "blueprint": "<rect x=\"9\" y=\"3\" width=\"6\" height=\"5\" rx=\"1\"/><rect x=\"3\" y=\"16\" width=\"6\" height=\"5\" rx=\"1\"/><rect x=\"15\" y=\"16\" width=\"6\" height=\"5\" rx=\"1\"/><path d=\"M12 8v3M6 11h12M6 11v5M18 11v5\"/>",
   "cloud": "<path d=\"M18 10h-1.3A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z\"/>",
   "megaphone": "<path d=\"M3 11v3l4 1 2 6h2l-1.8-5.6L21 18V5L7 10H3z\"/><path d=\"M7 10v5\"/>",
+  "lock": "<rect x=\"5\" y=\"11\" width=\"14\" height=\"9\" rx=\"2\"/><path d=\"M8 11V7a4 4 0 0 1 8 0v4\"/><circle cx=\"12\" cy=\"15.5\" r=\"1.4\"/>",
+  "radar": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"12\" cy=\"12\" r=\"4.5\"/><path d=\"M12 12 19 5\"/><circle cx=\"16.5\" cy=\"14.5\" r=\"1\" fill=\"currentColor\" stroke=\"none\"/>",
   "clapper": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M7.5 4v16M16.5 4v16M3 9h4.5M3 15h4.5M16.5 9H21M16.5 15H21\"/>"
 };
 
 /**
  * URL slug for a course detail page (/courses/<slug>). Deterministic and
- * unique across all 146 subjects (asserted in tests/phase4.test.ts).
+ * unique across all 186 subjects (asserted in tests/phase4.test.ts).
  * Symbols are spelled out so C, C++ and C# never collide.
  */
 const COURSE_SLUG_OVERRIDES: Record<string, string> = {

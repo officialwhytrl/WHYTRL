@@ -65,8 +65,8 @@ export const NAV_GROUPS: NavGroup[] = [
         href: "/courses",
         en: "Our Courses",
         bn: "আমাদের কোর্সসমূহ",
-        descEn: "146 subjects, from languages to design",
-        descBn: "১৪৬টি বিষয়, ভাষা থেকে ডিজাইন পর্যন্ত",
+        descEn: "186 subjects, from languages to design",
+        descBn: "১৮৬টি বিষয়, ভাষা থেকে ডিজাইন পর্যন্ত",
       },
       {
         href: "/quote",
@@ -220,7 +220,7 @@ const PAGE_ENTRIES: SearchEntry[] = [
   { title: "Home", titleBn: "হোম", href: "/", kind: "page", desc: "WHYTRL — Ask কেন, build কীভাবে", descBn: "WHYTRL — আগে কেন, তারপর কীভাবে", keywords: "whytrl home main" },
   { title: "Products", titleBn: "প্রোডাক্ট", href: "/products", kind: "page", desc: "The WHYTRL product family", descBn: "WHYTRL প্রোডাক্ট পরিবার", keywords: "products ecosystem family" },
   { title: "Services", titleBn: "সেবা", href: "/services", kind: "page", desc: "Websites, software, design, research", descBn: "ওয়েবসাইট, সফটওয়্যার, ডিজাইন, গবেষণা", keywords: "services website software design marketing" },
-  { title: "Our Courses", titleBn: "আমাদের কোর্সসমূহ", href: "/courses", kind: "page", desc: "146 course subjects", descBn: "১৪৬টি কোর্স বিষয়", keywords: "courses learn programming languages" },
+  { title: "Our Courses", titleBn: "আমাদের কোর্সসমূহ", href: "/courses", kind: "page", desc: "186 course subjects", descBn: "১৮৬টি কোর্স বিষয়", keywords: "courses learn programming languages" },
   { title: "About WHYTRL", titleBn: "WHYTRL সম্পর্কে", href: "/company", kind: "page", desc: "Mission, vision, philosophy", descBn: "মিশন, ভিশন, দর্শন", keywords: "about company mission vision philosophy" },
   { title: "Team", titleBn: "টিম", href: "/company/team", kind: "page", desc: "The people behind WHYTRL", descBn: "WHYTRL-এর পেছনের মানুষেরা", keywords: "team people leadership founder" },
   { title: "Careers", titleBn: "ক্যারিয়ার", href: "/company/careers", kind: "page", desc: "Work with WHYTRL", descBn: "WHYTRL-এর সাথে কাজ করুন", keywords: "careers jobs work join" },
@@ -251,7 +251,7 @@ const PAGE_ENTRIES: SearchEntry[] = [
   { title: "Account security", titleBn: "অ্যাকাউন্ট নিরাপত্তা", href: "/account/security", kind: "page", desc: "Two-factor authentication (TOTP)", descBn: "টু-ফ্যাক্টর অথেনটিকেশন (TOTP)", keywords: "security two factor 2fa totp authenticator recovery" },
 ];
 
-/** Client-side search index: pages + products + services + 146 courses. */
+/** Client-side search index: pages + products + services + 186 courses. */
 export const SEARCH_INDEX: SearchEntry[] = [
   ...PAGE_ENTRIES,
   ...products.map((p) => ({

@@ -50,7 +50,7 @@ export async function GET() {
           security: [{ bearerApiKey: [] }, {}],
           parameters: [
             { name: "q", in: "query", schema: { type: "string" }, description: "Search by course name" },
-            { name: "category", in: "query", schema: { type: "string", enum: ["languages", "web", "mobile", "data", "tools", "design"] } },
+            { name: "category", in: "query", schema: { type: "string", enum: ["languages", "web", "mobile", "data", "tools", "design", "security", "core"] } },
             { name: "limit", in: "query", schema: { type: "integer", minimum: 1, maximum: 100, default: 20 } },
             { name: "offset", in: "query", schema: { type: "integer", minimum: 0, default: 0 } },
           ],

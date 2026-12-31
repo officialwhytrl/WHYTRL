@@ -20,7 +20,7 @@ ${products.map((p) => `- [${p.name}](${base}/products/${p.slug}): ${p.en.tagline
 - [Partners](${base}/partners): partner with WHYTRL
 - [General application](${base}/company/careers/apply): introduce yourself (no open roles listed)
 - [Services](${base}/services): websites, software, design, research
-- [Our Courses](${base}/courses): 146 course subjects
+- [Our Courses](${base}/courses): 186 course subjects
 - [Company](${base}/company): mission, vision, philosophy
 - [Team](${base}/company/team)
 - [Newsroom](${base}/company/newsroom)
