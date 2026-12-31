@@ -1,10 +1,14 @@
+"use client";
+
+import { useState } from "react";
 import type { Lang } from "@/lib/i18n";
 
 /**
  * WorkSection — migrated from the original WHYTRL website markup.
  * Bilingual copy is selected with the `lang` prop (EN / বাংলা).
  */
-export function WorkSection({ lang }: { lang: Lang }) {
+export function WorkSection({ lang, onAsk }: { lang: Lang; onAsk?: (brief: string) => void }) {
+  const [filter, setFilter] = useState("all");
   return (
 <section className={"sec tint"} id={"work"}>
   <div className={"wrap"}>
@@ -16,17 +20,17 @@ export function WorkSection({ lang }: { lang: Lang }) {
       <p className={"sub"}>{lang === "en" ? "Cyberlocked, FIDARAR AI, FIDARAR Business and WHYTRL Code form the WHYTRL product ecosystem — alongside the platforms we have built with our partner URDHO." : "Cyberlocked, FIDARAR AI, FIDARAR Business ও WHYTRL Code মিলে WHYTRL-এর প্রোডাক্ট ইকোসিস্টেম — পাশাপাশি আছে পার্টনার URDHO-র সাথে তৈরি আমাদের প্ল্যাটফর্মগুলো।"}</p>
     </div>
     <div className={"filters"} role={"group"} aria-label={"Filter projects"}>
-      <button type={"button"} className={"on"} data-filter={"all"}>{lang === "en" ? "All" : "সব"}</button>
-      <button type={"button"} data-filter={"product"}>{lang === "en" ? "WHYTRL Products" : "WHYTRL প্রোডাক্ট"}</button>
-      <button type={"button"} data-filter={"web"}>{lang === "en" ? "Websites" : "ওয়েবসাইট"}</button>
-      <button type={"button"} data-filter={"tool"}>{lang === "en" ? "Tools" : "টুলস"}</button>
+      <button type={"button"} className={filter === "all" ? "on" : undefined} aria-pressed={filter === "all"} onClick={() => setFilter("all")}>{lang === "en" ? "All" : "সব"}</button>
+      <button type={"button"} className={filter === "product" ? "on" : undefined} aria-pressed={filter === "product"} onClick={() => setFilter("product")}>{lang === "en" ? "WHYTRL Products" : "WHYTRL প্রোডাক্ট"}</button>
+      <button type={"button"} className={filter === "web" ? "on" : undefined} aria-pressed={filter === "web"} onClick={() => setFilter("web")}>{lang === "en" ? "Websites" : "ওয়েবসাইট"}</button>
+      <button type={"button"} className={filter === "tool" ? "on" : undefined} aria-pressed={filter === "tool"} onClick={() => setFilter("tool")}>{lang === "en" ? "Tools" : "টুলস"}</button>
     </div>
     <div className={"eco-bar"} aria-label={"WHYTRL product ecosystem"}>
       <span className={"eco-label"}>{lang === "en" ? "WHYTRL Ecosystem" : "WHYTRL ইকোসিস্টেম"}</span>
       <span className={"eco-names"}>Cyberlocked<i>✦</i>FIDARAR AI<i>✦</i>FIDARAR Business<i>✦</i>WHYTRL Code</span>
     </div>
     <div className={"work-list"}>
-      <article className={"proj"} data-cat={"product"} id={"cyberlocked"}>
+      <article className={`proj${filter === "all" || filter === "product" ? "" : " hide"}`} data-cat={"product"} id={"cyberlocked"}>
         <div className={"thumb product-cyber"}>
           <span className={"fig-no"}>{lang === "en" ? "Fig. 02 — WHYTRL Product" : "Fig. 02 — WHYTRL প্রোডাক্ট"}</span>
           <div className={"product-visual"}>
@@ -43,11 +47,11 @@ export function WorkSection({ lang }: { lang: Lang }) {
           <h3>Cyberlocked</h3>
           <p>{lang === "en" ? "An advanced security system platform under WHYTRL — built around a simple কেন: how do we protect people and their digital work with greater confidence? Cyberlocked is WHYTRL’s security-focused product direction, shaped by research-first engineering." : "WHYTRL-এর অধীনে একটি অ্যাডভান্সড সিকিউরিটি সিস্টেম প্ল্যাটফর্ম — যার কেন্দ্রে একটি সহজ কেন: মানুষ ও তাদের ডিজিটাল কাজকে কীভাবে আরও আত্মবিশ্বাসের সাথে সুরক্ষিত রাখা যায়? Cyberlocked হলো WHYTRL-এর নিরাপত্তা-কেন্দ্রিক প্রোডাক্ট দিক, যা গড়ে উঠছে গবেষণা-প্রথম ইঞ্জিনিয়ারিংয়ে।"}</p>
           <div className={"tags"}><span>WHYTRL</span><span>{lang === "en" ? "Security" : "নিরাপত্তা"}</span><span>{lang === "en" ? "Platform" : "প্ল্যাটফর্ম"}</span></div>
-          <button type={"button"} className={"btn primary small product-ask"} data-brief={"Cyberlocked — security platform enquiry"}><span>{lang === "en" ? "Ask About Cyberlocked" : "Cyberlocked সম্পর্কে জিজ্ঞেস করুন"}</span> →</button>
+          <button type={"button"} className={"btn primary small product-ask"} onClick={() => onAsk?.("Cyberlocked — security platform enquiry")}><span>{lang === "en" ? "Ask About Cyberlocked" : "Cyberlocked সম্পর্কে জিজ্ঞেস করুন"}</span> →</button>
           <a className={"btn small"} href={"/products/cyberlocked"}><span>{lang === "en" ? "Learn more" : "আরও জানুন"}</span> →</a>
         </div>
       </article>
-      <article className={"proj"} data-cat={"product"} id={"fidarar-ai"}>
+      <article className={`proj${filter === "all" || filter === "product" ? "" : " hide"}`} data-cat={"product"} id={"fidarar-ai"}>
         <div className={"thumb product-ai"}>
           <span className={"fig-no"}>{lang === "en" ? "Fig. 03 — WHYTRL Product" : "Fig. 03 — WHYTRL প্রোডাক্ট"}</span>
           <div className={"product-visual"} aria-hidden={"true"}>
@@ -76,11 +80,11 @@ export function WorkSection({ lang }: { lang: Lang }) {
           <h3>FIDARAR AI</h3>
           <p>{lang === "en" ? "WHYTRL’s artificial intelligence project — our dedicated direction for researching and building with AI. FIDARAR AI carries the WHYTRL question into intelligent technology: কেন first, then কীভাবে." : "WHYTRL-এর কৃত্রিম বুদ্ধিমত্তা প্রজেক্ট — AI নিয়ে গবেষণা ও তৈরির জন্য আমাদের নির্দিষ্ট দিক। FIDARAR AI WHYTRL-এর প্রশ্নটিকে বুদ্ধিমান প্রযুক্তির জগতে নিয়ে যায়: আগে কেন, তারপর কীভাবে।"}</p>
           <div className={"tags"}><span>WHYTRL</span><span>AI</span><span>{lang === "en" ? "Research" : "গবেষণা"}</span></div>
-          <button type={"button"} className={"btn primary small product-ask"} data-brief={"FIDARAR AI enquiry"}><span>{lang === "en" ? "Ask About FIDARAR AI" : "FIDARAR AI সম্পর্কে জিজ্ঞেস করুন"}</span> →</button>
+          <button type={"button"} className={"btn primary small product-ask"} onClick={() => onAsk?.("FIDARAR AI enquiry")}><span>{lang === "en" ? "Ask About FIDARAR AI" : "FIDARAR AI সম্পর্কে জিজ্ঞেস করুন"}</span> →</button>
           <a className={"btn small"} href={"/products/fidarar-ai"}><span>{lang === "en" ? "Learn more" : "আরও জানুন"}</span> →</a>
         </div>
       </article>
-      <article className={"proj"} data-cat={"product"} id={"fidarar-business"}>
+      <article className={`proj${filter === "all" || filter === "product" ? "" : " hide"}`} data-cat={"product"} id={"fidarar-business"}>
         <div className={"thumb product-biz"}>
           <span className={"fig-no"}>{lang === "en" ? "Fig. 04 — WHYTRL Product" : "Fig. 04 — WHYTRL প্রোডাক্ট"}</span>
           <div className={"product-visual"} aria-hidden={"true"}>
@@ -109,11 +113,11 @@ export function WorkSection({ lang }: { lang: Lang }) {
           <h3>FIDARAR Business</h3>
           <p>{lang === "en" ? "A chat-first business communication platform under WHYTRL, designed around the familiar ease of everyday messaging — so businesses can connect and converse in a way that already feels natural." : "WHYTRL-এর অধীনে একটি চ্যাট-ফার্স্ট বিজনেস কমিউনিকেশন প্ল্যাটফর্ম, যা প্রতিদিনের মেসেজিংয়ের পরিচিত সহজ অভিজ্ঞতা ঘিরে ডিজাইন করা — যাতে ব্যবসাগুলো স্বাভাবিক মনে হওয়া উপায়েই যুক্ত হতে ও কথা বলতে পারে।"}</p>
           <div className={"tags"}><span>WHYTRL</span><span>{lang === "en" ? "Business" : "বিজনেস"}</span><span>{lang === "en" ? "Chat-First" : "চ্যাট-ফার্স্ট"}</span></div>
-          <button type={"button"} className={"btn primary small product-ask"} data-brief={"FIDARAR Business enquiry"}><span>{lang === "en" ? "Ask About FIDARAR Business" : "FIDARAR Business সম্পর্কে জিজ্ঞেস করুন"}</span> →</button>
+          <button type={"button"} className={"btn primary small product-ask"} onClick={() => onAsk?.("FIDARAR Business enquiry")}><span>{lang === "en" ? "Ask About FIDARAR Business" : "FIDARAR Business সম্পর্কে জিজ্ঞেস করুন"}</span> →</button>
           <a className={"btn small"} href={"/products/fidarar-business"}><span>{lang === "en" ? "Learn more" : "আরও জানুন"}</span> →</a>
         </div>
       </article>
-      <article className={"proj"} data-cat={"product"} id={"whytrl-code"}>
+      <article className={`proj${filter === "all" || filter === "product" ? "" : " hide"}`} data-cat={"product"} id={"whytrl-code"}>
         <div className={"thumb product-code"}>
           <span className={"fig-no"}>{lang === "en" ? "Fig. 05 — WHYTRL Product" : "Fig. 05 — WHYTRL প্রোডাক্ট"}</span>
           <div className={"product-visual"} aria-hidden={"true"}>
@@ -138,11 +142,11 @@ export function WorkSection({ lang }: { lang: Lang }) {
           <h3>WHYTRL Code</h3>
           <p>{lang === "en" ? "WHYTRL’s code editor for the web — FIDARAR AI, WHYTRL’s AI assistant, with Ask, Plan and Agent modes and diff review, local source control with GitHub import, a JavaScript debugger, a VS Code-style extension system with the WHYTRL Extension Gallery, a test runner, terminal, themes and auto-save. JavaScript runs and debugs in the editor and HTML previews live; Python and C++ can be edited today and run after download." : "ওয়েবের জন্য WHYTRL-এর কোড এডিটর — Ask, Plan ও Agent mode এবং diff review সহ FIDARAR AI, WHYTRL-এর AI assistant, GitHub import সহ local source control, JavaScript debugger, WHYTRL Extension Gallery সহ VS Code-ধাঁচের extension system, test runner, terminal, theme ও auto-save। JavaScript এডিটরেই চলে ও debug হয়, HTML live preview হয়; Python ও C++ এখন edit করা যায়, download করে চালাতে হয়।"}</p>
           <div className={"tags"}><span>WHYTRL</span><span>{lang === "en" ? "Code Editor" : "কোড এডিটর"}</span><span>Web app</span></div>
-          <button type={"button"} className={"btn primary small product-ask"} data-brief={"WHYTRL Code enquiry"}><span>{lang === "en" ? "Ask About WHYTRL Code" : "WHYTRL Code সম্পর্কে জিজ্ঞেস করুন"}</span> →</button>
+          <button type={"button"} className={"btn primary small product-ask"} onClick={() => onAsk?.("WHYTRL Code enquiry")}><span>{lang === "en" ? "Ask About WHYTRL Code" : "WHYTRL Code সম্পর্কে জিজ্ঞেস করুন"}</span> →</button>
           <a className={"btn small"} href={"/products/whytrl-code"}><span>{lang === "en" ? "Learn more" : "আরও জানুন"}</span> →</a>
         </div>
       </article>
-      <article className={"proj"} data-cat={"web"}>
+      <article className={`proj${filter === "all" || filter === "web" ? "" : " hide"}`} data-cat={"web"}>
         <div className={"thumb urdho-panel"}>
           <span className={"fig-no"}>{lang === "en" ? "Fig. 06 — Partner" : "Fig. 06 — পার্টনার"}</span>
           <img className={"urdho-logo"} src={"/assets/brand/urdho-icon.jpg"} alt={"URDHO logo"} width={470} height={478} />
@@ -159,7 +163,7 @@ export function WorkSection({ lang }: { lang: Lang }) {
           <a className={"btn primary small"} href={"https://urdho-official-team-website-portfol.vercel.app/"} target={"_blank"} rel={"noopener"}><span>{lang === "en" ? "Visit Website" : "ওয়েবসাইট দেখুন"}</span> ↗</a>
         </div>
       </article>
-      <article className={"proj"} data-cat={"tool"}>
+      <article className={`proj${filter === "all" || filter === "tool" ? "" : " hide"}`} data-cat={"tool"}>
         <div className={"thumb"}>
           <span className={"fig-no"}>{lang === "en" ? "Fig. 07 — Tool" : "Fig. 07 — টুল"}</span>
           <span className={"glyph"}>{"{"} কেন? {"}"}</span>
@@ -175,7 +179,7 @@ export function WorkSection({ lang }: { lang: Lang }) {
           <a className={"btn primary small"} href={"https://urdho-official-team-website-portfol.vercel.app/"} target={"_blank"} rel={"noopener"}><span>{lang === "en" ? "See It on URDHO" : "URDHO-তে দেখুন"}</span> ↗</a>
         </div>
       </article>
-      <article className={"proj"} data-cat={"web"}>
+      <article className={`proj${filter === "all" || filter === "web" ? "" : " hide"}`} data-cat={"web"}>
         <div className={"thumb light"}>
           <span className={"fig-no"}>{lang === "en" ? "Fig. 08 — This site" : "Fig. 08 — এই সাইট"}</span>
           <img src={"/assets/brand/whytrl-logo.jpg"} alt={"WHYTRL logo"} />

@@ -113,9 +113,8 @@ Full details: [docs/SECURITY.md](docs/SECURITY.md).
   `apps/web/src/lib/assistant.ts` — the widget and site-knowledge
   fallback stay unchanged. No key = site-knowledge answers only.
 - **PWA**: manifest + service worker with `/offline` fallback and install
-  prompt. `/admin`, `/api`, `/login`, `/account` are never cached. Icons
-  currently reference the existing 601x480 logo; square 192/512 PNG icons
-  are still needed for full installability everywhere.
+  prompt. `/admin`, `/api`, `/login`, `/account` are never cached. Square
+  192/512 (+ maskable) PNG icons were added in Phase 4.
 - **Account page** (`/account`), **newsletter** (footer/newsroom signup,
   stored subscribers, hashed-token unsubscribe, admin list — sending needs
   an email provider later), **insights** articles, **accessibility**
@@ -149,6 +148,46 @@ Full details: [docs/SECURITY.md](docs/SECURITY.md).
   `/company/press`.
 - **Announcement banner** managed in `/admin/settings`;
   **privacy-first search analytics** (aggregate counts only, no identity).
+
+## Phase 4 features
+
+- **Developer API keys** (`/account/api-keys`): scoped keys
+  (`read:courses`, `read:products`) for API v1, shown once, stored hashed,
+  600 req/min with a key vs 120 anonymous; invalid/revoked keys get 401,
+  missing scope 403. Admin oversight at `/admin/api-keys`. All audited.
+- **Signed webhooks** (`/admin/webhooks`): HMAC-SHA256-signed deliveries
+  for `enquiry.created`, `ticket.created`, `booking.created`,
+  `subscriber.created`, via a DB outbox with backoff retries, delivery
+  log and "process now". Retries run from `/api/cron/webhooks`
+  (`Authorization: Bearer $CRON_SECRET`; fails closed when unset).
+  HTTPS-only with an SSRF guard (localhost/private/link-local blocked).
+- **Admin notifications**: bell in the admin header with unread count,
+  SSE stream (`/api/admin/notifications/stream`) + polling fallback,
+  per-admin read state; created on new enquiry/ticket/booking/
+  subscriber/feedback.
+- **TOTP two-factor** (`/account/security`): RFC 6238 authenticator
+  enrolment (manual entry + otpauth link), recovery codes (hashed, shown
+  once), and a per-session step-up gate (`/admin/verify`) for admins with
+  2FA enabled. Secrets are AES-256-GCM-encrypted at rest.
+- **Course detail pages** (`/courses/<slug>`, all 146): logo, category,
+  related courses, ask-prefill to `/contact`, share buttons, honest
+  Course JSON-LD (no price/duration claims), sitemap entries.
+- **Applications**: general career application
+  (`/company/careers/apply` — explicitly no open roles claimed) and
+  partner application (`/partners`), stored with admin review
+  (`/admin/applications`), Turnstile/honeypot/rate-limited.
+- **Quote estimator** (`/quote`): interactive scope selector producing an
+  honest effort range in days/weeks — explicitly not a price; submitting
+  sends an enquiry with the estimate summary attached. EN/বাংলা.
+- **SEO/health**: Product/Course/Article/Breadcrumb/FAQ/Organization/
+  WebSite JSON-LD, canonicals on public pages, `/api/health` extended
+  with boolean configuration checks.
+- **Performance/PWA**: assistant + command palette lazy-loaded via dynamic
+  import, `next/image` for brand/course logos, square PWA icons
+  (192/512/maskable) padded from the original logo.
+
+New env var: `CRON_SECRET` (see `.env.example`). Apply the Phase 4
+migration (`20261231020000_phase4`) with `npm run db:deploy` before use.
 
 ## Deployment (summary)
 

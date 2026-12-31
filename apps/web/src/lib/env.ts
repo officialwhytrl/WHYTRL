@@ -34,6 +34,8 @@ export const env = {
     .map((e) => e.trim().toLowerCase())
     .filter(Boolean),
   siteUrl: clean(process.env.NEXT_PUBLIC_SITE_URL) ?? "http://localhost:3000",
+  /** Bearer secret for /api/cron/* (webhook delivery retries). Unset = cron fails closed. */
+  cronSecret: clean(process.env.CRON_SECRET),
 };
 
 export const features = {
@@ -41,6 +43,7 @@ export const features = {
   googleAuth: Boolean(env.googleId && env.googleSecret),
   microsoftAuth: Boolean(env.microsoftId && env.microsoftSecret),
   turnstile: Boolean(env.turnstileSiteKey && env.turnstileSecretKey),
+  cron: Boolean(env.cronSecret),
 };
 
 /**

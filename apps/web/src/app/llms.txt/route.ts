@@ -16,6 +16,9 @@ export async function GET() {
 ${products.map((p) => `- [${p.name}](${base}/products/${p.slug}): ${p.en.tagline}`).join("\n")}
 
 ## Key pages
+- [Quote estimator](${base}/quote): honest effort range for a project (not a price)
+- [Partners](${base}/partners): partner with WHYTRL
+- [General application](${base}/company/careers/apply): introduce yourself (no open roles listed)
 - [Services](${base}/services): websites, software, design, research
 - [Our Courses](${base}/courses): 146 course subjects
 - [Company](${base}/company): mission, vision, philosophy
@@ -30,6 +33,7 @@ ${products.map((p) => `- [${p.name}](${base}/products/${p.slug}): ${p.en.tagline
 ## API
 - GET ${base}/api/v1/products
 - GET ${base}/api/v1/courses?q=&category=&limit=&offset=
+- Optional developer API key (600 req/min, scopes read:courses/read:products): ${base}/account/api-keys
 - OpenAPI: ${base}/api/openapi.json
 `;
   return new Response(body, { headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=3600" } });

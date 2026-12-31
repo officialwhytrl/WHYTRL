@@ -4,8 +4,18 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { t } from "@/lib/i18n";
 import { useLang } from "@/lib/language";
-import { CommandPalette } from "./CommandPalette";
-import { AssistantWidget } from "./AssistantWidget";
+import dynamic from "next/dynamic";
+
+// Lazy-loaded: the palette and the FIDARAR AI site assistant are not needed
+// for first paint, so they ship in separate chunks loaded after hydration.
+const CommandPalette = dynamic(
+  () => import("./CommandPalette").then((m) => m.CommandPalette),
+  { ssr: false },
+);
+const AssistantWidget = dynamic(
+  () => import("./AssistantWidget").then((m) => m.AssistantWidget),
+  { ssr: false },
+);
 import { CookieNotice } from "./CookieNotice";
 import { applyA11y, readA11y } from "./AccessibilitySettings";
 

@@ -437,3 +437,30 @@ We welcome reports from security researchers and users.
 - [DEPLOYMENT.md](./DEPLOYMENT.md) — environment variables, OAuth and
   Turnstile setup, Vercel/Render deployment, and the post-deploy
   security checklist (first admin sign-in, non-admin denial of `/admin`).
+
+## 13. Phase 4 additions
+
+- **Developer API keys** are 32-byte random tokens (`wtrl_…`) stored only
+  as SHA-256 hashes. Scopes (`read:courses`, `read:products`) are enforced
+  per endpoint; invalid/revoked keys return 401 and never fall back to
+  anonymous access. Creation/revocation (self and admin) is audited.
+- **Webhooks**: endpoint secrets are AES-256-GCM-encrypted with a key
+  derived from `AUTH_SECRET` and returned only once at registration.
+  Deliveries are signed `X-WHYTRL-Signature: t=<unix>,v1=<HMAC-SHA256>`
+  over `<t>.<body>`; receivers should reject timestamps older than
+  5 minutes. URLs must be public HTTPS — localhost, private, link-local
+  and reserved hosts are blocked at registration and again at delivery,
+  and redirects are never followed. Residual risk: DNS rebinding (a
+  public name later resolving to a private address) is not fully
+  prevented; endpoints are admin-registered, which bounds the exposure.
+  The retry cron (`/api/cron/webhooks`) requires `CRON_SECRET` and fails
+  closed (503) when it is unset.
+- **TOTP 2FA** (RFC 6238, SHA-1/30s/6 digits, ±1 step): secrets are
+  AES-256-GCM-encrypted at rest; recovery codes are stored as SHA-256
+  hashes and are single-use. Admins with 2FA enabled must pass a
+  per-session step-up (`/admin/verify`, signed HttpOnly cookie, 8h)
+  before any admin page or API responds. Disabling 2FA requires a valid
+  code. Rotating `AUTH_SECRET` invalidates stored webhook/TOTP secrets —
+  re-register/re-enrol afterwards.
+- **Admin notifications** carry no message contents — only type, a short
+  label and a deep link into the admin panel.

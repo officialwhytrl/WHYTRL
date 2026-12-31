@@ -1,4 +1,4 @@
-import { courses, courseCategories } from "@/data/courses";
+import { courses, courseCategories, courseSlug } from "@/data/courses";
 import { parsePagination } from "@/lib/phase3";
 import { apiGuard, apiError, API_CACHE_HEADERS } from "@/lib/public-api";
 import { env } from "@/lib/env";
@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 
 /** Public course catalogue with search, category filter, pagination. */
 export async function GET(req: Request) {
-  const limited = apiGuard(req);
+  const limited = await apiGuard(req, "read:courses");
   if (limited) return limited;
   const params = new URL(req.url).searchParams;
   const q = (params.get("q") ?? "").trim().toLowerCase();
@@ -27,11 +27,13 @@ export async function GET(req: Request) {
   return Response.json(
     {
       data: page.map((c) => ({
+        slug: courseSlug(c.name),
         name: c.name,
         category: c.category,
         symbol: c.symbol,
         color: c.color,
         logo: c.logo ? `${base}${c.logo}` : null,
+        url: `${base}/courses/${courseSlug(c.name)}`,
       })),
       meta: { total: filtered.length, limit, offset, returned: page.length },
     },

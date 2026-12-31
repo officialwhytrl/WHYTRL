@@ -34,7 +34,7 @@ export function ServicesPage() {
           const copy = lang === "bn" ? s.bn : s.en;
           return (
             <article key={s.brief} className="info-card">
-              <h3>{copy.t}</h3>
+              <h2>{copy.t}</h2>
               <p>{copy.x}</p>
               <p style={{ marginTop: 10 }}>{copy.m}</p>
               <Link className="card-link" href="/contact">
@@ -120,7 +120,7 @@ export function SupportPage() {
       />
       <div className="card-grid" style={{ marginBottom: 48 }}>
         <article className="info-card">
-          <h3>WhatsApp</h3>
+          <h2>WhatsApp</h2>
           <p>{t(lang, "Fastest route. Message us any time; we reply as soon as we can.", "সবচেয়ে দ্রুত উপায়। যেকোনো সময় মেসেজ করুন; যত দ্রুত পারি উত্তর দেব।")}</p>
           <a className="card-link" href="https://wa.me/8801595163116" target="_blank" rel="noopener">
             01595-163116 ↗
@@ -316,8 +316,8 @@ export function DevelopersPage() {
         <p>
           {t(
             lang,
-            "A free, read-only public API for WHYTRL products and courses — no API key needed, rate-limited to 120 requests per minute per IP. Try it live below; the full OpenAPI description is at /api/openapi.json. Product APIs for Cyberlocked, FIDARAR AI and FIDARAR Business will be announced here when they exist.",
-            "WHYTRL প্রোডাক্ট ও কোর্সের জন্য ফ্রি, read-only পাবলিক API — API key লাগবে না, প্রতি IP-তে মিনিটে ১২০ request সীমা। নিচে সরাসরি চেষ্টা করুন; সম্পূর্ণ OpenAPI বিবরণ /api/openapi.json-এ। Cyberlocked, FIDARAR AI ও FIDARAR Business-এর প্রোডাক্ট API এলে এখানে ঘোষণা হবে।",
+            "A free, read-only public API for WHYTRL products and courses — no API key needed, rate-limited to 120 requests per minute per IP. Signed-in developers can create a scoped API key (read:courses / read:products) at /account/api-keys for 600 requests per minute. Try it live below; the full OpenAPI description is at /api/openapi.json. Product APIs for Cyberlocked, FIDARAR AI and FIDARAR Business will be announced here when they exist.",
+            "WHYTRL প্রোডাক্ট ও কোর্সের জন্য ফ্রি, read-only পাবলিক API — API key লাগবে না, প্রতি IP-তে মিনিটে ১২০ request সীমা। সাইন-ইন করা ডেভেলপাররা /account/api-keys-এ scoped API key (read:courses / read:products) তৈরি করে মিনিটে ৬০০ request পেতে পারেন। নিচে সরাসরি চেষ্টা করুন; সম্পূর্ণ OpenAPI বিবরণ /api/openapi.json-এ। Cyberlocked, FIDARAR AI ও FIDARAR Business-এর প্রোডাক্ট API এলে এখানে ঘোষণা হবে।",
           )}
         </p>
         <DevelopersExplorer />
@@ -356,6 +356,9 @@ export function PrivacyPage() {
               <li><strong>সাপোর্ট টিকিট ও পরামর্শের অনুরোধ:</strong> আপনি যা জমা দেন, যাতে উত্তর দিতে পারি এবং রেফারেন্স কোড দিয়ে অবস্থা দেখতে পারেন।</li>
               <li><strong>সার্চ অ্যানালিটিক্স:</strong> শুধু খোঁজা শব্দের মোট সংখ্যা — IP, অ্যাকাউন্ট বা সেশন সংরক্ষণ করা হয় না, তাই এতে আপনাকে শনাক্ত করা যায় না।</li>
               <li><strong>নিউজলেটার:</strong> আপনার ইমেইল ও ভাষা, unsubscribe না করা পর্যন্ত।</li>
+              <li><strong>আবেদন:</strong> সাধারণ ক্যারিয়ার আবেদন ও পার্টনার আবেদনে আপনি যা দেন — নাম, ইমেইল, ক্ষেত্র, বার্তা ও পোর্টফোলিও URL (দিলে) — যাতে আমরা পড়ে উত্তর দিতে পারি।</li>
+              <li><strong>API key ও টু-ফ্যাক্টর:</strong> API key শুধু হ্যাশ আকারে সংরক্ষিত থাকে, আসল key কখনো নয়। টু-ফ্যাক্টর (TOTP) secret এনক্রিপ্ট করে রাখা হয় এবং recovery code শুধু হ্যাশ আকারে থাকে।</li>
+              <li><strong>Webhook:</strong> অ্যাডমিনরা নিজেদের সিস্টেমে ঘটনার (নতুন জিজ্ঞাসা, টিকিট, বুকিং, সাবস্ক্রাইবার) সীমিত তথ্য পাঠাতে webhook সেট করতে পারেন; বার্তার বিষয়বস্তু পাঠানো হয় না।</li>
             </ul>
             <h2>কুকি</h2>
             <p>আমরা শুধু প্রয়োজনীয় কুকি ব্যবহার করি: সাইন-ইন সেশন ও মানব যাচাইয়ের (Turnstile) জন্য। বিজ্ঞাপন বা ট্র্যাকিং কুকি ব্যবহার করি না, আর আপনার ডেটা বিক্রি করি না।</p>
@@ -377,6 +380,9 @@ export function PrivacyPage() {
               <li><strong>Support tickets & consultation requests:</strong> what you submit, so we can respond and you can track status with your reference code.</li>
               <li><strong>Search analytics:</strong> aggregate counts of search terms only — no IP, account or session is stored with them, so they cannot identify you. We keep aggregates to improve navigation and delete them when no longer useful.</li>
               <li><strong>Newsletter:</strong> your email and language, until you unsubscribe.</li>
+              <li><strong>Applications:</strong> what you submit in a general career or partner application — name, email, area, message and portfolio URL (if given) — so we can read and reply.</li>
+              <li><strong>API keys & two-factor:</strong> API keys are stored only as hashes, never in raw form. Two-factor (TOTP) secrets are stored encrypted and recovery codes only as hashes.</li>
+              <li><strong>Webhooks:</strong> admins may configure webhooks that send limited event data (new enquiry, ticket, booking or subscriber) to their own systems; message contents are never included.</li>
             </ul>
             <h2>Cookies</h2>
             <p>We use only essential cookies: for your sign-in session and human verification (Turnstile). We do not use advertising or tracking cookies, and we do not sell your data.</p>

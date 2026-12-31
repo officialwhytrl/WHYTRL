@@ -5,6 +5,9 @@ import { rateLimit } from "@/lib/security/rate-limit";
 import { clientIp, hashIp, isSameOrigin } from "@/lib/security/request";
 import { verifyTurnstile } from "@/lib/security/turnstile";
 import { auditLog, securityEvent } from "@/lib/security/audit";
+import { after } from "next/server";
+import { enqueueWebhook, processDueDeliveries } from "@/lib/webhooks";
+import { notifyAdmins } from "@/lib/notifications";
 
 export const dynamic = "force-dynamic";
 
@@ -43,5 +46,8 @@ export async function POST(req: Request) {
     select: { id: true },
   });
   await auditLog({ action: "booking.requested", target: booking.id, metadata: { topic: input.topic }, req });
+  await notifyAdmins("booking.created", { id: booking.id, label: input.topic });
+  await enqueueWebhook("booking.created", { id: booking.id, topic: input.topic, lang: input.lang });
+  after(() => processDueDeliveries(10).catch(() => {}));
   return Response.json({ ok: true, id: booking.id }, { status: 201 });
 }

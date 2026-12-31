@@ -1,5 +1,5 @@
 import { getDb } from "@/lib/db";
-import { features } from "@/lib/env";
+import { env, features } from "@/lib/env";
 
 export const dynamic = "force-dynamic";
 
@@ -32,6 +32,17 @@ export async function GET() {
           ? "configured"
           : "not_configured",
         turnstile: features.turnstile ? "configured" : "not_configured",
+      },
+      // Booleans only — configuration state, never secret values.
+      configured: {
+        database: features.database,
+        databaseReachable: database === "ok",
+        authSecret: Boolean(env.authSecret),
+        googleAuth: features.googleAuth,
+        microsoftAuth: features.microsoftAuth,
+        auth: features.googleAuth || features.microsoftAuth,
+        turnstile: features.turnstile,
+        cron: features.cron,
       },
     },
     { status: healthy ? 200 : 503 },

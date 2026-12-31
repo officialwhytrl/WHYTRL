@@ -5,6 +5,9 @@ import { rateLimit } from "@/lib/security/rate-limit";
 import { clientIp, hashIp, isSameOrigin } from "@/lib/security/request";
 import { verifyTurnstile } from "@/lib/security/turnstile";
 import { auditLog, securityEvent } from "@/lib/security/audit";
+import { after } from "next/server";
+import { enqueueWebhook, processDueDeliveries } from "@/lib/webhooks";
+import { notifyAdmins } from "@/lib/notifications";
 
 export const dynamic = "force-dynamic";
 
@@ -122,6 +125,11 @@ export async function POST(req: Request) {
     metadata: { type: input.type, courseName: input.courseName || null },
     req,
   });
+  await notifyAdmins("enquiry.created", { id: enquiry.id, label: input.type });
+  await enqueueWebhook("enquiry.created", {
+    id: enquiry.id, type: input.type, courseName: input.courseName || null, lang: input.lang,
+  });
+  after(() => processDueDeliveries(10).catch(() => {}));
 
   return Response.json(
     { ok: true, id: enquiry.id },

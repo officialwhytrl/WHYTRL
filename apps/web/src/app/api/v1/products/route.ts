@@ -4,9 +4,9 @@ import { apiGuard, API_CACHE_HEADERS } from "@/lib/public-api";
 
 export const dynamic = "force-dynamic";
 
-/** Public product catalogue. Read-only, no API key. */
+/** Public product catalogue. Read-only; optional API key (read:products) raises the rate limit. */
 export async function GET(req: Request) {
-  const limited = apiGuard(req);
+  const limited = await apiGuard(req, "read:products");
   if (limited) return limited;
   const base = env.siteUrl.replace(/\/$/, "");
   return Response.json(

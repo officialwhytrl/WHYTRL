@@ -1,6 +1,9 @@
+import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { hasRole, type Role } from "@whytrl/shared";
 import { auth } from "./auth";
+import { getDb } from "./db";
+import { STEP_UP_COOKIE, verifyStepUpToken } from "./totp";
 
 /**
  * Server-side authorization helpers. Middleware only checks that a session
@@ -48,5 +51,37 @@ export async function requireRoleApi(
       error: Response.json({ error: "Insufficient role" }, { status: 403 }),
     };
   }
+  if (hasRole(minimum, "ADMIN") && !(await adminStepUpSatisfied(user.id))) {
+    return {
+      user: null,
+      error: Response.json(
+        { error: "Two-factor step-up required", code: "step_up_required" },
+        { status: 403 },
+      ),
+    };
+  }
   return { user, error: null };
+}
+
+/**
+ * TOTP step-up: when the signed-in admin has two-factor enabled, the
+ * admin area additionally requires a fresh code per session (signed
+ * HttpOnly cookie set by /admin/verify, 8-hour expiry). Users without
+ * 2FA are unaffected. Returns true when access may proceed.
+ */
+export async function adminStepUpSatisfied(userId: string): Promise<boolean> {
+  const db = getDb();
+  if (!db) return true;
+  let credential: { enabledAt: Date | null } | null = null;
+  try {
+    credential = await db.totpCredential.findUnique({
+      where: { userId },
+      select: { enabledAt: true },
+    });
+  } catch {
+    return true; // table may not exist before the phase4 migration runs
+  }
+  if (!credential?.enabledAt) return true;
+  const store = await cookies();
+  return verifyStepUpToken(store.get(STEP_UP_COOKIE)?.value, userId);
 }

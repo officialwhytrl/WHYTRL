@@ -1,7 +1,7 @@
 import type { Lang } from "./i18n";
 import { products } from "@/data/products";
 import { services } from "@/data/services";
-import { courses } from "@/data/courses";
+import { courseSlug, courses } from "@/data/courses";
 
 export interface NavLink {
   href: string;
@@ -69,6 +69,13 @@ export const NAV_GROUPS: NavGroup[] = [
         descBn: "১৪৬টি বিষয়, ভাষা থেকে ডিজাইন পর্যন্ত",
       },
       {
+        href: "/quote",
+        en: "Quote estimator",
+        bn: "কোট এস্টিমেটর",
+        descEn: "An honest effort range for your project — not a price",
+        descBn: "আপনার প্রজেক্টের সৎ পরিশ্রমের ধারণা — দাম নয়",
+      },
+      {
         href: "/contact",
         en: "Start a project",
         bn: "প্রজেক্ট শুরু করুন",
@@ -103,6 +110,13 @@ export const NAV_GROUPS: NavGroup[] = [
         bn: "ক্যারিয়ার",
         descEn: "Work with the lab",
         descBn: "ল্যাবের সাথে কাজ করুন",
+      },
+      {
+        href: "/partners",
+        en: "Partners",
+        bn: "পার্টনার",
+        descEn: "Build with WHYTRL, like URDHO",
+        descBn: "WHYTRL-এর সাথে বানান, URDHO-এর মতো",
       },
       {
         href: "/company/press",
@@ -230,6 +244,11 @@ const PAGE_ENTRIES: SearchEntry[] = [
   { title: "Support tickets", titleBn: "সাপোর্ট টিকিট", href: "/support/tickets", kind: "page", desc: "Open and track a support ticket", descBn: "সাপোর্ট টিকিট খুলুন ও খোঁজ রাখুন", keywords: "ticket support reference track issue" },
   { title: "Privacy center", titleBn: "প্রাইভেসি সেন্টার", href: "/account/privacy", kind: "page", desc: "Export or delete your data", descBn: "আপনার ডেটা export বা মুছুন", keywords: "privacy export delete my data gdpr" },
   { title: "Log in", titleBn: "লগইন", href: "/login", kind: "page", desc: "Sign in with Google or Microsoft", descBn: "Google বা Microsoft দিয়ে সাইন ইন", keywords: "login sign in account google microsoft" },
+  { title: "Quote estimator", titleBn: "কোট এস্টিমেটর", href: "/quote", kind: "page", desc: "Honest effort range for your project — not a price", descBn: "আপনার প্রজেক্টের সৎ পরিশ্রমের ধারণা — দাম নয়", keywords: "quote estimate cost price effort timeline budget" },
+  { title: "Partners", titleBn: "পার্টনার", href: "/partners", kind: "page", desc: "Partner with WHYTRL", descBn: "WHYTRL-এর সাথে পার্টনার হোন", keywords: "partners partnership urdho collaborate" },
+  { title: "General application", titleBn: "সাধারণ আবেদন", href: "/company/careers/apply", kind: "page", desc: "Introduce yourself to WHYTRL", descBn: "WHYTRL-এর কাছে নিজের পরিচয় দিন", keywords: "apply application careers join introduce yourself" },
+  { title: "Developer API keys", titleBn: "ডেভেলপার API key", href: "/account/api-keys", kind: "page", desc: "API keys for the public API v1", descBn: "পাবলিক API v1-এর জন্য API key", keywords: "api key developer token rate limit" },
+  { title: "Account security", titleBn: "অ্যাকাউন্ট নিরাপত্তা", href: "/account/security", kind: "page", desc: "Two-factor authentication (TOTP)", descBn: "টু-ফ্যাক্টর অথেনটিকেশন (TOTP)", keywords: "security two factor 2fa totp authenticator recovery" },
 ];
 
 /** Client-side search index: pages + products + services + 146 courses. */
@@ -256,7 +275,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
   ...courses.map((c) => ({
     title: `${c.name} course`,
     titleBn: `${c.name} কোর্স`,
-    href: "/courses",
+    href: `/courses/${courseSlug(c.name)}`,
     kind: "course" as const,
     desc: `Ask about the ${c.name} course`,
     descBn: `${c.name} কোর্স সম্পর্কে জানুন`,

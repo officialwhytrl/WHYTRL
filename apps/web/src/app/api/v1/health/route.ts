@@ -5,7 +5,7 @@ import { apiGuard, API_CACHE_HEADERS } from "@/lib/public-api";
 export const dynamic = "force-dynamic";
 
 export async function GET(req: Request) {
-  const limited = apiGuard(req);
+  const limited = await apiGuard(req);
   if (limited) return limited;
   let database: "ok" | "not_configured" | "error" = "not_configured";
   const db = getDb();

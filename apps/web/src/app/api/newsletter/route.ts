@@ -5,6 +5,9 @@ import { rateLimit } from "@/lib/security/rate-limit";
 import { clientIp, hashIp, isSameOrigin } from "@/lib/security/request";
 import { verifyTurnstile } from "@/lib/security/turnstile";
 import { securityEvent } from "@/lib/security/audit";
+import { after } from "next/server";
+import { enqueueWebhook, processDueDeliveries } from "@/lib/webhooks";
+import { notifyAdmins } from "@/lib/notifications";
 import {
   generateUnsubscribeToken,
   hashUnsubscribeToken,
@@ -64,7 +67,11 @@ export async function POST(req: Request) {
   }
   const email = input.email.toLowerCase();
   const tokenHash = hashUnsubscribeToken(generateUnsubscribeToken());
-  await db.newsletterSubscriber.upsert({
+  const existing = await db.newsletterSubscriber.findUnique({
+    where: { email },
+    select: { id: true, status: true },
+  });
+  const subscriber = await db.newsletterSubscriber.upsert({
     where: { email },
     create: {
       email,
@@ -76,5 +83,14 @@ export async function POST(req: Request) {
     // Re-subscribing reactivates and rotates the unsubscribe token.
     update: { status: "ACTIVE", unsubscribedAt: null, lang: input.lang, source: input.source, tokenHash },
   });
+  // Notify/emit only for a genuinely new or reactivated subscriber; the
+  // response stays identical either way so membership is never revealed.
+  if (!existing || existing.status !== "ACTIVE") {
+    await notifyAdmins("subscriber.created", { id: subscriber.id, label: email });
+    await enqueueWebhook("subscriber.created", {
+      id: subscriber.id, email, lang: input.lang, source: input.source,
+    });
+    after(() => processDueDeliveries(10).catch(() => {}));
+  }
   return Response.json({ ok: true }, { status: 201 });
 }

@@ -1,9 +1,11 @@
 "use client";
 
+import Link from "next/link";
 import { useMemo, useState } from "react";
 import {
   courseCategories,
   courseIcons,
+  courseSlug,
   courses,
   type Course,
   type CourseCategory,
@@ -65,9 +67,9 @@ export function CoursesSection({
           </p>
         </div>
         <p style={{ margin: "0 0 22px" }}>
-          <a className="btn small" href="/courses">
+          <Link className="btn small" href="/courses">
             {t(lang, "Open the full course catalogue →", "সম্পূর্ণ কোর্স ক্যাটালগ খুলুন →")}
-          </a>
+          </Link>
         </p>
 
         <div className="course-tools">
@@ -253,8 +255,22 @@ function CourseCard({
       <span className="course-name">{course.name}</span>
     </button>
     <SavedButton
-      item={{ kind: "course", id: course.name, title: course.name, href: "/courses" }}
+      item={{
+        kind: "course",
+        id: course.name,
+        title: course.name,
+        href: `/courses/${courseSlug(course.name)}`,
+      }}
     />
+    <Link
+      className="p4-course-detail-link"
+      href={`/courses/${courseSlug(course.name)}`}
+      aria-label={
+        (lang === "bn" ? "কোর্সের বিবরণ: " : "Course details: ") + course.name
+      }
+    >
+      {t(lang, "Details →", "বিবরণ →")}
+    </Link>
     </div>
   );
 }

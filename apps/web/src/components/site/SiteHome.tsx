@@ -84,13 +84,13 @@ export function SiteHome({
     <>
       <div id="progress" aria-hidden="true" />
       <SiteHeader lang={lang} onLangChange={setLang} />
-      <main id="main-content">
+      <main id="main-content" tabIndex={-1}>
         <HeroSection lang={lang} />
         <Marquee />
         <AboutSection lang={lang} />
         <LabSection lang={lang} />
         <TeamSection lang={lang} />
-        <WorkSection lang={lang} />
+        <WorkSection lang={lang} onAsk={(brief) => goToContact({ type: brief, message: "" })} />
         <ServicesSection
           lang={lang}
           onStart={(briefType) =>

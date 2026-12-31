@@ -41,7 +41,7 @@ export function ProductsIndex() {
               <ProductLogo product={p} />
             </span>
             <span className="launcher-status">{t(lang, p.en.status, p.bn.status)}</span>
-            <h3>{p.name}</h3>
+            <h2>{p.name}</h2>
             <p>{t(lang, p.en.tagline, p.bn.tagline)}</p>
             <span className="card-link" style={{ color: "var(--blue)", fontWeight: 800 }}>
               {t(lang, "Learn more →", "আরও জানুন →")}
@@ -61,6 +61,16 @@ export function ProductsIndex() {
 
 export function ProductDetail({ product }: { product: Product }) {
   const { lang } = useLang();
+  const base = (process.env.NEXT_PUBLIC_SITE_URL ?? "").replace(/\/$/, "");
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: product.name,
+    description: product.en.summary,
+    url: `${base}/products/${product.slug}`,
+    ...(product.logo ? { image: `${base}${product.logo}` } : {}),
+    brand: { "@type": "Organization", name: "WHYTRL" },
+  };
   const copy = lang === "bn" ? product.bn : product.en;
   const others = products.filter((p) => p.slug !== product.slug);
   return (
@@ -76,6 +86,10 @@ export function ProductDetail({ product }: { product: Product }) {
       leadEn={product.en.summary}
       leadBn={product.bn.summary}
     >
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <div className="product-hero">
         <div className="prose">
           {copy.body.map((para, i) => (

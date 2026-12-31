@@ -25,6 +25,15 @@ export function AssistantWidget() {
   const listRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open]);
+
+  useEffect(() => {
     listRef.current?.scrollTo({ top: listRef.current.scrollHeight });
   }, [messages, open]);
 
@@ -47,7 +56,7 @@ export function AssistantWidget() {
           className="assistant-panel"
           aria-label={t(lang, "WHYTRL site assistant", "WHYTRL সাইট সহকারী")}
         >
-          <header>
+          <div className="assistant-head">
             <div>
               <strong>{t(lang, "WHYTRL Assistant", "WHYTRL সহকারী")}</strong>
               <small>
@@ -61,7 +70,7 @@ export function AssistantWidget() {
             <button type="button" aria-label={t(lang, "Close assistant", "সহকারী বন্ধ করুন")} onClick={() => setOpen(false)}>
               ✕
             </button>
-          </header>
+          </div>
           <div className="assistant-messages" ref={listRef}>
             {messages.length === 0 && (
               <p className="assistant-hello">

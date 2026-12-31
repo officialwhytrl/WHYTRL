@@ -135,6 +135,22 @@ export function CommandPalette() {
         aria-modal="true"
         aria-label={t(lang, "Command palette", "কমান্ড প্যালেট")}
         onClick={(e) => e.stopPropagation()}
+        onKeyDown={(e) => {
+          if (e.key !== "Tab") return;
+          const focusables = e.currentTarget.querySelectorAll<HTMLElement>(
+            "input, button:not([disabled])",
+          );
+          if (focusables.length === 0) return;
+          const first = focusables[0]!;
+          const last = focusables[focusables.length - 1]!;
+          if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+          } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+          }
+        }}
       >
         <input
           ref={inputRef}

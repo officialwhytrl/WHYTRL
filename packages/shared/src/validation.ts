@@ -151,3 +151,61 @@ export const searchLogSchema = z.object({
   query: z.string().trim().min(2).max(80),
   zeroResult: z.boolean().default(false),
 });
+
+// ---- Phase 4 ----
+
+export const CAREER_AREAS = [
+  "Software development",
+  "Web design / UI-UX",
+  "Research & prototyping",
+  "Marketing & community",
+  "Operations & support",
+  "Something else",
+] as const;
+
+export const PARTNER_TYPES = [
+  "Technology partner",
+  "Education / training partner",
+  "Business / client referral partner",
+  "Community partner",
+  "Something else",
+] as const;
+
+const optionalUrl = z
+  .string()
+  .trim()
+  .max(300)
+  .refine(
+    (v) => v === "" || /^https?:\/\/[^\s]+\.[^\s]+$/.test(v),
+    "Enter a full URL starting with https://",
+  )
+  .optional()
+  .or(z.literal(""));
+
+/**
+ * General career application — an introduction only. WHYTRL lists no open
+ * roles unless the careers page says so; submitting never implies a vacancy.
+ */
+export const careerApplicationSchema = z.object({
+  name: trimmed(2, 80),
+  email: z.string().trim().email().max(160),
+  area: z.enum(CAREER_AREAS),
+  message: trimmed(10, 4000),
+  portfolioUrl: optionalUrl,
+  lang: z.enum(["en", "bn"]).default("en"),
+  website: z.string().max(0, "Bot detected").optional().or(z.literal("")),
+  turnstileToken: z.string().min(1, "Human verification is required"),
+});
+export type CareerApplicationInput = z.infer<typeof careerApplicationSchema>;
+
+export const partnerApplicationSchema = z.object({
+  name: trimmed(2, 120),
+  email: z.string().trim().email().max(160),
+  area: z.enum(PARTNER_TYPES),
+  message: trimmed(10, 4000),
+  portfolioUrl: optionalUrl,
+  lang: z.enum(["en", "bn"]).default("en"),
+  website: z.string().max(0, "Bot detected").optional().or(z.literal("")),
+  turnstileToken: z.string().min(1, "Human verification is required"),
+});
+export type PartnerApplicationInput = z.infer<typeof partnerApplicationSchema>;

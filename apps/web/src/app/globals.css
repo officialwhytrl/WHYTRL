@@ -5,10 +5,10 @@
  */
 :root{
     --paper:#edf2f8; --paper2:#e0eaf4; --card:#f8fbfe; --ink:#0a2142; --ink2:#12325e;
-    --muted:#4d637e; --faint:#7c92ab; --blue:#0b6fc4; --sky:#2ea3f2; --silver:#b9c9da;
+    --muted:#4d637e; --faint:#546c86; --blue:#0b6fc4; --sky:#2ea3f2; --silver:#b9c9da;
     --line:rgba(10,47,90,.16); --line2:rgba(10,47,90,.3);
     --dark:#07182f; --dark2:#0b2547; --on-dark:#eaf3fc; --on-dark-mut:#a9c2dc;
-    --wa:#128c4b; --shadow:8px 8px 0 rgba(11,111,196,.14);
+    --wa:#0e7a3e; --shadow:8px 8px 0 rgba(11,111,196,.14);
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}

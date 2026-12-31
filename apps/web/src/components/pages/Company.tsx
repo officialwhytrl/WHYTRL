@@ -38,7 +38,7 @@ export function CompanyIndex() {
           const copy = lang === "bn" ? pillar.bn : pillar.en;
           return (
             <article key={pillar.en.h} className="info-card">
-              <h3>{copy.h}</h3>
+              <h2>{copy.h}</h2>
               <p>{copy.p}</p>
             </article>
           );
@@ -110,7 +110,7 @@ export function TeamPage() {
           return (
             <article key={m.name} className="member-card">
               <div className="member-init" aria-hidden="true">{m.init}</div>
-              <h3>{m.name}</h3>
+              <h2>{m.name}</h2>
               <p className="member-role">{copy.role}</p>
               <p>{copy.bio}</p>
               <p className="member-meta">{copy.focus}</p>
@@ -167,6 +167,9 @@ export function CareersPage() {
           <a className="btn primary" href="mailto:officialwhytrl@gmail.com?subject=Introducing%20myself%20to%20WHYTRL">
             officialwhytrl@gmail.com
           </a>
+          <Link className="btn" href="/company/careers/apply">
+            {t(lang, "General application form", "সাধারণ আবেদন ফর্ম")}
+          </Link>
           <Link className="btn" href="/company/team">
             {t(lang, "Meet the team", "টিমের সাথে পরিচিত হোন")}
           </Link>
@@ -206,7 +209,7 @@ export function NewsroomPage({ posts = [] }: { posts?: DbPostCard[] }) {
         {posts.map((post) => (
           <article key={post.slug} className="info-card">
             <p className="launcher-status">{post.dateLabel}</p>
-            <h3>{lang === "bn" && post.titleBn ? post.titleBn : post.titleEn}</h3>
+            <h2>{lang === "bn" && post.titleBn ? post.titleBn : post.titleEn}</h2>
             <p>{lang === "bn" && (post.summaryBn || post.bodyBn) ? post.summaryBn || post.bodyBn : post.summaryEn || post.bodyEn}</p>
           </article>
         ))}

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { t, type Lang } from "@/lib/i18n";
 import { useLang } from "@/lib/language";
@@ -38,6 +39,7 @@ export function SiteFooter({ lang: langProp }: { lang?: Lang } = {}) {
         { href: "/company", en: "About WHYTRL", bn: "WHYTRL সম্পর্কে" },
         { href: "/company/team", en: "Team", bn: "টিম" },
         { href: "/company/careers", en: "Careers", bn: "ক্যারিয়ার" },
+        { href: "/partners", en: "Partners", bn: "পার্টনার" },
         { href: "/company/newsroom", en: "Newsroom", bn: "নিউজরুম" },
         { href: "/insights", en: "Insights", bn: "ইনসাইটস" },
         { href: "/company/press", en: "Press & brand kit", bn: "প্রেস ও ব্র্যান্ড কিট" },
@@ -50,6 +52,7 @@ export function SiteFooter({ lang: langProp }: { lang?: Lang } = {}) {
       links: [
         { href: "/services", en: "Services", bn: "সেবা" },
         { href: "/courses", en: "Our Courses", bn: "আমাদের কোর্সসমূহ" },
+        { href: "/quote", en: "Quote estimator", bn: "কোট এস্টিমেটর" },
         { href: "/developers", en: "Developers", bn: "ডেভেলপার" },
         { href: "/security", en: "Security", bn: "নিরাপত্তা" },
         { href: "/search", en: "Search", bn: "খুঁজুন" },
@@ -93,8 +96,12 @@ export function SiteFooter({ lang: langProp }: { lang?: Lang } = {}) {
       <div className="wrap">
         <div className="foot-top foot-sitemap">
           <div className="foot-brand">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/assets/brand/whytrl-logo.jpg" alt="WHYTRL logo" />
+            <Image
+              src="/assets/brand/whytrl-logo.jpg"
+              alt="WHYTRL logo — interlocking blue and silver W"
+              width={601}
+              height={480}
+            />
             <div>
               <span className="fname">WHYTRL</span>
               <small>
@@ -113,7 +120,7 @@ export function SiteFooter({ lang: langProp }: { lang?: Lang } = {}) {
           </div>
           {cols.map((col) => (
             <nav key={col.en} aria-label={t(lang, col.en, col.bn)}>
-              <h4>{t(lang, col.en, col.bn)}</h4>
+              <h2 className="foot-title">{t(lang, col.en, col.bn)}</h2>
               <div className="foot-links">
                 {col.links.map((link) =>
                   link.external ? (

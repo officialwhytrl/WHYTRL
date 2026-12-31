@@ -38,7 +38,7 @@ export function InsightsIndex({ posts = [] }: { posts?: DbInsightCard[] }) {
         {posts.map((post) => (
           <article key={post.slug} className="info-card">
             <p className="launcher-status">{post.dateLabel}</p>
-            <h3>{lang === "bn" && post.titleBn ? post.titleBn : post.titleEn}</h3>
+            <h2>{lang === "bn" && post.titleBn ? post.titleBn : post.titleEn}</h2>
             <p>{lang === "bn" && (post.summaryBn || post.bodyBn) ? post.summaryBn || post.bodyBn : post.summaryEn || post.bodyEn}</p>
           </article>
         ))}
@@ -47,7 +47,7 @@ export function InsightsIndex({ posts = [] }: { posts?: DbInsightCard[] }) {
           return (
             <article key={a.slug} className="info-card">
               <p className="launcher-status">{a.dateLabel}</p>
-              <h3>{copy.title}</h3>
+              <h2>{copy.title}</h2>
               <p>{copy.summary}</p>
               <Link className="card-link" href={`/insights/${a.slug}`}>
                 {t(lang, "Read article →", "লেখাটি পড়ুন →")}
@@ -202,7 +202,7 @@ export function SavedPage() {
                   ? t(lang, "Course", "কোর্স")
                   : t(lang, "Product", "প্রোডাক্ট")}
               </p>
-              <h3>{item.title}</h3>
+              <h2>{item.title}</h2>
               <p>
                 <Link className="card-link" href={item.href}>
                   {t(lang, "Open →", "খুলুন →")}

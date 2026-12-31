@@ -7,6 +7,9 @@ import { rateLimit } from "@/lib/security/rate-limit";
 import { clientIp, hashIp, isSameOrigin } from "@/lib/security/request";
 import { verifyTurnstile } from "@/lib/security/turnstile";
 import { auditLog, securityEvent } from "@/lib/security/audit";
+import { after } from "next/server";
+import { enqueueWebhook, processDueDeliveries } from "@/lib/webhooks";
+import { notifyAdmins } from "@/lib/notifications";
 
 export const dynamic = "force-dynamic";
 
@@ -53,6 +56,9 @@ export async function POST(req: Request) {
         select: { id: true, reference: true },
       });
       await auditLog({ actorId: user?.id ?? null, action: "ticket.created", target: ticket.id, metadata: { category: input.category }, req });
+      await notifyAdmins("ticket.created", { id: ticket.id, label: ticket.reference });
+      await enqueueWebhook("ticket.created", { id: ticket.id, reference: ticket.reference, category: input.category, lang: input.lang });
+      after(() => processDueDeliveries(10).catch(() => {}));
       return Response.json({ ok: true, reference: ticket.reference }, { status: 201 });
     } catch (err) {
       if (attempt === 4) throw err; // reference collision: retry with a new code

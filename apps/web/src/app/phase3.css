@@ -246,3 +246,9 @@
     text-align: left;
   }
 }
+
+/* ===== Design audit fixes ===== */
+.p3-form-grid{grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))}
+.p3-field input,.p3-field select,.p3-field textarea,.p3-search input{margin-bottom:0}
+.p3-field label,.p3-search label{margin-bottom:0}
+.p3-explorer-pre{max-width:100%}

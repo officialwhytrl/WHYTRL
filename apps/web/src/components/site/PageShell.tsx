@@ -18,6 +18,7 @@ export interface Crumb {
 export function Breadcrumbs({ trail }: { trail: Crumb[] }) {
   const { lang } = useLang();
   const items = [{ href: "/", en: "Home", bn: "হোম" }, ...trail];
+  const base = (process.env.NEXT_PUBLIC_SITE_URL ?? "").replace(/\/$/, "");
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -25,7 +26,7 @@ export function Breadcrumbs({ trail }: { trail: Crumb[] }) {
       "@type": "ListItem",
       position: i + 1,
       name: item.en,
-      ...(item.href ? { item: item.href } : {}),
+      ...(item.href ? { item: `${base}${item.href}` } : {}),
     })),
   };
   return (
@@ -79,7 +80,7 @@ export function PageShell({
   return (
     <>
       <SiteHeader />
-      <main id="main-content" className="page-main">
+      <main id="main-content" className="page-main" tabIndex={-1}>
         <div className="wrap">
           <Breadcrumbs trail={trail} />
           <div className="page-hero">

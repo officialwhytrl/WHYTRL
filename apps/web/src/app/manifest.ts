@@ -1,10 +1,9 @@
 import type { MetadataRoute } from "next";
 
 /**
- * PWA manifest. Icons reference the existing WHYTRL logo files as-is.
- * NOTE: the current logo file is 601x480 (not square) — replace with
- * square 192x192 and 512x512 PNG icons when brand assets are ready for
- * full installability on every platform.
+ * PWA manifest. Square icons are the original WHYTRL logo padded
+ * (centred, uncropped, unstretched) on its own white background colour,
+ * generated from public/assets/brand/whytrl-logo.jpg.
  */
 export default function manifest(): MetadataRoute.Manifest {
   return {
@@ -19,16 +18,22 @@ export default function manifest(): MetadataRoute.Manifest {
     lang: "en",
     icons: [
       {
-        src: "/assets/brand/whytrl-logo.jpg",
-        sizes: "601x480",
-        type: "image/jpeg",
+        src: "/assets/brand/whytrl-icon-192.png",
+        sizes: "192x192",
+        type: "image/png",
         purpose: "any",
       },
       {
-        src: "/favicon.jpg",
-        sizes: "601x480",
-        type: "image/jpeg",
+        src: "/assets/brand/whytrl-icon-512.png",
+        sizes: "512x512",
+        type: "image/png",
         purpose: "any",
+      },
+      {
+        src: "/assets/brand/whytrl-icon-maskable-512.png",
+        sizes: "512x512",
+        type: "image/png",
+        purpose: "maskable",
       },
     ],
   };

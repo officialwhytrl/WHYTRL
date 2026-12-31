@@ -4,6 +4,7 @@ import { authSecret } from "@/lib/env";
 import { rateLimit } from "@/lib/security/rate-limit";
 import { clientIp, hashIp, isSameOrigin } from "@/lib/security/request";
 import { securityEvent } from "@/lib/security/audit";
+import { notifyAdmins } from "@/lib/notifications";
 
 export const dynamic = "force-dynamic";
 
@@ -40,7 +41,7 @@ export async function POST(req: Request) {
   if (!db) {
     return Response.json({ error: "Feedback storage is not configured yet." }, { status: 503 });
   }
-  await db.pageFeedback.create({
+  const feedback = await db.pageFeedback.create({
     data: {
       path: parsed.data.path,
       helpful: parsed.data.helpful,
@@ -49,5 +50,6 @@ export async function POST(req: Request) {
       ipHash: hashIp(ip, authSecret()),
     },
   });
+  await notifyAdmins("feedback.created", { id: feedback.id, label: parsed.data.path });
   return Response.json({ ok: true }, { status: 201 });
 }

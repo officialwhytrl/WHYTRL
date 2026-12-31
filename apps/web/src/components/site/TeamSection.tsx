@@ -33,23 +33,22 @@ export function TeamSection({ lang }: { lang: Lang }) {
         </div>
 
         <div className="team-grid">
-          <div className="roster" role="tablist" aria-label="Team members">
+          <div className="roster" role="group" aria-label="Team members">
             {members.map((m, i) => (
               <button
                 key={m.name}
                 type="button"
-                role="tab"
-                aria-selected={i === current}
+                aria-pressed={i === current}
                 className={`member-btn${i === current ? " on" : ""}`}
                 onClick={() => setCurrent(i)}
               >
                 <span className="idx">0{i + 1}</span>
-                <span className="avatar">{m.init}</span>
+                <span className="avatar" aria-hidden="true">{m.init}</span>
                 <span>
                   <b>{m.name}</b>
                   <small>{m[lang].short}</small>
                 </span>
-                <span className="arr">→</span>
+                <span className="arr" aria-hidden="true">→</span>
               </button>
             ))}
             <p className="team-note">

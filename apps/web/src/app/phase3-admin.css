@@ -61,3 +61,10 @@
 .p3a-chart-data summary{cursor:pointer;font-weight:700;color:var(--muted);
   min-height:44px;display:flex;align-items:center}
 .p3a-chart-data .admin-table{font-size:.85rem}
+
+/* ===== Design audit fixes ===== */
+.p3a-field input,.p3a-field select,.p3a-field textarea{margin-bottom:0}
+.p3a-field label{margin-bottom:0}
+.p3a-charts{grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))}
+.p3a-chart-data{overflow-x:auto}
+.p3a-message,.p3a-message-cell{overflow-wrap:anywhere}

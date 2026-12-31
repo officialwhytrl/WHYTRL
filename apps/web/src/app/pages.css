@@ -301,3 +301,147 @@ html[data-theme="dark"][data-contrast="high"]{--muted:#e6f1fd;--faint:#cfe5f8;--
   .page-main{padding:0}
   a{color:#000;text-decoration:underline}
 }
+
+/* ===== Design audit fixes (2026-12-31) =====
+   Dark-mode token traps, header crowding, tap targets, focus rings,
+   বাংলা line-height, widget stacking. Identity unchanged. */
+
+/* -- surfaces that used --ink as a dark fill break in dark mode
+      (--ink becomes near-white there, white text on it = ~1.1:1) -- */
+.eco-bar{background:var(--dark);color:var(--on-dark)}
+.member-btn.on,.filters button.on{background:var(--dark);color:var(--on-dark);border-color:var(--dark)}
+.member-btn.on small{color:var(--on-dark-mut)}
+.svc.open .plus,.faq.open .plus{background:var(--dark);color:var(--on-dark)}
+.m-step::after{background:var(--dark);color:var(--on-dark)}
+.c-ico{background:var(--dark);color:var(--on-dark)}
+.role-pill.super{background:var(--dark);color:var(--on-dark);border:1px solid rgba(160,205,250,.45)}
+.avatar{background:linear-gradient(140deg,var(--blue),#084e87);color:#fff}
+::selection{background:var(--blue);color:#fff}
+/* hard-coded light fills that stranded light dark-mode text */
+.tags span{background:var(--paper2);color:var(--ink2)}
+.svc-head:hover{background:var(--paper2)}
+.status.product{background:var(--paper2)}
+.principle .p-no{background:var(--paper2)}
+/* dark-mode filled buttons: white on --blue/--wa fails (<3.1:1) */
+html[data-theme="dark"] .btn.blue{background:var(--sky);border-color:var(--sky);color:#06233f}
+html[data-theme="dark"] .btn.wa{background:#1faa59;border-color:#1faa59;color:#04240f}
+html[data-theme="dark"] .wa-float{color:#04240f}
+html[data-theme="dark"] .assistant-fab,html[data-theme="dark"] .assistant-msg.user,
+html[data-theme="dark"] .assistant-form button{background:var(--sky);color:#06233f}
+html[data-theme="dark"] .form-error{color:#f2a9a9}
+html[data-theme="dark"] .auth-error{background:#3a1414;border-color:#7a2e2e;color:#f6c9c9}
+html[data-theme="dark"] .auth-setup{background:#38300f;border-color:#8a7422;color:#f2dfa0}
+html[data-theme="dark"] .form-status.ok{background:#0f2f1d;border-color:#2e7a4a;color:#b9e8cb}
+html[data-theme="dark"] .form-status.err{background:#3a1414;border-color:#7a2e2e;color:#f6c9c9}
+.r-step .r-no{color:rgba(143,210,255,.62)}
+.saved-btn.on{color:#b45309}
+html[data-theme="dark"] .saved-btn.on{color:#fbbf24}
+.course-card-wrap .saved-btn.on{color:#fbbf24}
+h1 .line2 .bn-word{color:var(--blue)}
+
+/* -- header crowding: brand+MegaNav+6 actions overflowed 1241-1500,
+      and brand+palette+search+theme+lang+burger overflowed <=640 -- */
+nav.links{gap:10px}
+nav.mega-nav{margin-left:8px}
+@media (max-width:1500px){
+  .palette-btn{display:none}
+  .brand .bsub{display:none}
+}
+@media (max-width:1360px){
+  .header-actions .nav-cta.blue{display:none}
+}
+@media (max-width:640px){
+  .brand>span{display:none} /* logo plate only; aria-label keeps the name */
+  .header-actions{gap:6px}
+  .nav{gap:8px}
+}
+@media (max-width:430px){
+  .icon-btn{width:44px;flex-basis:44px} /* was 40px wide: <44 tap target */
+}
+@media (max-width:380px){
+  .burger{flex-basis:44px;width:44px;height:44px} /* was 40x40 */
+  .header-actions{gap:4px}
+}
+@media (max-width:340px){
+  .header-actions .icon-btn[aria-pressed]{display:none} /* theme toggle yields */
+}
+
+/* -- focus visibility (search/palette inputs had outline:none, no ring) -- */
+.search-box:focus-within,.search-page-box:focus-within{
+  outline:3px solid var(--sky);outline-offset:2px;border-color:var(--blue)}
+.palette input:focus-visible{outline:3px solid var(--sky);outline-offset:-3px}
+main:focus{outline:none}
+.mega-link{min-height:44px}
+
+/* -- tap targets >=44px -- */
+.foot-links a{display:flex;align-items:center;min-height:44px;padding:6px 0}
+.breadcrumbs a{display:inline-flex;align-items:center;min-height:44px;padding:6px 4px}
+.breadcrumbs li{display:inline-flex;align-items:center}
+.info-card .card-link{display:inline-flex;align-items:center;min-height:44px;padding:8px 0}
+.assistant-suggestions button{min-height:44px;padding:10px 14px}
+.sitemap-list a{display:inline-flex;align-items:center;min-height:44px}
+.admin-select{min-height:44px}
+.foot-contact a{display:inline-flex;align-items:center;min-height:44px}
+.foot-bottom a{min-height:44px;display:inline-flex;align-items:center}
+
+/* -- global input margin/width leaking into widget & inline forms -- */
+.search-box input,.search-page-box input,.palette input,.assistant-form input,
+.newsletter-row input,.page-feedback-form input,.course-search input{margin-bottom:0}
+input[type="checkbox"],input[type="radio"]{width:20px;height:20px;margin:0;flex:0 0 auto;accent-color:var(--blue)}
+.a11y-check input{width:20px;height:20px}
+
+/* -- assistant panel head must not inherit sticky site-header styles -- */
+.assistant-panel .assistant-head{position:static;display:flex;justify-content:space-between;
+  gap:10px;padding:14px 16px;border-bottom:1px solid var(--line);
+  background:transparent;backdrop-filter:none}
+.assistant-panel .assistant-head small{display:block;color:var(--muted);font-size:.75rem;margin-top:2px}
+.assistant-panel .assistant-head button{background:none;border:0;color:var(--ink);
+  font-size:1rem;cursor:pointer;min-width:44px;min-height:44px}
+
+/* -- widget stacking: cookie/install reserve the WhatsApp column,
+      sit below the assistant, palette stays on top -- */
+.cookie-notice{z-index:185}
+.install-prompt{z-index:184}
+@media (max-width:900px){
+  .cookie-notice{right:96px}
+  .install-prompt{max-width:calc(100vw - 128px)}
+}
+@media (max-width:560px){
+  .cookie-notice{flex-direction:column;align-items:stretch}
+  .assistant{right:12px}
+  .wa-float{right:12px}
+}
+
+/* -- footer sitemap: brand column crushed in 2-col layout -- */
+@media (max-width:640px){
+  .foot-top.foot-sitemap .foot-brand{grid-column:1/-1}
+  .foot-brand img{width:72px;height:56px}
+}
+.foot-title{margin:0 0 14px;font-family:"IBM Plex Mono","Hind Siliguri",monospace;
+  font-size:.95rem;letter-spacing:.04em;text-transform:uppercase;color:var(--sky)}
+
+/* -- card headings promoted h3->h2 keep the same look -- */
+.info-card h2,.launcher-card h2,.member-card h2{margin:0 0 10px;font-size:1.18rem;line-height:1.35}
+.launcher-card h2{margin:4px 0 0;font-size:1.3rem}
+.member-card h2{margin:0 0 4px;font-size:1.2rem}
+
+/* -- grids must not force horizontal scroll on narrow phones -- */
+.launcher{grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))}
+.card-grid{grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}
+.people-grid{grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr))}
+.newsletter-row input,.page-feedback-form input{min-width:min(220px,100%)}
+img,svg,video{max-width:100%}
+.prose,.page-section>p{overflow-wrap:break-word}
+.admin-table td,.admin-table th{overflow-wrap:anywhere}
+
+/* -- বাংলা: taller line-height, no letter-spacing on conjuncts -- */
+html[lang="bn"] body{line-height:1.68}
+html[lang="bn"] h1{line-height:1.14}
+html[lang="bn"] h2.title{line-height:1.24}
+html[lang="bn"] .page-title{line-height:1.2}
+html[lang="bn"] .page-section>h2,html[lang="bn"] .cta-band h2{line-height:1.28}
+html[lang="bn"] .entry,html[lang="bn"] .page-kicker,html[lang="bn"] .mobile-group-title,
+html[lang="bn"] .foot-title,html[lang="bn"] footer h4,html[lang="bn"] .stat small,
+html[lang="bn"] .tag,html[lang="bn"] .search-kind{letter-spacing:.02em;text-transform:none}
+html[lang="bn"] .mega-btn,html[lang="bn"] .mega-plain{font-size:.95rem}
+html[data-theme="dark"] .sec.tint{background:linear-gradient(180deg,var(--paper),#0c1e38 55%,var(--paper))}

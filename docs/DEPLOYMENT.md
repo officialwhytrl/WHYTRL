@@ -169,6 +169,7 @@ Git, in this document, or in chat messages.
 | `TURNSTILE_SECRET_KEY` | Yes | Cloudflare dashboard → Turnstile → your widget → **Secret Key**. Server-side only — never expose it in the browser. | `<turnstile-secret-key>` |
 | `ADMIN_EMAILS` | Yes (to bootstrap the first admin) | You decide this: a comma-separated allowlist of email addresses. Anyone signing in with one of these emails is promoted to `SUPER_ADMIN` on first sign-in. | `<admin1@example.com>,<admin2@example.com>` |
 | `NEXT_PUBLIC_SITE_URL` | Yes | The public URL of the site, used for canonical links/metadata. Locally `http://localhost:3000`; in production your real domain, with no trailing slash. | `https://<your-domain>` |
+| `CRON_SECRET` | Yes, for webhook retries | Generate it yourself: `openssl rand -hex 32`. Your scheduler sends it as `Authorization: Bearer <CRON_SECRET>` to `/api/cron/webhooks` (e.g. every minute). If unset, the cron endpoint fails closed (503) and webhook retries only run via the admin "process now" button. | `<64-char-hex-string>` |
 
 Notes:
 

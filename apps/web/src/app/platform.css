@@ -78,3 +78,14 @@ form.brief .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   .admin-side{position:static;height:auto}
   .admin-nav{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
 }
+
+/* ===== Design audit fixes ===== */
+.admin-nav a{display:flex;align-items:center;min-height:44px}
+.admin-side .brand .bname{color:#fff}
+.admin-user{overflow-wrap:anywhere}
+.admin-cards{grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr))}
+@media (max-width:560px){
+  .auth-card{padding:28px 20px}
+  .admin-main{padding:24px 14px}
+  .admin-panel{padding:4px 12px 16px}
+}

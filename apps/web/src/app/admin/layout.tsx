@@ -1,8 +1,11 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { headers } from "next/headers";
+import { redirect } from "next/navigation";
 import { signOut } from "@/lib/auth";
-import { requireRolePage } from "@/lib/authz";
+import { adminStepUpSatisfied, requireRolePage } from "@/lib/authz";
+import { NotificationBell } from "@/components/admin/Phase4Admin";
 
 export const metadata: Metadata = {
   title: "Admin — WHYTRL",
@@ -23,6 +26,9 @@ const NAV = [
   { href: "/admin/content", label: "Content (CMS)" },
   { href: "/admin/tickets", label: "Support Tickets" },
   { href: "/admin/bookings", label: "Bookings" },
+  { href: "/admin/applications", label: "Applications" },
+  { href: "/admin/api-keys", label: "API Keys" },
+  { href: "/admin/webhooks", label: "Webhooks" },
   { href: "/admin/settings", label: "Settings" },
 ] as const;
 
@@ -37,6 +43,13 @@ export default async function AdminLayout({
   children: ReactNode;
 }) {
   const user = await requireRolePage("ADMIN", "/admin");
+
+  // TOTP step-up: admins with two-factor enabled verify once per session.
+  // /admin/verify itself is exempt (middleware passes the pathname).
+  const pathname = (await headers()).get("x-whytrl-pathname") ?? "/admin";
+  if (pathname !== "/admin/verify" && !(await adminStepUpSatisfied(user.id))) {
+    redirect(`/admin/verify?next=${encodeURIComponent(pathname)}`);
+  }
 
   return (
     <div className="admin-shell">
@@ -82,7 +95,12 @@ export default async function AdminLayout({
         </div>
       </aside>
 
-      <main className="admin-main">{children}</main>
+      <main className="admin-main">
+        <div className="p4-admin-topbar">
+          <NotificationBell />
+        </div>
+        {children}
+      </main>
     </div>
   );
 }

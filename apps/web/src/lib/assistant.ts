@@ -1,7 +1,7 @@
 import { faqs } from "@/data/faqs";
 import { products } from "@/data/products";
 import { services } from "@/data/services";
-import { courses } from "@/data/courses";
+import { courseSlug, courses } from "@/data/courses";
 import type { Lang } from "./i18n";
 
 /**
@@ -122,6 +122,9 @@ export function answerQuestion(question: string, lang: Lang): AssistantAnswer {
           ? "আমাদের তালিকায় ১৪৬টি কোর্স বিষয় আছে — প্রোগ্রামিং ভাষা থেকে ডিজাইন পর্যন্ত। কোর্স পেজে খুঁজে দেখুন, পছন্দেরটা সেভও করে রাখতে পারবেন।"
           : "Our catalogue lists 146 course subjects, from programming languages to design. Search the courses page — you can also bookmark subjects to your saved list.",
       links: [
+        ...(course
+          ? [{ href: `/courses/${courseSlug(course.name)}`, label: `${course.name} ${bn ? "কোর্স" : "course"}` }]
+          : []),
         { href: "/courses", label: bn ? "কোর্সসমূহ" : "Courses" },
         { href: "/saved", label: bn ? "সেভ করা" : "Saved" },
       ],
@@ -141,6 +144,64 @@ export function answerQuestion(question: string, lang: Lang): AssistantAnswer {
         { href: "/services", label: bn ? "সব সেবা" : "All services" },
         ...CONTACT_LINKS(lang),
       ],
+      matched: true,
+    };
+  }
+
+  // Quote / cost
+  if (/(quote|estimate|cost|price|খরচ|দাম|কোট)/.test(q)) {
+    return {
+      text: bn
+        ? "আমরা সাইটে দাম প্রকাশ করি না — কোট এস্টিমেটরে কাজের পরিধি বেছে নিলে সৎ পরিশ্রমের ধারণা (দিন/সপ্তাহ) পাবেন, আর চূড়ান্ত কোট আলোচনার পর লিখিতভাবে ঠিক হবে।"
+        : "We do not publish prices on the site — the quote estimator shows an honest effort range (days/weeks) for your scope, and the final quote is agreed in writing after discussion.",
+      links: [
+        { href: "/quote", label: bn ? "কোট এস্টিমেটর" : "Quote estimator" },
+        ...CONTACT_LINKS(lang),
+      ],
+      matched: true,
+    };
+  }
+
+  // Partners / careers / API keys / 2FA
+  if (/(partner|পার্টনার)/.test(q)) {
+    return {
+      text: bn
+        ? "WHYTRL পার্টনারদের সাথে বাড়ে — যেমন URDHO, আমাদের পার্টনার টিম। পার্টনার পেজে আবেদন করে কথোপকথন শুরু করুন।"
+        : "WHYTRL grows with partners — like URDHO, our partner team. Start the conversation with the partner application.",
+      links: [{ href: "/partners", label: bn ? "পার্টনার" : "Partners" }],
+      matched: true,
+    };
+  }
+  if (/(career|job|join|apply|ক্যারিয়ার|চাকরি|যোগ দ)/.test(q)) {
+    return {
+      text: bn
+        ? "এই মুহূর্তে কোনো খোলা পদ তালিকাভুক্ত নেই। সাধারণ আবেদন ফর্মে নিজের পরিচয় দিতে পারেন — প্রতিটি পরিচয় আমরা পড়ি।"
+        : "There are no open roles listed right now. You can introduce yourself with the general application form — we read every introduction.",
+      links: [
+        { href: "/company/careers", label: bn ? "ক্যারিয়ার" : "Careers" },
+        { href: "/company/careers/apply", label: bn ? "সাধারণ আবেদন" : "General application" },
+      ],
+      matched: true,
+    };
+  }
+  if (/(api key|\bapi\b|developer|ডেভেলপার)/.test(q)) {
+    return {
+      text: bn
+        ? "পাবলিক API v1 key ছাড়াই চলে (মিনিটে ১২০ request)। সাইন-ইন করে scoped API key তৈরি করলে মিনিটে ৬০০ request পাবেন।"
+        : "The public API v1 works without a key (120 requests/minute). Sign in and create a scoped API key for 600 requests/minute.",
+      links: [
+        { href: "/developers", label: bn ? "ডেভেলপার" : "Developers" },
+        { href: "/account/api-keys", label: "API keys" },
+      ],
+      matched: true,
+    };
+  }
+  if (/(two.factor|2fa|totp|authenticator|টু-ফ্যাক্টর)/.test(q)) {
+    return {
+      text: bn
+        ? "অ্যাকাউন্ট নিরাপত্তা পেজে authenticator app দিয়ে টু-ফ্যাক্টর চালু করতে পারবেন; অ্যাডমিনদের প্রতি সেশনে একবার কোড লাগবে।"
+        : "You can enable two-factor authentication with an authenticator app on the account security page; admins verify once per session.",
+      links: [{ href: "/account/security", label: bn ? "অ্যাকাউন্ট নিরাপত্তা" : "Account security" }],
       matched: true,
     };
   }

@@ -1203,3 +1203,46 @@ export const courseIcons: Record<string, string> = {
   "megaphone": "<path d=\"M3 11v3l4 1 2 6h2l-1.8-5.6L21 18V5L7 10H3z\"/><path d=\"M7 10v5\"/>",
   "clapper": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M7.5 4v16M16.5 4v16M3 9h4.5M3 15h4.5M16.5 9H21M16.5 15H21\"/>"
 };
+
+/**
+ * URL slug for a course detail page (/courses/<slug>). Deterministic and
+ * unique across all 146 subjects (asserted in tests/phase4.test.ts).
+ * Symbols are spelled out so C, C++ and C# never collide.
+ */
+const COURSE_SLUG_OVERRIDES: Record<string, string> = {
+  "C++": "c-plus-plus",
+  "C#": "c-sharp",
+  "F#": "f-sharp",
+  "Bash/Shell": "bash-shell",
+  "UI/UX Design": "ui-ux-design",
+  "Software Testing & QA": "software-testing-and-qa",
+};
+
+export function courseSlug(name: string): string {
+  const override = COURSE_SLUG_OVERRIDES[name];
+  if (override) return override;
+  return name
+    .toLowerCase()
+    .replace(/\+\+/g, "-plus-plus")
+    .replace(/#/g, "-sharp")
+    .replace(/&/g, " and ")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+export function courseBySlug(slug: string): Course | undefined {
+  return courses.find((c) => courseSlug(c.name) === slug);
+}
+
+/** Same-category neighbours, rotated so every course gets a stable set. */
+export function relatedCourses(course: Course, count = 8): Course[] {
+  const peers = courses.filter(
+    (c) => c.category === course.category && c.name !== course.name,
+  );
+  if (peers.length <= count) return peers;
+  // Match by name: the course may arrive as a serialized copy (server ->
+  // client component props), so reference identity cannot be relied on.
+  const ownIndex = courses.findIndex((c) => c.name === course.name);
+  const start = (ownIndex < 0 ? 0 : ownIndex) % peers.length;
+  return Array.from({ length: count }, (_, i) => peers[(start + i) % peers.length]!);
+}

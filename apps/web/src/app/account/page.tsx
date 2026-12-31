@@ -83,10 +83,10 @@ export default async function AccountPage() {
             <>
               <div className="card-grid">
                 <article className="info-card">
-                  <h3>Profile</h3>
+                  <h2>Profile</h2>
                   {user.image && (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img src={user.image} alt="" width={64} height={64} className="account-avatar" />
+                    <img src={user.image} alt={`${user.name ?? "WHYTRL user"} profile photo`} width={64} height={64} className="account-avatar" />
                   )}
                   <p>
                     <b>{user.name ?? "WHYTRL user"}</b>
@@ -108,7 +108,7 @@ export default async function AccountPage() {
                   </form>
                 </article>
                 <article className="info-card">
-                  <h3>Quick links</h3>
+                  <h2>Quick links</h2>
                   <ul className="sitemap-list">
                     <li><Link href="/saved">Saved courses & products</Link></li>
                     <li><Link href="/courses">Our Courses</Link></li>
@@ -118,6 +118,8 @@ export default async function AccountPage() {
                     <li><Link href="/book">Book a consultation</Link></li>
                     <li><Link href="/account/privacy">Privacy center</Link></li>
                     <li><Link href="/account/sessions">Sessions</Link></li>
+                    <li><Link href="/account/api-keys">Developer API keys</Link></li>
+                    <li><Link href="/account/security">Account security (2FA)</Link></li>
                     {hasRole(user.role, "ADMIN") && (
                       <li><Link href="/admin">Admin panel</Link></li>
                     )}

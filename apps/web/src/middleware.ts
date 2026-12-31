@@ -26,7 +26,11 @@ export function middleware(req: NextRequest) {
     );
     return NextResponse.redirect(loginUrl);
   }
-  return NextResponse.next();
+  // Lets the admin layout know the path (e.g. to exempt /admin/verify
+  // from the TOTP step-up redirect).
+  const headers = new Headers(req.headers);
+  headers.set("x-whytrl-pathname", req.nextUrl.pathname);
+  return NextResponse.next({ request: { headers } });
 }
 
 export const config = {
