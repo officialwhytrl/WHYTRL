@@ -245,8 +245,30 @@ function CourseResources({
   const closeViewer = () => {
     setViewing(null);
     // Return focus to the button that opened the viewer.
-    window.requestAnimationFrame(() => triggerRef.current?.focus());
+    window.requestAnimationFrame(() => triggerRef.current?.focus({ preventScroll: true }));
   };
+
+  // Full-screen viewer: lock page scroll, Esc closes, and the phone/browser
+  // Back button closes the PDF instead of leaving the course page.
+  useEffect(() => {
+    if (!viewing) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.history.pushState({ whytrlPdfViewer: true }, "");
+    const onPop = () => setViewing(null);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") closeViewer();
+    };
+    window.addEventListener("popstate", onPop);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("popstate", onPop);
+      window.removeEventListener("keydown", onKey);
+      if (window.history.state?.whytrlPdfViewer) window.history.back();
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [viewing]);
   const outline: CourseResource = {
     title: t(
       lang,
@@ -370,10 +392,18 @@ function CourseResources({
           style={{ scrollMarginTop: 96 }}
           className="p4-pdf-viewer"
           role="dialog"
-          aria-modal="false"
+          aria-modal="true"
           aria-label={viewing.title}
         >
           <div className="p4-pdf-bar">
+            <button
+              type="button"
+              className="btn small primary p4-pdf-back"
+              onClick={closeViewer}
+              aria-label={t(lang, "Back to resources", "রিসোর্সে ফিরে যান")}
+            >
+              ← {t(lang, "Back", "ফিরে যান")}
+            </button>
             <strong>{viewing.title}</strong>
             <span className="p4-pdf-bar-actions">
               <a

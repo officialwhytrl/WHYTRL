@@ -360,3 +360,12 @@ html[data-theme="dark"] .p4-pill.active{color:#86efac;border-color:#86efac}
 @media (prefers-reduced-motion:reduce){
   .p4-related-card:hover{transform:none}
 }
+
+/* PDF viewer: full-screen overlay so the Back button is always visible */
+.p4-pdf-viewer{position:fixed;inset:0;z-index:1200;margin:0;border:0;border-radius:0;background:var(--bg,#0b1526);display:flex;flex-direction:column}
+.p4-pdf-bar{position:sticky;top:0;z-index:2;background:var(--card,#101f38);border-bottom:1px solid var(--line2,rgba(120,150,190,.35));padding-top:max(12px,env(safe-area-inset-top))}
+.p4-pdf-bar strong{flex:1 1 160px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.p4-pdf-back{flex:0 0 auto;font-weight:800}
+.p4-pdf-frame{flex:1 1 auto;height:auto;min-height:0}
+.p4-pdf-viewer .p4-muted{flex:0 0 auto}
+@media (max-width:640px){.p4-pdf-frame{height:auto}.p4-pdf-bar strong{display:none}}
