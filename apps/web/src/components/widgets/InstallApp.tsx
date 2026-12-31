@@ -11,6 +11,7 @@ import {
 import { createPortal } from "react-dom";
 import { t } from "@/lib/i18n";
 import { useLang } from "@/lib/language";
+import { lockBodyScroll } from "./ScrollReveal";
 
 /**
  * Shared PWA install state — ONE beforeinstallprompt listener for the
@@ -220,17 +221,34 @@ export function InstallAppButton({
 
   const closeHelp = useCallback(() => {
     setHelpOpen(false);
-    triggerRef.current?.focus();
+    // Return focus to the trigger; if it is no longer visible (the
+    // mobile menu closed behind the modal), fall back to the burger
+    // button, then the brand link, so focus is never lost to <body>.
+    const trigger = triggerRef.current;
+    const visible = (el: HTMLElement | null | undefined) =>
+      Boolean(el && document.contains(el) && el.getClientRects().length > 0);
+    if (visible(trigger)) {
+      trigger?.focus({ preventScroll: true });
+    } else {
+      const fallback =
+        document.querySelector<HTMLElement>(".burger") ??
+        document.querySelector<HTMLElement>(".brand");
+      if (visible(fallback)) fallback?.focus({ preventScroll: true });
+    }
   }, []);
 
   useEffect(() => {
     if (!helpOpen) return;
+    const unlock = lockBodyScroll();
     closeRef.current?.focus();
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") closeHelp();
     };
     document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      unlock();
+    };
   }, [helpOpen, closeHelp]);
 
   const className = `install-btn install-btn-${variant}`;
@@ -280,6 +298,22 @@ export function InstallAppButton({
               role="dialog"
               aria-modal="true"
               aria-labelledby={titleId}
+              onKeyDown={(e) => {
+                if (e.key !== "Tab") return;
+                const focusables = e.currentTarget.querySelectorAll<HTMLElement>(
+                  "button:not([disabled]), a[href]",
+                );
+                if (focusables.length === 0) return;
+                const first = focusables[0]!;
+                const last = focusables[focusables.length - 1]!;
+                if (e.shiftKey && document.activeElement === first) {
+                  e.preventDefault();
+                  last.focus();
+                } else if (!e.shiftKey && document.activeElement === last) {
+                  e.preventDefault();
+                  first.focus();
+                }
+              }}
             >
               <button
                 type="button"

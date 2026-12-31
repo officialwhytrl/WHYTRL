@@ -7,6 +7,7 @@ import { useLang } from "@/lib/language";
 import { products } from "@/data/products";
 import { NewsletterForm } from "@/components/widgets/NewsletterForm";
 import { InstallAppButton } from "@/components/widgets/InstallApp";
+import { prefersReducedMotion } from "@/components/widgets/ScrollReveal";
 
 interface FootCol {
   en: string;
@@ -146,7 +147,23 @@ export function SiteFooter({ lang: langProp }: { lang?: Lang } = {}) {
           <span>
             {t(lang, "This site is available in English and Bangla.", "এই সাইট ইংরেজি ও বাংলায় পাওয়া যায়।")}
           </span>
-          <a href="#main-content">{t(lang, "Back to top ↑", "উপরে ফিরুন ↑")}</a>
+          <a
+            href="#main-content"
+            onClick={(e) => {
+              // Real top of the page (the announcement/header above
+              // #main-content included), not just the main landmark.
+              e.preventDefault();
+              window.scrollTo({
+                top: 0,
+                behavior: prefersReducedMotion() ? "auto" : "smooth",
+              });
+              document
+                .querySelector<HTMLElement>(".brand")
+                ?.focus({ preventScroll: true });
+            }}
+          >
+            {t(lang, "Back to top ↑", "উপরে ফিরুন ↑")}
+          </a>
         </div>
       </div>
     </footer>

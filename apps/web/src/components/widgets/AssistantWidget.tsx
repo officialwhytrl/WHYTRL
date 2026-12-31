@@ -1,10 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { t } from "@/lib/i18n";
 import { useLang } from "@/lib/language";
 import { answerQuestion, SUGGESTED_QUESTIONS, type AssistantAnswer } from "@/lib/assistant";
+import { lockBodyScroll } from "./ScrollReveal";
 
 interface Message {
   from: "user" | "assistant";
@@ -23,15 +24,30 @@ export function AssistantWidget() {
   const [input, setInput] = useState("");
   const [messages, setMessages] = useState<Message[]>([]);
   const listRef = useRef<HTMLDivElement>(null);
+  const fabRef = useRef<HTMLButtonElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  // Close and return focus to the floating button that opened the
+  // panel. Navigation links pass restoreFocus=false so the new page
+  // takes focus instead.
+  const closePanel = useCallback((restoreFocus = true) => {
+    setOpen(false);
+    if (restoreFocus) fabRef.current?.focus({ preventScroll: true });
+  }, []);
 
   useEffect(() => {
     if (!open) return;
+    const unlock = lockBodyScroll();
+    inputRef.current?.focus({ preventScroll: true });
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
+      if (e.key === "Escape") closePanel();
     };
     document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
-  }, [open]);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      unlock();
+    };
+  }, [open, closePanel]);
 
   useEffect(() => {
     listRef.current?.scrollTo({ top: listRef.current.scrollHeight });
@@ -54,6 +70,8 @@ export function AssistantWidget() {
       {open && (
         <section
           className="assistant-panel"
+          id="assistant-panel"
+          role="dialog"
           aria-label={t(lang, "WHYTRL site assistant", "WHYTRL সাইট সহকারী")}
         >
           <div className="assistant-head">
@@ -67,7 +85,7 @@ export function AssistantWidget() {
                 )}
               </small>
             </div>
-            <button type="button" aria-label={t(lang, "Close assistant", "সহকারী বন্ধ করুন")} onClick={() => setOpen(false)}>
+            <button type="button" aria-label={t(lang, "Close assistant", "সহকারী বন্ধ করুন")} onClick={() => closePanel()}>
               ✕
             </button>
           </div>
@@ -92,7 +110,7 @@ export function AssistantWidget() {
                           {l.label} ↗
                         </a>
                       ) : (
-                        <Link key={l.href + l.label} href={l.href} onClick={() => setOpen(false)}>
+                        <Link key={l.href + l.label} href={l.href} onClick={() => closePanel(false)}>
                           {l.label} →
                         </Link>
                       ),
@@ -117,6 +135,7 @@ export function AssistantWidget() {
             }}
           >
             <input
+              ref={inputRef}
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder={t(lang, "Ask about WHYTRL…", "WHYTRL নিয়ে জিজ্ঞেস করুন…")}
@@ -128,10 +147,17 @@ export function AssistantWidget() {
       )}
       <button
         type="button"
+        ref={fabRef}
         className="assistant-fab"
         aria-expanded={open}
-        aria-label={t(lang, "Open WHYTRL assistant", "WHYTRL সহকারী খুলুন")}
-        onClick={() => setOpen((o) => !o)}
+        aria-controls="assistant-panel"
+        aria-haspopup="dialog"
+        aria-label={
+          open
+            ? t(lang, "Close WHYTRL assistant", "WHYTRL সহকারী বন্ধ করুন")
+            : t(lang, "Open WHYTRL assistant", "WHYTRL সহকারী খুলুন")
+        }
+        onClick={() => (open ? closePanel() : setOpen(true))}
       >
         ?
       </button>

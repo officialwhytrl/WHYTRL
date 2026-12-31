@@ -22,7 +22,7 @@ export function HeroSection({ lang }: { lang: Lang }) {
         <span>{lang === "en" ? "A technology and research company built around one idea: every great product starts with a question. We research the problem, design the solution, and engineer websites, software and digital tools for businesses and organisations." : "একটি টেকনোলজি ও গবেষণা কোম্পানি, যার ভিত্তি একটি ধারণা: প্রতিটি দারুণ প্রোডাক্ট শুরু হয় একটি প্রশ্ন থেকে। আমরা সমস্যাটি গবেষণা করি, সমাধান ডিজাইন করি, এবং ব্যবসা ও প্রতিষ্ঠানের জন্য ওয়েবসাইট, সফটওয়্যার ও ডিজিটাল টুল তৈরি করি।"}</span>
       </p>
       <div className={"cta"}>
-        <a className={"btn primary"} href={"#contact"}><span>{lang === "en" ? "Start a Project" : "প্রজেক্ট শুরু করুন"}</span> →</a>
+        <a className={"btn primary"} href={"/contact"}><span>{lang === "en" ? "Start a Project" : "প্রজেক্ট শুরু করুন"}</span> →</a>
         <a className={"btn"} href={"#work"}>{lang === "en" ? "See Our Work" : "আমাদের কাজ দেখুন"}</a>
       </div>
       <div className={"hero-contact"}>

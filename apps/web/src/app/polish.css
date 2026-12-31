@@ -299,3 +299,91 @@ html[lang="bn"] .install-btn-nav {
     display: none !important;
   }
 }
+
+/* ---------- Fix batch B: affordance honesty + stretched card links ---------- */
+/* .info-card with a .card-link: the whole card is the tap target
+   (stretched-link pattern). Other interactive children stay above the
+   overlay so e.g. a Remove button in a saved-items card still works. */
+.info-card { position: relative; }
+.info-card a.card-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.info-card :is(button, input, select, textarea, a:not(.card-link)) {
+  position: relative;
+  z-index: 1;
+}
+.info-card:has(a.card-link) { cursor: pointer; }
+.info-card:has(a.card-link):hover {
+  border-color: var(--blue);
+  box-shadow: var(--elev-2, 0 16px 40px rgba(4, 24, 48, 0.16));
+}
+.info-card:has(a.card-link:focus-visible) {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+html[data-theme="dark"] .info-card:has(a.card-link:focus-visible) {
+  outline-color: var(--sky);
+}
+.info-card a.card-link:focus-visible { outline: none; }
+@media (prefers-reduced-motion: reduce) {
+  .info-card:has(a.card-link):hover { transform: none; }
+}
+
+/* Non-link contact rows (Location) never lift on hover. */
+div.c-row:hover {
+  border-color: var(--line2);
+  transform: none;
+  box-shadow: var(--elev-1, none);
+  cursor: default;
+}
+
+/* Roadmap / lab steps are reading material, not controls: flat,
+   no lift, no button-like arrow chip. */
+.r-step, .m-step { cursor: default; box-shadow: none; }
+.r-step:hover, .m-step:hover { transform: none; box-shadow: none; }
+.r-step { border-color: rgba(160, 205, 250, 0.18); background: rgba(10, 36, 70, 0.35); }
+.r-step.now { border-color: rgba(46, 163, 242, 0.55); background: rgba(13, 58, 110, 0.45); }
+.m-step::after {
+  background: transparent;
+  color: var(--faint);
+  border-radius: 0;
+  opacity: 0.65;
+}
+html[data-theme="dark"] .m-step::after { background: transparent; color: var(--faint); }
+.bench-row { cursor: default; }
+.bench-row:hover { background: transparent; }
+
+/* Mobile menu group title is now a link to the group landing page. */
+.mobile-menu a.mobile-group-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  padding: 10px 4px 4px;
+  border-bottom: 0;
+  color: var(--blue);
+}
+.mobile-menu a.mobile-group-title:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Inline form errors (newsletter / page feedback). */
+.form-error-inline {
+  color: #8c1d1d;
+  font-weight: 700;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  margin: 8px 0 0;
+}
+html[data-theme="dark"] .form-error-inline { color: #f6c9c9; }
+.newsletter-form input[aria-invalid="true"],
+.page-feedback-form input[aria-invalid="true"] {
+  border-color: #b3261e;
+  box-shadow: 0 0 0 2px rgba(179, 38, 30, 0.25);
+}
+.form-error-inline:focus, .newsletter-done:focus, .page-feedback.done:focus {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+  border-radius: 6px;
+}

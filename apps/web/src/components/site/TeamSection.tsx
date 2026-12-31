@@ -1,11 +1,28 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { members } from "@/data/members";
 import { t, type Lang } from "@/lib/i18n";
+import { prefersReducedMotion } from "@/components/widgets/ScrollReveal";
 
 export function TeamSection({ lang }: { lang: Lang }) {
   const [current, setCurrent] = useState(0);
+  const detailRef = useRef<HTMLDivElement>(null);
+
+  const select = (i: number) => {
+    setCurrent(i);
+    // Single-column layout (<=1020px): the detail card sits below the
+    // roster, so bring it into view on tap instead of leaving the
+    // visitor looking at the list wondering what changed.
+    if (window.matchMedia("(max-width: 1020px)").matches) {
+      requestAnimationFrame(() => {
+        detailRef.current?.scrollIntoView({
+          behavior: prefersReducedMotion() ? "auto" : "smooth",
+          block: "start",
+        });
+      });
+    }
+  };
   const member = members[current] ?? members[0]!;
   const copy = member[lang];
 
@@ -39,8 +56,9 @@ export function TeamSection({ lang }: { lang: Lang }) {
                 key={m.name}
                 type="button"
                 aria-pressed={i === current}
+                aria-controls="team-detail"
                 className={`member-btn${i === current ? " on" : ""}`}
-                onClick={() => setCurrent(i)}
+                onClick={() => select(i)}
               >
                 <span className="idx">0{i + 1}</span>
                 <span className="avatar" aria-hidden="true">{m.init}</span>
@@ -60,7 +78,7 @@ export function TeamSection({ lang }: { lang: Lang }) {
             </p>
           </div>
 
-          <div className="detail" aria-live="polite">
+          <div className="detail" id="team-detail" ref={detailRef} aria-live="polite">
             <span className="big-init">{member.init}</span>
             <span className="role-pill">{copy.role}</span>
             <h3>{member.name}</h3>

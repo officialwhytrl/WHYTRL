@@ -7,7 +7,7 @@ import { t } from "@/lib/i18n";
 import { useLang } from "@/lib/language";
 import { services } from "@/data/services";
 import { faqs } from "@/data/faqs";
-import { searchSite } from "@/lib/site-nav";
+import { searchSite, serviceSlug } from "@/lib/site-nav";
 import { logSearch } from "@/lib/search-log-client";
 import { DevelopersExplorer } from "./Phase3Public";
 import { CtaBand, PageShell } from "@/components/site/PageShell";
@@ -19,6 +19,37 @@ import {
 
 export function ServicesPage() {
   const { lang } = useLang();
+  const router = useRouter();
+  const [openSlug, setOpenSlug] = useState<string | null>(null);
+
+  // Arriving from search (/services#slug) opens that card, not just the page.
+  useEffect(() => {
+    const slug = window.location.hash.replace(/^#/, "");
+    if (slug && services.some((s) => serviceSlug(s.en.t) === slug)) {
+      setOpenSlug(slug);
+      document.getElementById(slug)?.scrollIntoView({ block: "start" });
+    }
+  }, []);
+
+  const start = (brief: string, title: string) => {
+    try {
+      window.sessionStorage.setItem(
+        "whytrl-enquiry-prefill",
+        JSON.stringify({
+          type: brief,
+          message:
+            lang === "bn"
+              ? `আমি ${title} দিয়ে শুরু করতে চাই।`
+              : `I would like to start with ${title}.`,
+          nonce: Date.now(),
+        } satisfies EnquiryPrefill),
+      );
+    } catch {
+      // storage unavailable — contact page still works without prefill
+    }
+    router.push("/contact");
+  };
+
   return (
     <PageShell
       trail={[{ en: "Services", bn: "সেবা" }]}
@@ -32,14 +63,61 @@ export function ServicesPage() {
       <div className="card-grid">
         {services.map((s) => {
           const copy = lang === "bn" ? s.bn : s.en;
+          const slug = serviceSlug(s.en.t);
+          const isOpen = openSlug === slug;
           return (
-            <article key={s.brief} className="info-card">
-              <h2>{copy.t}</h2>
-              <p>{copy.x}</p>
-              <p style={{ marginTop: 10 }}>{copy.m}</p>
-              <Link className="card-link" href="/contact">
-                {t(lang, "Start with this →", "এটা দিয়ে শুরু করুন →")}
-              </Link>
+            <article
+              key={s.brief}
+              id={slug}
+              className="info-card"
+              style={{ cursor: "pointer", scrollMarginTop: 96 }}
+              onClick={() => setOpenSlug(isOpen ? null : slug)}
+            >
+              <button
+                type="button"
+                aria-expanded={isOpen}
+                aria-controls={`${slug}-details`}
+                style={{
+                  display: "block",
+                  width: "100%",
+                  padding: 0,
+                  border: 0,
+                  background: "none",
+                  color: "inherit",
+                  font: "inherit",
+                  textAlign: "left",
+                  cursor: "pointer",
+                }}
+              >
+                <h2 style={{ margin: "0 0 10px", fontSize: "1.18rem" }}>
+                  {copy.t}{" "}
+                  <span aria-hidden="true">{isOpen ? "−" : "+"}</span>
+                </h2>
+                <p>{copy.x}</p>
+                <span className="card-link">
+                  {t(
+                    lang,
+                    isOpen ? "Hide details" : "See details",
+                    isOpen ? "বিবরণ লুকান" : "বিবরণ দেখুন",
+                  )}
+                </span>
+              </button>
+              {isOpen && (
+                <div id={`${slug}-details`}>
+                  <p style={{ marginTop: 10 }}>{copy.m}</p>
+                  <button
+                    type="button"
+                    className="btn blue small"
+                    style={{ marginTop: 14 }}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      start(s.brief, copy.t);
+                    }}
+                  >
+                    {t(lang, "Start with this", "এটা দিয়ে শুরু করুন")} →
+                  </button>
+                </div>
+              )}
             </article>
           );
         })}
@@ -122,14 +200,7 @@ export function SupportPage() {
       <div className="card-grid" style={{ marginBottom: 48 }}>
         <article className="info-card">
           <h2>{t(lang, "Email", "ইমেইল")}</h2>
-          <p>{t(lang, "Fastest route. Message us any time; we reply as soon as we can.", "সবচেয়ে দ্রুত উপায়। যেকোনো সময় মেসেজ করুন; যত দ্রুত পারি উত্তর দেব।")}</p>
-          <a className="card-link" href="mailto:officialwhytrl@gmail.com" target="_blank" rel="noopener">
-            {t(lang, "Email us", "ইমেইল করুন")} ↗
-          </a>
-        </article>
-        <article className="info-card">
-          <h3>{t(lang, "Email", "ইমেইল")}</h3>
-          <p>{t(lang, "For project briefs, partnerships and press.", "প্রজেক্ট ব্রিফ, পার্টনারশিপ ও প্রেসের জন্য।")}</p>
+          <p>{t(lang, "Fastest route — for project briefs, partnerships and press. Message us any time; we reply as soon as we can.", "সবচেয়ে দ্রুত উপায় — প্রজেক্ট ব্রিফ, পার্টনারশিপ ও প্রেসের জন্য। যেকোনো সময় মেসেজ করুন; যত দ্রুত পারি উত্তর দেব।")}</p>
           <a className="card-link" href="mailto:officialwhytrl@gmail.com">
             {t(lang, "Email us", "ইমেইল করুন")}
           </a>
@@ -574,7 +645,7 @@ function SearchInner() {
           aria-activedescendant={active >= 0 ? `search-result-${active}` : undefined}
           autoComplete="off"
           enterKeyHint="search"
-          autoFocus
+         
         />
         {query && (
           <button type="button" className="search-clear" aria-label={t(lang, "Clear search", "খোঁজা মুছুন")}

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import {
   courseCategories,
   courseIcons,
@@ -12,6 +12,7 @@ import {
 } from "@/data/courses";
 import { t, type Lang } from "@/lib/i18n";
 import { SavedButton } from "@/components/widgets/SavedButton";
+import { prefersReducedMotion } from "@/components/widgets/ScrollReveal";
 
 const COURSE_PREVIEW = 24;
 
@@ -34,6 +35,7 @@ export function CoursesSection({
   const [category, setCategory] = useState<CourseCategory | "all">("all");
   const [query, setQuery] = useState("");
   const [expanded, setExpanded] = useState(false);
+  const toggleRef = useRef<HTMLButtonElement>(null);
 
   const matches = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -128,7 +130,7 @@ export function CoursesSection({
             : `Showing ${shown.length} of ${courses.length} courses`}
         </p>
 
-        <div className="course-grid">
+        <div className="course-grid" id="course-grid">
           {shown.length === 0 ? (
             <p className="course-empty">
               {t(
@@ -148,12 +150,23 @@ export function CoursesSection({
           <div className="course-more">
             <button
               type="button"
+              ref={toggleRef}
+              aria-expanded={expanded}
+              aria-controls="course-grid"
               onClick={() => {
-                setExpanded((value) => !value);
-                if (expanded) {
-                  document
-                    .getElementById("courses")
-                    ?.scrollIntoView({ behavior: "smooth" });
+                const collapsing = expanded;
+                setExpanded(!expanded);
+                if (collapsing) {
+                  // The grid shrinks under the button: return to the
+                  // section top (instantly under reduced motion) and
+                  // keep focus on the toggle, not lost in removed cards.
+                  requestAnimationFrame(() => {
+                    document.getElementById("courses")?.scrollIntoView({
+                      behavior: prefersReducedMotion() ? "auto" : "smooth",
+                      block: "start",
+                    });
+                    toggleRef.current?.focus({ preventScroll: true });
+                  });
                 }
               }}
             >

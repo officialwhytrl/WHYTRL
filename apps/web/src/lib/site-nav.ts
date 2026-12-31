@@ -251,6 +251,14 @@ const PAGE_ENTRIES: SearchEntry[] = [
   { title: "Account security", titleBn: "অ্যাকাউন্ট নিরাপত্তা", href: "/account/security", kind: "page", desc: "Two-factor authentication (TOTP)", descBn: "টু-ফ্যাক্টর অথেনটিকেশন (TOTP)", keywords: "security two factor 2fa totp authenticator recovery" },
 ];
 
+/** Anchor slug for a service card on /services, e.g. "UI/UX Design" → "ui-ux-design". */
+export function serviceSlug(title: string): string {
+  return title
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
 /** Client-side search index: pages + products + services + 220 courses. */
 export const SEARCH_INDEX: SearchEntry[] = [
   ...PAGE_ENTRIES,
@@ -266,7 +274,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
   ...services.map((s) => ({
     title: s.en.t,
     titleBn: s.bn.t,
-    href: "/services",
+    href: `/services#${serviceSlug(s.en.t)}`,
     kind: "service" as const,
     desc: s.en.x,
     descBn: s.bn.x,

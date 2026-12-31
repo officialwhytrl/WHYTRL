@@ -44,7 +44,7 @@ html[data-theme="dark"] .skip-link{background:var(--sky);color:#06233f}
 .header-actions{display:flex;align-items:center;gap:8px;margin-left:auto}
 nav.mega-nav{margin-left:18px}
 .mega-item{position:relative}
-.mega-btn{display:inline-flex;align-items:center;gap:5px;background:none;border:0;cursor:pointer;
+.mega-btn{display:inline-flex;align-items:center;gap:5px;background:none;border:0;cursor:pointer;text-decoration:none;
   color:var(--muted);font-weight:700;font-size:.92rem;padding:12px 4px;min-height:44px;white-space:nowrap}
 .mega-btn:hover,.mega-btn[aria-expanded="true"]{color:var(--ink)}
 .mega-caret{font-size:.7rem;transition:transform .18s}
@@ -462,7 +462,7 @@ html[data-theme="dark"] .btn.ghost{color:var(--blue)}
 html[data-theme="dark"] .btn.ghost:hover{background:rgba(125,211,252,.12);color:var(--sky)}
 html[data-theme="dark"] .btn:active{box-shadow:1px 1px 0 rgba(125,211,252,.6)}
 html[data-theme="dark"] .btn.ghost:active{box-shadow:none}
-html[data-theme="dark"] .member-btn:hover,html[data-theme="dark"] .c-row:hover{
+html[data-theme="dark"] .member-btn:hover,html[data-theme="dark"] a.c-row:hover{
   border-color:var(--sky)}
 
 /* inner-page type ramp + rhythm */
@@ -536,7 +536,7 @@ html[lang="bn"] .foot-title{letter-spacing:.02em}
    dark-mode sky on navy is 11:1. */
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 html[data-theme="dark"] :focus-visible{outline-color:var(--sky)}
-main{scroll-margin-top:84px}
+main{scroll-margin-top:0} /* html scroll-padding-top handles the offset */
 .skip-link:focus-visible{outline-offset:-3px}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}

@@ -3,6 +3,43 @@
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 
+
+/**
+ * Reference-counted body scroll lock shared by every overlay
+ * (mobile menu, command palette, assistant panel, install modal).
+ * The counter lives on <html> so stacked overlays unlock only when
+ * the last one closes, and the original body overflow is restored.
+ * Returns the release function; releasing twice is a no-op.
+ */
+export function lockBodyScroll(): () => void {
+  const root = document.documentElement;
+  const count = Number(root.dataset.scrollLocks ?? 0);
+  if (count === 0) {
+    root.dataset.scrollLockOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+  }
+  root.dataset.scrollLocks = String(count + 1);
+  let released = false;
+  return () => {
+    if (released) return;
+    released = true;
+    const next = Math.max(0, Number(root.dataset.scrollLocks ?? 1) - 1);
+    root.dataset.scrollLocks = String(next);
+    if (next === 0) {
+      document.body.style.overflow = root.dataset.scrollLockOverflow ?? "";
+      delete root.dataset.scrollLockOverflow;
+    }
+  };
+}
+
+/** True when the visitor asked for reduced motion (OS or WHYTRL setting). */
+export function prefersReducedMotion(): boolean {
+  return (
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+    document.documentElement.dataset.reduceMotion === "true"
+  );
+}
+
 /**
  * Lightweight scroll reveal for [data-reveal] elements.
  *
@@ -27,11 +64,28 @@ export function ScrollReveal() {
         "[data-reveal]:not([data-reveal-state])",
       ),
     );
-    if (targets.length === 0) return;
+    // An anchor jump must never land on a still-hidden section.
+    const revealHashTarget = () => {
+      if (!window.location.hash) return;
+      let target: Element | null = null;
+      try {
+        target = document.querySelector(window.location.hash);
+      } catch {
+        target = null;
+      }
+      const host = target?.closest<HTMLElement>("[data-reveal]");
+      if (host) host.dataset.revealState = "in";
+    };
+    revealHashTarget();
+    window.addEventListener("hashchange", revealHashTarget);
+    const cleanupHash = () =>
+      window.removeEventListener("hashchange", revealHashTarget);
+
+    if (targets.length === 0) return cleanupHash;
 
     if (reduced || !("IntersectionObserver" in window)) {
       for (const el of targets) el.dataset.revealState = "in";
-      return;
+      return cleanupHash;
     }
 
     const reveal = (el: HTMLElement) => {
@@ -84,6 +138,7 @@ export function ScrollReveal() {
     return () => {
       observer.disconnect();
       document.removeEventListener("focusin", onFocusIn);
+      cleanupHash();
     };
   }, [pathname]);
 

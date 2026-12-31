@@ -22,6 +22,62 @@ export interface DbInsightCard {
   dateLabel: string;
 }
 
+/**
+ * A DB-published insight has no detail route yet (/insights/[slug] only
+ * serves the static articles), so the card itself expands to the full
+ * text instead of linking to a page that would 404.
+ */
+function DbInsightCardView({ post }: { post: DbInsightCard }) {
+  const { lang } = useLang();
+  const [open, setOpen] = useState(false);
+  const title = lang === "bn" && post.titleBn ? post.titleBn : post.titleEn;
+  const summary = lang === "bn" ? post.summaryBn : post.summaryEn;
+  const body = lang === "bn" ? post.bodyBn || post.bodyEn : post.bodyEn || post.bodyBn;
+  const paragraphs = body
+    .split(/\n+/)
+    .map((p) => p.trim())
+    .filter(Boolean);
+  const intro = summary || paragraphs[0] || "";
+  const rest = summary
+    ? paragraphs.filter((p) => p !== summary.trim())
+    : paragraphs.slice(1);
+  const panelId = `db-insight-${post.slug}`;
+  return (
+    <article className="info-card">
+      <p className="launcher-status">{post.dateLabel}</p>
+      <h2>{title}</h2>
+      {intro ? <p>{intro}</p> : null}
+      {open && rest.length > 0 ? (
+        <div id={panelId}>
+          {rest.map((para, i) => (
+            <p key={i}>{para}</p>
+          ))}
+        </div>
+      ) : null}
+      {rest.length > 0 ? (
+        <button
+          type="button"
+          className="card-link"
+          style={{
+            background: "none",
+            border: "none",
+            font: "inherit",
+            cursor: "pointer",
+            textAlign: "left",
+          }}
+          aria-expanded={open}
+          aria-controls={panelId}
+          onClick={() => setOpen((v) => !v)}
+        >
+          {open
+            ? t(lang, "Show less ↑", "কম দেখান ↑")
+            : t(lang, "Read article →", "লেখাটি পড়ুন →")}
+        </button>
+      ) : null}
+    </article>
+  );
+}
+
 export function InsightsIndex({ posts = [] }: { posts?: DbInsightCard[] }) {
   const { lang } = useLang();
   return (
@@ -36,11 +92,7 @@ export function InsightsIndex({ posts = [] }: { posts?: DbInsightCard[] }) {
     >
       <div className="card-grid">
         {posts.map((post) => (
-          <article key={post.slug} className="info-card">
-            <p className="launcher-status">{post.dateLabel}</p>
-            <h2>{lang === "bn" && post.titleBn ? post.titleBn : post.titleEn}</h2>
-            <p>{lang === "bn" && (post.summaryBn || post.bodyBn) ? post.summaryBn || post.bodyBn : post.summaryEn || post.bodyEn}</p>
-          </article>
+          <DbInsightCardView key={post.slug} post={post} />
         ))}
         {insights.map((a) => {
           const copy = lang === "bn" ? a.bn : a.en;

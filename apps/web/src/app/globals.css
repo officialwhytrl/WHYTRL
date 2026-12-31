@@ -11,7 +11,7 @@
     --wa:#0e7a3e; --shadow:8px 8px 0 rgba(11,111,196,.14);
   }
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
+  html{scroll-behavior:smooth;scroll-padding-top:88px}
   body{
     margin:0;background:var(--paper);color:var(--ink);
     font-family:"Manrope","Hind Siliguri",system-ui,sans-serif;
@@ -23,7 +23,9 @@
   button{font:inherit;cursor:pointer}
   button,select,summary,input,textarea{min-height:2.25rem}
   .wrap{max-width:1180px;margin:0 auto;padding:0 22px}
-  section{scroll-margin-top:88px}
+  /* Anchor offset lives on html scroll-padding-top (88px) so every
+     target (section, main, heading) clears the sticky header once. */
+  section{scroll-margin-top:0}
   ::selection{background:var(--sky);color:#fff}
   .mono{font-family:"IBM Plex Mono","Hind Siliguri",monospace}
   .disp{font-family:"Bricolage Grotesque","Hind Siliguri",sans-serif}
@@ -402,7 +404,10 @@
   .contact-rows{display:grid;gap:14px;margin-top:34px}
   .c-row{display:flex;align-items:center;gap:18px;background:var(--card);border:1.5px solid var(--line2);border-radius:18px;
     padding:20px 22px;text-decoration:none;transition:border-color .18s,transform .18s,box-shadow .18s}
-  .c-row:hover{border-color:var(--ink);transform:translate(-2px,-2px);box-shadow:5px 5px 0 rgba(10,33,66,.85)}
+  a.c-row:hover{border-color:var(--ink);transform:translate(-2px,-2px);box-shadow:5px 5px 0 rgba(10,33,66,.85)}
+  /* Non-link rows (e.g. Location) must not look tappable. */
+  div.c-row{cursor:default}
+  div.c-row:hover{border-color:var(--line2);transform:none;box-shadow:none}
   .c-ico{flex:0 0 54px;width:54px;height:54px;border-radius:15px;display:grid;place-items:center;background:var(--ink);color:#fff}
   .c-ico.green{background:var(--wa)}
   .c-ico.blue{background:var(--blue)}

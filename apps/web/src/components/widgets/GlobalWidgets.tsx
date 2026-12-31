@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { t } from "@/lib/i18n";
 import { useLang } from "@/lib/language";
@@ -36,6 +36,12 @@ export function GlobalWidgets() {
   const { canPrompt, installed } = useInstallState();
   const [bannerReady, setBannerReady] = useState(false);
   const [installDismissed, setInstallDismissed] = useState(false);
+  // Assume the cookie notice may show until it reports otherwise, so
+  // the install prompt never overlaps it: cookie first, then install.
+  const [cookieVisible, setCookieVisible] = useState(true);
+  const onCookieVisibility = useCallback((visible: boolean) => {
+    setCookieVisible(visible);
+  }, []);
 
   useEffect(() => {
     applyA11y(readA11y());
@@ -75,9 +81,9 @@ export function GlobalWidgets() {
     <>
       <CommandPalette />
       <AssistantWidget />
-      <CookieNotice />
-      {bannerReady && canPrompt && !installed && !installDismissed && (
-        <div className="install-prompt" role="region" aria-label={t(lang, "Install WHYTRL app", "WHYTRL অ্যাপ ইনস্টল করুন")}>
+      <CookieNotice onVisibilityChange={onCookieVisibility} />
+      {bannerReady && canPrompt && !installed && !installDismissed && !cookieVisible && (
+        <div className="install-prompt" role="region" aria-live="polite" aria-label={t(lang, "Install WHYTRL app", "WHYTRL অ্যাপ ইনস্টল করুন")}>
           <span>{t(lang, "Install WHYTRL for offline reading.", "অফলাইন পড়ার জন্য WHYTRL ইনস্টল করুন।")}</span>
           <button
             type="button"

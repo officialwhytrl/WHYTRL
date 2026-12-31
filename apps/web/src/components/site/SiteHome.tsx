@@ -1,6 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef } from "react";
+import { useRouter } from "next/navigation";
 import { useLang } from "@/lib/language";
 import { SiteHeader, Marquee } from "./SiteHeader";
 import { HeroSection } from "./HeroSection";
@@ -18,7 +19,9 @@ import { SiteFooter } from "./SiteFooter";
 /**
  * WHYTRL public homepage — EN / বাংলা, migrated section by section from
  * the original website. Language state lives here and is passed down;
- * enquiry prefill connects Services/Courses cards to the contact form.
+ * Ask/Start buttons carry an enquiry prefill to the /contact page
+ * (sessionStorage, same pattern as course detail pages) instead of
+ * scrolling the visitor to the bottom of this long page.
  */
 export function SiteHome({
   turnstileSiteKey,
@@ -26,7 +29,10 @@ export function SiteHome({
   turnstileSiteKey: string | undefined;
 }) {
   const { lang, setLang } = useLang();
-  const [prefill, setPrefill] = useState<EnquiryPrefill | null>(null);
+  const router = useRouter();
+  // A message typed into the homepage form must survive Ask/Start
+  // navigation — the generated prefill never overwrites the user's words.
+  const draftMessage = useRef("");
 
   // Scroll progress bar + pause hero ambient animation when unseen
   // (also frozen by CSS under prefers-reduced-motion).
@@ -68,17 +74,23 @@ export function SiteHome({
     };
   }, []);
 
-  const goToContact = useCallback((next: Omit<EnquiryPrefill, "nonce">) => {
-    setPrefill({ ...next, nonce: Date.now() });
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    document
-      .getElementById("contact")
-      ?.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
-    window.setTimeout(
-      () => document.getElementById("bfName")?.focus({ preventScroll: true }),
-      reduced ? 0 : 650,
-    );
-  }, []);
+  const goToContact = useCallback(
+    (next: Omit<EnquiryPrefill, "nonce">) => {
+      const message = draftMessage.current.trim()
+        ? draftMessage.current
+        : next.message;
+      try {
+        window.sessionStorage.setItem(
+          "whytrl-enquiry-prefill",
+          JSON.stringify({ ...next, message, nonce: Date.now() } satisfies EnquiryPrefill),
+        );
+      } catch {
+        // storage unavailable — contact page still works without prefill
+      }
+      router.push("/contact");
+    },
+    [router],
+  );
 
   return (
     <>
@@ -90,12 +102,10 @@ export function SiteHome({
         <AboutSection lang={lang} />
         <LabSection lang={lang} />
         <TeamSection lang={lang} />
-        <WorkSection lang={lang} onAsk={(brief) => goToContact({ type: brief, message: "" })} />
+        <WorkSection lang={lang} onAsk={(type, message) => goToContact({ type, message })} />
         <ServicesSection
           lang={lang}
-          onStart={(briefType) =>
-            goToContact({ type: briefType, message: "" })
-          }
+          onStart={(type, message) => goToContact({ type, message })}
         />
         <CoursesSection
           lang={lang}
@@ -114,16 +124,17 @@ export function SiteHome({
         <FaqSection lang={lang} />
         <ContactSection
           lang={lang}
-          prefill={prefill}
+          prefill={null}
           turnstileSiteKey={turnstileSiteKey}
+          onMessageChange={(message) => {
+            draftMessage.current = message;
+          }}
         />
       </main>
       <SiteFooter lang={lang} />
       <a
         className="wa-float"
         href="mailto:officialwhytrl@gmail.com?subject=Hello%20WHYTRL!"
-        target="_blank"
-        rel="noopener"
         aria-label="Email WHYTRL"
       >
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5" /><path d="m3.5 7 8.5 6 8.5-6" /></svg>

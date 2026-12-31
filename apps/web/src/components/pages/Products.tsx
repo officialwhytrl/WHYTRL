@@ -1,12 +1,22 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { t } from "@/lib/i18n";
 import { useLang } from "@/lib/language";
 import { products, type Product } from "@/data/products";
 import { CtaBand, PageShell } from "@/components/site/PageShell";
 import { ShareButtons } from "@/components/widgets/ShareButtons";
 import { SavedButton } from "@/components/widgets/SavedButton";
+import type { EnquiryPrefill } from "@/components/site/ContactSection";
+
+/** Contact-form enquiry type for each product's Ask button. */
+const ENQUIRY_TYPE_BY_SLUG: Record<string, string> = {
+  cyberlocked: "Cyberlocked — security platform enquiry",
+  "fidarar-ai": "FIDARAR AI enquiry",
+  "fidarar-business": "FIDARAR Business enquiry",
+  "whytrl-code": "WHYTRL Code enquiry",
+};
 
 function ProductLogo({ product, large = false }: { product: Product; large?: boolean }) {
   if (product.logo) {
@@ -122,6 +132,25 @@ export function ProductsIndex() {
 
 export function ProductDetail({ product }: { product: Product }) {
   const { lang } = useLang();
+  const router = useRouter();
+  const ask = () => {
+    try {
+      window.sessionStorage.setItem(
+        "whytrl-enquiry-prefill",
+        JSON.stringify({
+          type: ENQUIRY_TYPE_BY_SLUG[product.slug] ?? "Something else",
+          message:
+            lang === "bn"
+              ? `${product.name} সম্পর্কে জানতে চাই।`
+              : `I would like to know about ${product.name}.`,
+          nonce: Date.now(),
+        } satisfies EnquiryPrefill),
+      );
+    } catch {
+      // storage unavailable — contact page still works without prefill
+    }
+    router.push("/contact");
+  };
   const base = (process.env.NEXT_PUBLIC_SITE_URL ?? "").replace(/\/$/, "");
   const jsonLd = {
     "@context": "https://schema.org",
@@ -164,20 +193,15 @@ export function ProductDetail({ product }: { product: Product }) {
             </Link>
           </p>
           <div className="product-actions">
-            <Link className="btn primary" href="/contact">
+            <button type="button" className="btn primary" onClick={ask}>
               {t(lang, `Ask about ${product.name}`, `${product.name} সম্পর্কে জিজ্ঞেস করুন`)} →
-            </Link>
+            </button>
             {product.externalUrl && (
               <a className="btn" href={product.externalUrl} target="_blank" rel="noopener">
                 {product.slug === "whytrl-code" ? t(lang, "Open WHYTRL Code ↗", "WHYTRL Code খুলুন ↗") : t(lang, "Visit the URDHO website ↗", "URDHO ওয়েবসাইট দেখুন ↗")}
               </a>
             )}
-            <a
-              className="btn wa"
-              href="mailto:officialwhytrl@gmail.com"
-              target="_blank"
-              rel="noopener"
-            >
+            <a className="btn wa" href="mailto:officialwhytrl@gmail.com">
               {t(lang, "Email us", "ইমেইল করুন")}
             </a>
             <SavedButton

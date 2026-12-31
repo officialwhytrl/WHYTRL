@@ -38,13 +38,23 @@ export function FaqSection({ lang }: { lang: Lang }) {
                 <button
                   type="button"
                   className="faq-head"
+                  id={`faq-button-${i}`}
                   aria-expanded={isOpen}
+                  aria-controls={`faq-panel-${i}`}
                   onClick={() => setOpen(isOpen ? -1 : i)}
                 >
                   <span>{faq[lang].q}</span>
-                  <span className="plus">+</span>
+                  <span className="plus" aria-hidden="true">+</span>
                 </button>
-                <div className="faq-body">{faq[lang].a}</div>
+                <div
+                  className="faq-body"
+                  id={`faq-panel-${i}`}
+                  role="region"
+                  aria-labelledby={`faq-button-${i}`}
+                  hidden={!isOpen}
+                >
+                  {faq[lang].a}
+                </div>
               </article>
             );
           })}

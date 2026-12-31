@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useState } from "react";
 import { t } from "@/lib/i18n";
 import { useLang } from "@/lib/language";
 import { members } from "@/data/members";
@@ -255,6 +256,61 @@ export interface DbPostCard {
   dateLabel: string;
 }
 
+/**
+ * A DB-published announcement has no detail route yet, so the card
+ * itself expands to the full text instead of linking to a dead page.
+ */
+function DbPostCardView({ post }: { post: DbPostCard }) {
+  const { lang } = useLang();
+  const [open, setOpen] = useState(false);
+  const title = lang === "bn" && post.titleBn ? post.titleBn : post.titleEn;
+  const summary = lang === "bn" ? post.summaryBn : post.summaryEn;
+  const body = lang === "bn" ? post.bodyBn || post.bodyEn : post.bodyEn || post.bodyBn;
+  const paragraphs = body
+    .split(/\n+/)
+    .map((p) => p.trim())
+    .filter(Boolean);
+  const intro = summary || paragraphs[0] || "";
+  const rest = summary
+    ? paragraphs.filter((p) => p !== summary.trim())
+    : paragraphs.slice(1);
+  const panelId = `db-news-${post.slug}`;
+  return (
+    <article className="info-card">
+      <p className="launcher-status">{post.dateLabel}</p>
+      <h2>{title}</h2>
+      {intro ? <p>{intro}</p> : null}
+      {open && rest.length > 0 ? (
+        <div id={panelId}>
+          {rest.map((para, i) => (
+            <p key={i}>{para}</p>
+          ))}
+        </div>
+      ) : null}
+      {rest.length > 0 ? (
+        <button
+          type="button"
+          className="card-link"
+          style={{
+            background: "none",
+            border: "none",
+            font: "inherit",
+            cursor: "pointer",
+            textAlign: "left",
+          }}
+          aria-expanded={open}
+          aria-controls={panelId}
+          onClick={() => setOpen((v) => !v)}
+        >
+          {open
+            ? t(lang, "Show less ↑", "কম দেখান ↑")
+            : t(lang, "Read announcement →", "ঘোষণাটি পড়ুন →")}
+        </button>
+      ) : null}
+    </article>
+  );
+}
+
 export function NewsroomPage({ posts = [] }: { posts?: DbPostCard[] }) {
   const { lang } = useLang();
   return (
@@ -272,11 +328,7 @@ export function NewsroomPage({ posts = [] }: { posts?: DbPostCard[] }) {
     >
       <div className="card-grid">
         {posts.map((post) => (
-          <article key={post.slug} className="info-card">
-            <p className="launcher-status">{post.dateLabel}</p>
-            <h2>{lang === "bn" && post.titleBn ? post.titleBn : post.titleEn}</h2>
-            <p>{lang === "bn" && (post.summaryBn || post.bodyBn) ? post.summaryBn || post.bodyBn : post.summaryEn || post.bodyEn}</p>
-          </article>
+          <DbPostCardView key={post.slug} post={post} />
         ))}
         <article className="info-card">
           <p className="launcher-status">{t(lang, "December 2026", "ডিসেম্বর ২০২৬")}</p>

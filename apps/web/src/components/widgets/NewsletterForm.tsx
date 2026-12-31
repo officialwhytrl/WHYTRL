@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { t } from "@/lib/i18n";
 import { useLang } from "@/lib/language";
 import { TurnstileWidget } from "@/components/auth/TurnstileWidget";
@@ -19,9 +19,31 @@ export function NewsletterForm({ source }: { source: "footer" | "newsroom" }) {
   const [state, setState] = useState<"idle" | "sending" | "done" | "error">("idle");
   const [error, setError] = useState("");
   const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
+  const inputRef = useRef<HTMLInputElement>(null);
+  const errorRef = useRef<HTMLParagraphElement>(null);
+  const doneRef = useRef<HTMLParagraphElement>(null);
+  const errorId = useId();
+
+  useEffect(() => {
+    if (state === "done") doneRef.current?.focus();
+  }, [state]);
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
+    // Inline validation first: error text under the field, focus back
+    // into the field, instead of a browser bubble or a server round-trip.
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      setState("error");
+      setError(
+        t(
+          lang,
+          "Please enter a valid email address.",
+          "সঠিক ইমেইল ঠিকানা লিখুন।",
+        ),
+      );
+      inputRef.current?.focus();
+      return;
+    }
     setState("sending");
     setError("");
     try {
@@ -44,7 +66,15 @@ export function NewsletterForm({ source }: { source: "footer" | "newsroom" }) {
       setEmail("");
     } catch (err) {
       setState("error");
-      setError(err instanceof Error ? err.message : "Signup failed");
+      // Server messages are English; Bangla mode gets a Bangla line.
+      setError(
+        lang === "bn"
+          ? "সাবস্ক্রাইব করা যায়নি — কিছুক্ষণ পর আবার চেষ্টা করুন।"
+          : err instanceof Error
+            ? err.message
+            : "Signup failed. Please try again.",
+      );
+      requestAnimationFrame(() => errorRef.current?.focus());
     } finally {
       setToken(null);
       setResetKey((k) => k + 1);
@@ -53,7 +83,7 @@ export function NewsletterForm({ source }: { source: "footer" | "newsroom" }) {
 
   if (state === "done") {
     return (
-      <p className="newsletter-done" role="status">
+      <p className="newsletter-done" role="status" tabIndex={-1} ref={doneRef}>
         {t(
           lang,
           "✓ You are on the list. We will email only when there is real WHYTRL news — and every email will carry an unsubscribe link.",
@@ -64,15 +94,24 @@ export function NewsletterForm({ source }: { source: "footer" | "newsroom" }) {
   }
 
   return (
-    <form className="newsletter-form" onSubmit={submit}>
+    <form className="newsletter-form" onSubmit={submit} noValidate>
       <label>
         <span>{t(lang, "WHYTRL news, occasionally", "WHYTRL-এর খবর, মাঝে মাঝে")}</span>
         <span className="newsletter-row">
           <input
+            ref={inputRef}
             type="email"
             required
             value={email}
-            onChange={(e) => setEmail(e.target.value)}
+            aria-invalid={state === "error" ? true : undefined}
+            aria-describedby={state === "error" ? errorId : undefined}
+            onChange={(e) => {
+              setEmail(e.target.value);
+              if (state === "error") {
+                setState("idle");
+                setError("");
+              }
+            }}
             placeholder={t(lang, "Your email address", "আপনার ইমেইল ঠিকানা")}
             aria-label={t(lang, "Email address for newsletter", "নিউজলেটারের জন্য ইমেইল ঠিকানা")}
           />
@@ -93,8 +132,14 @@ export function NewsletterForm({ source }: { source: "footer" | "newsroom" }) {
         className="honeypot"
       />
       <TurnstileWidget siteKey={siteKey} onToken={setToken} resetKey={resetKey} />
-      {state === "error" && (
-        <p className="form-error" role="alert">
+      {state === "error" && error && (
+        <p
+          className="form-error form-error-inline"
+          id={errorId}
+          role="alert"
+          tabIndex={-1}
+          ref={errorRef}
+        >
           {error}
         </p>
       )}

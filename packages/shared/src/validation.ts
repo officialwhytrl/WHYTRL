@@ -15,6 +15,7 @@ export const ENQUIRY_TYPES = [
   "Cyberlocked — security platform enquiry",
   "FIDARAR AI enquiry",
   "FIDARAR Business enquiry",
+  "WHYTRL Code enquiry",
   "Course enquiry",
   "Something else",
 ] as const;

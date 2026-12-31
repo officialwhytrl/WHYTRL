@@ -8,7 +8,7 @@ import { products, type ProductCopy } from "@/data/products";
  * WorkSection — migrated from the original WHYTRL website markup.
  * Bilingual copy is selected with the `lang` prop (EN / বাংলা).
  */
-export function WorkSection({ lang, onAsk }: { lang: Lang; onAsk?: (brief: string) => void }) {
+export function WorkSection({ lang, onAsk }: { lang: Lang; onAsk?: (brief: string, message: string) => void }) {
   const [filter, setFilter] = useState("all");
   // Product copy comes from data/products.ts — the same source as /products,
   // the mega menu, search and the public API. No duplicated descriptions here.
@@ -60,7 +60,7 @@ export function WorkSection({ lang, onAsk }: { lang: Lang; onAsk?: (brief: strin
           <p><strong>{cyberlocked.tagline}</strong></p>
           <p>{cyberlocked.summary}</p>
           <div className={"tags"}><span>WHYTRL</span><span>{lang === "en" ? "Security" : "নিরাপত্তা"}</span><span>{lang === "en" ? "Platform" : "প্ল্যাটফর্ম"}</span></div>
-          <button type={"button"} className={"btn primary small product-ask"} onClick={() => onAsk?.("Cyberlocked — security platform enquiry")}><span>{lang === "en" ? "Ask About Cyberlocked" : "Cyberlocked সম্পর্কে জিজ্ঞেস করুন"}</span> →</button>
+          <button type={"button"} className={"btn primary small product-ask"} onClick={() => onAsk?.("Cyberlocked — security platform enquiry", lang === "en" ? "I would like to know about Cyberlocked." : "Cyberlocked সম্পর্কে জানতে চাই।")}><span>{lang === "en" ? "Ask About Cyberlocked" : "Cyberlocked সম্পর্কে জিজ্ঞেস করুন"}</span> →</button>
           <a className={"btn small"} href={"/products/cyberlocked"}><span>{lang === "en" ? "Learn more" : "আরও জানুন"}</span> →</a>
         </div>
       </article>
@@ -93,7 +93,7 @@ export function WorkSection({ lang, onAsk }: { lang: Lang; onAsk?: (brief: strin
           <p><strong>{fidararAi.tagline}</strong></p>
           <p>{fidararAi.summary}</p>
           <div className={"tags"}><span>WHYTRL</span><span>AI</span><span>{lang === "en" ? "Research" : "গবেষণা"}</span></div>
-          <button type={"button"} className={"btn primary small product-ask"} onClick={() => onAsk?.("FIDARAR AI enquiry")}><span>{lang === "en" ? "Ask About FIDARAR AI" : "FIDARAR AI সম্পর্কে জিজ্ঞেস করুন"}</span> →</button>
+          <button type={"button"} className={"btn primary small product-ask"} onClick={() => onAsk?.("FIDARAR AI enquiry", lang === "en" ? "I would like to know about FIDARAR AI." : "FIDARAR AI সম্পর্কে জানতে চাই।")}><span>{lang === "en" ? "Ask About FIDARAR AI" : "FIDARAR AI সম্পর্কে জিজ্ঞেস করুন"}</span> →</button>
           <a className={"btn small"} href={"/products/fidarar-ai"}><span>{lang === "en" ? "Learn more" : "আরও জানুন"}</span> →</a>
         </div>
       </article>
@@ -126,7 +126,7 @@ export function WorkSection({ lang, onAsk }: { lang: Lang; onAsk?: (brief: strin
           <p><strong>{fidararBusiness.tagline}</strong></p>
           <p>{fidararBusiness.summary}</p>
           <div className={"tags"}><span>WHYTRL</span><span>{lang === "en" ? "Business" : "বিজনেস"}</span><span>{lang === "en" ? "Chat-First" : "চ্যাট-ফার্স্ট"}</span></div>
-          <button type={"button"} className={"btn primary small product-ask"} onClick={() => onAsk?.("FIDARAR Business enquiry")}><span>{lang === "en" ? "Ask About FIDARAR Business" : "FIDARAR Business সম্পর্কে জিজ্ঞেস করুন"}</span> →</button>
+          <button type={"button"} className={"btn primary small product-ask"} onClick={() => onAsk?.("FIDARAR Business enquiry", lang === "en" ? "I would like to know about FIDARAR Business." : "FIDARAR Business সম্পর্কে জানতে চাই।")}><span>{lang === "en" ? "Ask About FIDARAR Business" : "FIDARAR Business সম্পর্কে জিজ্ঞেস করুন"}</span> →</button>
           <a className={"btn small"} href={"/products/fidarar-business"}><span>{lang === "en" ? "Learn more" : "আরও জানুন"}</span> →</a>
         </div>
       </article>
@@ -155,7 +155,7 @@ export function WorkSection({ lang, onAsk }: { lang: Lang; onAsk?: (brief: strin
           <p><strong>{whytrlCode.tagline}</strong></p>
           <p>{whytrlCode.summary}</p>
           <div className={"tags"}><span>WHYTRL</span><span>FIDARAR AI</span><span>{lang === "en" ? "Web version v3.3.0" : "ওয়েব সংস্করণ v3.3.0"}</span></div>
-          <button type={"button"} className={"btn primary small product-ask"} onClick={() => onAsk?.("WHYTRL Code enquiry")}><span>{lang === "en" ? "Ask About WHYTRL Code" : "WHYTRL Code সম্পর্কে জিজ্ঞেস করুন"}</span> →</button>
+          <button type={"button"} className={"btn primary small product-ask"} onClick={() => onAsk?.("WHYTRL Code enquiry", lang === "en" ? "I would like to know about WHYTRL Code." : "WHYTRL Code সম্পর্কে জানতে চাই।")}><span>{lang === "en" ? "Ask About WHYTRL Code" : "WHYTRL Code সম্পর্কে জিজ্ঞেস করুন"}</span> →</button>
           <a className={"btn small"} href={"https://whytrl-code.vercel.app"} target={"_blank"} rel={"noopener"}><span>{lang === "en" ? "Open WHYTRL Code" : "WHYTRL Code খুলুন"}</span> ↗</a>
           <a className={"btn small"} href={"/products/whytrl-code"}><span>{lang === "en" ? "Learn more" : "আরও জানুন"}</span> →</a>
         </div>

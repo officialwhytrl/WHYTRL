@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { t } from "@/lib/i18n";
 import { useLang } from "@/lib/language";
 import { PageShell } from "@/components/site/PageShell";
@@ -13,6 +13,18 @@ import { TurnstileWidget } from "@/components/auth/TurnstileWidget";
 
 const EMAIL = "officialwhytrl@gmail.com";
 const EMAIL_LINK = "mailto:officialwhytrl@gmail.com";
+
+/**
+ * Bring a just-appeared block (form success, result) into view and move
+ * keyboard/screen-reader focus to it, so submitting on mobile visibly
+ * does something instead of silently swapping content off-screen.
+ */
+function focusAndScroll(el: HTMLElement | null) {
+  if (!el) return;
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  el.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+  el.focus({ preventScroll: true });
+}
 
 function Honeypot({
   value,
@@ -225,6 +237,9 @@ const HELP_ARTICLES: HelpArticle[] = [
       "Some forms use Cloudflare Turnstile to confirm a human, not a bot, is submitting. It usually completes automatically; if a checkbox appears, tick it and wait a moment before submitting. If verification keeps failing, reload the page and try once more, or contact us by email instead.",
     bodyBn:
       "কিছু ফর্মে Cloudflare Turnstile ব্যবহার করা হয় যাতে নিশ্চিত হওয়া যায় মানুষ জমা দিচ্ছেন, বট নয়। এটি সাধারণত নিজে নিজেই সম্পন্ন হয়; চেকবক্স এলে তাতে টিক দিয়ে জমা দেওয়ার আগে একটু অপেক্ষা করুন। যাচাই বারবার ব্যর্থ হলে পেজ রিলোড করে আরেকবার চেষ্টা করুন, অথবা ইমেইলে যোগাযোগ করুন।",
+    href: "/security",
+    linkEn: "How human verification protects WHYTRL →",
+    linkBn: "মানব যাচাই কীভাবে WHYTRL-কে রক্ষা করে →",
   },
   {
     id: "privacy-data",
@@ -469,6 +484,23 @@ const BRAND_COLORS: { nameEn: string; nameBn: string; hex: string }[] = [
 
 export function PressPage() {
   const { lang } = useLang();
+  const [copiedHex, setCopiedHex] = useState<string | null>(null);
+  const [copyFailedHex, setCopyFailedHex] = useState<string | null>(null);
+
+  const copyHex = async (hex: string) => {
+    try {
+      await navigator.clipboard.writeText(hex);
+      setCopiedHex(hex);
+      setCopyFailedHex(null);
+      window.setTimeout(
+        () => setCopiedHex((current) => (current === hex ? null : current)),
+        2000,
+      );
+    } catch {
+      setCopiedHex(null);
+      setCopyFailedHex(hex);
+    }
+  };
   return (
     <PageShell
       trail={[
@@ -511,20 +543,43 @@ export function PressPage() {
         <p>
           {t(
             lang,
-            "These are the colours of the WHYTRL website palette — deep navy, WHYTRL blue and silver tones.",
-            "এগুলো WHYTRL ওয়েবসাইট প্যালেটের রঙ — গাঢ় নেভি, WHYTRL নীল ও সিলভার টোন।",
+            "These are the colours of the WHYTRL website palette — deep navy, WHYTRL blue and silver tones. Tap a colour to copy its hex code.",
+            "এগুলো WHYTRL ওয়েবসাইট প্যালেটের রঙ — গাঢ় নেভি, WHYTRL নীল ও সিলভার টোন। hex কোড কপি করতে রঙটিতে চাপ দিন।",
           )}
         </p>
         <div className="card-grid">
           {BRAND_COLORS.map((c) => (
             <article className="info-card p3-swatch-card" key={c.hex}>
-              <span
+              <button
+                type="button"
                 className="p3-swatch"
-                style={{ background: c.hex }}
-                aria-hidden="true"
+                style={{
+                  background: c.hex,
+                  width: "100%",
+                  padding: 0,
+                  cursor: "pointer",
+                  font: "inherit",
+                }}
+                aria-label={t(
+                  lang,
+                  `Copy hex code ${c.hex} (${c.nameEn})`,
+                  `hex কোড ${c.hex} কপি করুন (${c.nameBn})`,
+                )}
+                onClick={() => copyHex(c.hex)}
               />
               <h3>{t(lang, c.nameEn, c.nameBn)}</h3>
               <p className="mono">{c.hex}</p>
+              <p className="p3-muted" role="status" aria-live="polite">
+                {copiedHex === c.hex
+                  ? t(lang, "✓ Copied", "✓ কপি হয়েছে")
+                  : copyFailedHex === c.hex
+                    ? t(
+                        lang,
+                        "Copy failed — select the hex code above.",
+                        "কপি হয়নি — উপরের hex কোডটি সিলেক্ট করুন।",
+                      )
+                    : t(lang, "Tap the colour to copy", "কপি করতে রঙটিতে চাপ দিন")}
+              </p>
             </article>
           ))}
         </div>
@@ -673,7 +728,12 @@ export function BookPage() {
   const [resetKey, setResetKey] = useState(0);
   const [state, setState] = useState<"idle" | "sending" | "done" | "error">("idle");
   const [error, setError] = useState("");
+  const successRef = useRef<HTMLDivElement>(null);
   const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
+
+  useEffect(() => {
+    if (state === "done") focusAndScroll(successRef.current);
+  }, [state]);
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -722,7 +782,13 @@ export function BookPage() {
     >
       <section className="page-section">
         {state === "done" ? (
-          <div className="p3-success" role="status">
+          <div
+            className="p3-success"
+            role="status"
+            ref={successRef}
+            tabIndex={-1}
+            style={{ scrollMarginTop: 96 }}
+          >
             <h2>{t(lang, "✓ Request received", "✓ অনুরোধ পৌঁছেছে")}</h2>
             <p>
               {t(
@@ -825,8 +891,8 @@ export function BookPage() {
           <article className="info-card">
             <h3>{t(lang, "Email", "ইমেইল")}</h3>
             <p>{t(lang, "Message us by email.", "ইমেইলে মেসেজ দিন।")}</p>
-            <a className="card-link" href={EMAIL_LINK} target="_blank" rel="noopener">
-              Email · {t(lang, "Email us", "ইমেইল করুন")} →
+            <a className="card-link" href={EMAIL_LINK}>
+              {t(lang, "Email us", "ইমেইল করুন")} →
             </a>
           </article>
           <article className="info-card">
@@ -896,6 +962,16 @@ export function TicketsPage() {
     "idle" | "checking" | "found" | "notfound" | "error"
   >("idle");
   const [lookupResult, setLookupResult] = useState<TicketLookupResult | null>(null);
+  const successRef = useRef<HTMLDivElement>(null);
+  const lookupResultRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (state === "done") focusAndScroll(successRef.current);
+  }, [state]);
+
+  useEffect(() => {
+    if (lookupState === "found") focusAndScroll(lookupResultRef.current);
+  }, [lookupState]);
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -984,7 +1060,13 @@ export function TicketsPage() {
       <section className="page-section">
         <h2>{t(lang, "Open a new ticket", "নতুন টিকিট খুলুন")}</h2>
         {state === "done" ? (
-          <div className="p3-success" role="status">
+          <div
+            className="p3-success"
+            role="status"
+            ref={successRef}
+            tabIndex={-1}
+            style={{ scrollMarginTop: 96 }}
+          >
             <h3>{t(lang, "✓ Ticket created", "✓ টিকিট তৈরি হয়েছে")}</h3>
             {reference ? (
               <>
@@ -1136,7 +1218,13 @@ export function TicketsPage() {
         </form>
 
         {lookupState === "found" && lookupResult && (
-          <div className="p3-ticket-result" role="status">
+          <div
+            className="p3-ticket-result"
+            role="status"
+            ref={lookupResultRef}
+            tabIndex={-1}
+            style={{ scrollMarginTop: 96 }}
+          >
             <p className="launcher-status">{lookupResult.status}</p>
             {lookupResult.subject && <h3>{lookupResult.subject}</h3>}
             {lookupResult.updatedAt && (
@@ -1196,8 +1284,8 @@ export function TicketsPage() {
           <article className="info-card">
             <h3>{t(lang, "Email", "ইমেইল")}</h3>
             <p>{t(lang, "Quick questions? Email us.", "দ্রুত প্রশ্ন? ইমেইল করুন।")}</p>
-            <a className="card-link" href={EMAIL_LINK} target="_blank" rel="noopener">
-              Email · {t(lang, "Email us", "ইমেইল করুন")} →
+            <a className="card-link" href={EMAIL_LINK}>
+              {t(lang, "Email us", "ইমেইল করুন")} →
             </a>
           </article>
           <article className="info-card">

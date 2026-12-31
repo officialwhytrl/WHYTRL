@@ -6,6 +6,7 @@ import { t } from "@/lib/i18n";
 import { useLang } from "@/lib/language";
 import { searchSite } from "@/lib/site-nav";
 import { logSearch } from "@/lib/search-log-client";
+import { lockBodyScroll } from "./ScrollReveal";
 
 interface Command {
   id: string;
@@ -29,24 +30,58 @@ export function CommandPalette() {
   const [active, setActive] = useState(0);
   const [recent, setRecent] = useState<string[]>([]);
   const inputRef = useRef<HTMLInputElement>(null);
+  // Element that had focus before the palette opened; focus returns
+  // there on dismiss (Esc / backdrop / toggle / action), not on
+  // navigation, where the new page should take focus.
+  const triggerRef = useRef<HTMLElement | null>(null);
+
+  const openPalette = useCallback(() => {
+    triggerRef.current =
+      document.activeElement instanceof HTMLElement
+        ? document.activeElement
+        : null;
+    setOpen(true);
+  }, []);
+
+  const closePalette = useCallback((restoreFocus = true) => {
+    setOpen(false);
+    if (restoreFocus) {
+      const trigger = triggerRef.current;
+      if (trigger && document.contains(trigger)) {
+        trigger.focus({ preventScroll: true });
+      }
+    }
+    triggerRef.current = null;
+  }, []);
+
+  const openRef = useRef(false);
+  useEffect(() => {
+    openRef.current = open;
+  }, [open ]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
-        setOpen((o) => !o);
-      } else if (e.key === "Escape") {
-        setOpen(false);
+        if (openRef.current) closePalette();
+        else openPalette();
+      } else if (e.key === "Escape" && openRef.current) {
+        closePalette();
       }
     };
-    const onOpen = () => setOpen(true);
+    const onOpen = () => openPalette();
     document.addEventListener("keydown", onKey);
     window.addEventListener("whytrl-open-palette", onOpen);
     return () => {
       document.removeEventListener("keydown", onKey);
       window.removeEventListener("whytrl-open-palette", onOpen);
     };
-  }, []);
+  }, [openPalette, closePalette]);
+
+  useEffect(() => {
+    if (!open) return;
+    return lockBodyScroll();
+  }, [open ]);
 
   useEffect(() => {
     if (open) {
@@ -70,10 +105,10 @@ export function CommandPalette() {
       } catch {
         // ignore
       }
-      setOpen(false);
+      closePalette(false);
       router.push(href);
     },
-    [router],
+    [router, closePalette],
   );
 
   const commands = useMemo<Command[]>(() => {
@@ -86,14 +121,14 @@ export function CommandPalette() {
           const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
           document.documentElement.dataset.theme = next;
           try { window.localStorage.setItem("whytrl-theme", next); } catch { /* ignore */ }
-          setOpen(false);
+          closePalette();
         },
       },
       {
         id: "lang",
         title: lang === "bn" ? "Switch to English" : "বাংলায় বদলান",
         hint: t(lang, "Action", "অ্যাকশন"),
-        run: () => { setLang(lang === "bn" ? "en" : "bn"); setOpen(false); },
+        run: () => { setLang(lang === "bn" ? "en" : "bn"); closePalette(); },
       },
       { id: "contact", title: t(lang, "Start a project / Contact", "প্রজেক্ট শুরু / যোগাযোগ"), hint: "/contact", run: () => go("/contact") },
       { id: "login", title: t(lang, "Sign in", "সাইন ইন"), hint: "/login", run: () => go("/login") },
@@ -121,14 +156,14 @@ export function CommandPalette() {
       run: () => go(r.href),
     }));
     return [...matchedActions, ...results];
-  }, [query, lang, recent, go, setLang]);
+  }, [query, lang, recent, go, setLang, closePalette]);
 
   useEffect(() => setActive(0), [query]);
 
   if (!open) return null;
 
   return (
-    <div className="palette-backdrop" onClick={() => setOpen(false)}>
+    <div className="palette-backdrop" onClick={() => closePalette()}>
       <div
         className="palette"
         role="dialog"

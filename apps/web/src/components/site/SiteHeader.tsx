@@ -13,8 +13,10 @@ import { t, type Lang } from "@/lib/i18n";
 import { useLang } from "@/lib/language";
 import { NAV_GROUPS, searchSite, type SearchEntry } from "@/lib/site-nav";
 import { InstallAppButton } from "@/components/widgets/InstallApp";
+import { lockBodyScroll } from "@/components/widgets/ScrollReveal";
 
 type Theme = "light" | "dark";
+
 
 function useTheme() {
   const [theme, setTheme] = useState<Theme>("light");
@@ -65,6 +67,17 @@ export function SiteHeader({
   const [activeIdx, setActiveIdx] = useState(-1);
   const searchInputRef = useRef<HTMLInputElement>(null);
   const headerRef = useRef<HTMLElement>(null);
+  const burgerRef = useRef<HTMLButtonElement>(null);
+  // When a mega panel was opened by hover, an immediate click on its
+  // top-level item must not slam it shut (it navigates instead, or,
+  // for the group without a landing page, simply keeps it open).
+  const hoverOpenedAt = useRef(0);
+
+  // Mobile menu: lock page scroll behind it (the menu itself scrolls).
+  useEffect(() => {
+    if (!menuOpen) return;
+    return lockBodyScroll();
+  }, [menuOpen]);
 
   const closeAll = useCallback(() => {
     setOpenGroup(null);
@@ -131,7 +144,11 @@ export function SiteHeader({
       <header
         ref={headerRef}
         onKeyDown={(e) => {
-          if (e.key === "Escape") closeAll();
+          if (e.key === "Escape") {
+            const wasMenuOpen = menuOpen;
+            closeAll();
+            if (wasMenuOpen) burgerRef.current?.focus();
+          }
         }}
       >
         <div className="wrap nav">
@@ -155,23 +172,55 @@ export function SiteHeader({
               <div
                 key={group.id}
                 className="mega-item"
-                onMouseEnter={() => setOpenGroup(group.id)}
+                onMouseEnter={() => {
+                  hoverOpenedAt.current = Date.now();
+                  setOpenGroup(group.id);
+                }}
                 onMouseLeave={() => setOpenGroup(null)}
-              >
-                <button
-                  type="button"
-                  className="mega-btn"
-                  aria-haspopup="true"
-                  aria-expanded={openGroup === group.id}
-                  onClick={() =>
-                    setOpenGroup(openGroup === group.id ? null : group.id)
+                onFocus={() => setOpenGroup(group.id)}
+                onBlur={(e) => {
+                  if (!e.currentTarget.contains(e.relatedTarget as Node)) {
+                    setOpenGroup(null);
                   }
-                >
-                  {t(lang, group.en, group.bn)}
-                  <span aria-hidden="true" className="mega-caret">▾</span>
-                </button>
+                }}
+              >
+                {group.href ? (
+                  <Link
+                    href={group.href}
+                    className="mega-btn"
+                    aria-haspopup="true"
+                    aria-expanded={openGroup === group.id}
+                    aria-controls={`mega-panel-${group.id}`}
+                    onClick={() => setOpenGroup(null)}
+                  >
+                    {t(lang, group.en, group.bn)}
+                    <span aria-hidden="true" className="mega-caret">▾</span>
+                  </Link>
+                ) : (
+                  <button
+                    type="button"
+                    className="mega-btn"
+                    aria-haspopup="true"
+                    aria-expanded={openGroup === group.id}
+                    aria-controls={`mega-panel-${group.id}`}
+                    onClick={() => {
+                      // Hover just opened it: this click keeps it open
+                      // instead of toggling it shut under the pointer.
+                      if (
+                        openGroup === group.id &&
+                        Date.now() - hoverOpenedAt.current < 400
+                      ) {
+                        return;
+                      }
+                      setOpenGroup(openGroup === group.id ? null : group.id);
+                    }}
+                  >
+                    {t(lang, group.en, group.bn)}
+                    <span aria-hidden="true" className="mega-caret">▾</span>
+                  </button>
+                )}
                 {openGroup === group.id && (
-                  <div className="mega-panel" role="menu">
+                  <div className="mega-panel" id={`mega-panel-${group.id}`} role="menu">
                     {group.links.map((link) => (
                       <Link
                         key={link.href + link.en}
@@ -273,12 +322,18 @@ export function SiteHeader({
 
             <button
               type="button"
+              ref={burgerRef}
               className="burger"
-              aria-label={menuOpen ? "Close menu" : "Open menu"}
+              aria-label={
+                menuOpen
+                  ? t(lang, "Close menu", "মেনু বন্ধ করুন")
+                  : t(lang, "Open menu", "মেনু খুলুন")
+              }
               aria-expanded={menuOpen}
+              aria-controls="mobile-menu"
               onClick={() => setMenuOpen((open) => !open)}
             >
-              ☰
+              <span aria-hidden="true">{menuOpen ? "✕" : "☰"}</span>
             </button>
           </div>
         </div>
@@ -345,10 +400,21 @@ export function SiteHeader({
           </div>
         )}
 
-        <div className={`mobile-menu${menuOpen ? " open" : ""}`}>
+        <div className={`mobile-menu${menuOpen ? " open" : ""}`} id="mobile-menu">
           {NAV_GROUPS.map((group) => (
             <div key={group.id} className="mobile-group">
-              <p className="mobile-group-title">{t(lang, group.en, group.bn)}</p>
+              {group.href ? (
+                <Link
+                  className="mobile-group-title"
+                  href={group.href}
+                  onClick={() => setMenuOpen(false)}
+                >
+                  <span>{t(lang, group.en, group.bn)}</span>
+                  <span aria-hidden="true">→</span>
+                </Link>
+              ) : (
+                <p className="mobile-group-title">{t(lang, group.en, group.bn)}</p>
+              )}
               {group.links.map((link) => (
                 <Link key={link.href + link.en} href={link.href} onClick={() => setMenuOpen(false)}>
                   {t(lang, link.en, link.bn)}

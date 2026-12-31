@@ -8,7 +8,13 @@ import { useLang } from "@/lib/language";
 const KEY = "whytrl-cookie-notice";
 
 /** Honest cookie notice: WHYTRL uses essential cookies only. */
-export function CookieNotice() {
+export function CookieNotice({
+  onVisibilityChange,
+}: {
+  /** Lets GlobalWidgets hold the install prompt until this is gone,
+   *  so the two bottom-corner cards never overlap. */
+  onVisibilityChange?: (visible: boolean) => void;
+} = {}) {
   const { lang } = useLang();
   const [visible, setVisible] = useState(false);
 
@@ -20,6 +26,10 @@ export function CookieNotice() {
     }
   }, []);
 
+  useEffect(() => {
+    onVisibilityChange?.(visible);
+  }, [visible, onVisibilityChange]);
+
   if (!visible) return null;
 
   const dismiss = () => {
@@ -29,6 +39,13 @@ export function CookieNotice() {
       // ignore
     }
     setVisible(false);
+    // The dismiss button unmounts; keep keyboard focus somewhere
+    // sensible instead of dropping it to <body>.
+    const main = document.querySelector<HTMLElement>("#main-content");
+    if (main) {
+      if (!main.hasAttribute("tabindex")) main.tabIndex = -1;
+      main.focus({ preventScroll: true });
+    }
   };
 
   return (

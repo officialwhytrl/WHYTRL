@@ -26,6 +26,7 @@ const TYPE_BN: Record<string, string> = {
   "Cyberlocked — security platform enquiry": "Cyberlocked — সিকিউরিটি প্ল্যাটফর্ম সম্পর্কে",
   "FIDARAR AI enquiry": "FIDARAR AI সম্পর্কে",
   "FIDARAR Business enquiry": "FIDARAR Business সম্পর্কে",
+  "WHYTRL Code enquiry": "WHYTRL Code সম্পর্কে",
   "Course enquiry": "কোর্স সম্পর্কে জানতে চাই",
   "Something else": "অন্য কিছু",
 };
@@ -47,10 +48,13 @@ export function ContactSection({
   lang,
   prefill,
   turnstileSiteKey,
+  onMessageChange,
 }: {
   lang: Lang;
   prefill: EnquiryPrefill | null;
   turnstileSiteKey: string | undefined;
+  /** Lets the homepage preserve a typed draft across Ask/Start navigation. */
+  onMessageChange?: (message: string) => void;
 }) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -89,10 +93,20 @@ export function ContactSection({
     return next;
   }
 
+  // Remember the last message a prefill put in the box, so a later prefill
+  // may replace its own text but never something the user wrote themselves.
+  const appliedPrefillMessage = useRef<string | null>(null);
   useEffect(() => {
     if (!prefill) return;
-    setType(prefill.type);
-    setMessage(prefill.message);
+    if ((ENQUIRY_TYPES as readonly string[]).includes(prefill.type)) {
+      setType(prefill.type);
+    }
+    setMessage((prev) => {
+      const userWrote =
+        prev.trim() !== "" && prev !== appliedPrefillMessage.current;
+      return userWrote ? prev : prefill.message;
+    });
+    appliedPrefillMessage.current = prefill.message;
     setCourseName(prefill.courseName ?? "");
     setStatus(null);
   }, [prefill]);
@@ -175,6 +189,7 @@ export function ContactSection({
         ),
       });
       setMessage("");
+      onMessageChange?.("");
       setCourseName("");
     } catch (err) {
       setStatus({
@@ -385,7 +400,10 @@ export function ContactSection({
               minLength={5}
               maxLength={4000}
               value={message}
-              onChange={(e) => setMessage(e.target.value)}
+              onChange={(e) => {
+                setMessage(e.target.value);
+                onMessageChange?.(e.target.value);
+              }}
               placeholder={t(
                 lang,
                 "What should it do? Who is it for?",

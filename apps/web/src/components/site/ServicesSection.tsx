@@ -9,7 +9,7 @@ export function ServicesSection({
   onStart,
 }: {
   lang: Lang;
-  onStart: (briefType: string) => void;
+  onStart: (briefType: string, message: string) => void;
 }) {
   const [open, setOpen] = useState(0);
 
@@ -46,6 +46,7 @@ export function ServicesSection({
                   type="button"
                   className="svc-head"
                   aria-expanded={isOpen}
+                  aria-controls={`svc-details-${i}`}
                   onClick={() => setOpen(isOpen ? -1 : i)}
                 >
                   <span className="s-no">0{i + 1}</span>
@@ -55,12 +56,19 @@ export function ServicesSection({
                   </span>
                   <span className="plus">+</span>
                 </button>
-                <div className="svc-body">
+                <div className="svc-body" id={`svc-details-${i}`}>
                   <p>{copy.m}</p>
                   <button
                     type="button"
                     className="btn blue small"
-                    onClick={() => onStart(service.brief)}
+                    onClick={() =>
+                      onStart(
+                        service.brief,
+                        lang === "bn"
+                          ? `আমি ${copy.t} দিয়ে শুরু করতে চাই।`
+                          : `I would like to start with ${copy.t}.`,
+                      )
+                    }
                   >
                     {t(lang, "Start with this", "এটি দিয়ে শুরু করুন")} →
                   </button>

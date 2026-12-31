@@ -9,7 +9,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { t } from "@/lib/i18n";
 import { useLang } from "@/lib/language";
 import {
@@ -53,6 +53,18 @@ function Honeypot({
       className="honeypot"
     />
   );
+}
+
+/**
+ * Bring a just-appeared block (PDF viewer, form success) into view and
+ * move keyboard/screen-reader focus to it, so tapping on mobile
+ * visibly does something instead of changing content off-screen.
+ */
+function focusAndScroll(el: HTMLElement | null) {
+  if (!el) return;
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  el.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+  el.focus({ preventScroll: true });
 }
 
 /* ------------------------------------------------------------------ */
@@ -114,7 +126,7 @@ export function CourseDetail({ course }: { course: Course }) {
               {t(lang, `Ask about ${course.name}`, `${course.name} সম্পর্কে জানতে চাই`)} →
             </button>
             <a className="btn" href="mailto:officialwhytrl@gmail.com">
-              ✉ Email us
+              ✉ {t(lang, "Email us", "ইমেইল করুন")}
             </a>
             <SavedButton
               item={{
@@ -221,6 +233,20 @@ function CourseResources({
   const { lang } = useLang();
   const [viewing, setViewing] = useState<CourseResource | null>(null);
   const [showAll, setShowAll] = useState(false);
+  const viewerRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement | null>(null);
+
+  // The viewer renders below the resource grid, so on mobile a tap
+  // looked like it did nothing. Scroll it into view and focus it.
+  useEffect(() => {
+    if (viewing) focusAndScroll(viewerRef.current);
+  }, [viewing]);
+
+  const closeViewer = () => {
+    setViewing(null);
+    // Return focus to the button that opened the viewer.
+    window.requestAnimationFrame(() => triggerRef.current?.focus());
+  };
   const outline: CourseResource = {
     title: t(
       lang,
@@ -245,6 +271,24 @@ function CourseResources({
         : t(lang, "Advanced", "উন্নত");
   const kindLabel = (k: CourseResource["kind"]) =>
     k === "pdf" ? "PDF" : k === "book" ? t(lang, "Book", "বই") : t(lang, "Docs", "ডক্স");
+  // Only same-origin files (the WHYTRL outline) can truly download via
+  // the `download` attribute; publisher PDFs open on the publisher site.
+  const isOwnFile = (url: string) => url.startsWith("/");
+  const downloadLink = (r: CourseResource) =>
+    isOwnFile(r.url) ? (
+      <a className="btn small" href={r.url} download>
+        {t(lang, "Download PDF", "PDF ডাউনলোড")}
+      </a>
+    ) : (
+      <a
+        className="btn small"
+        href={r.url}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {t(lang, "Download at publisher", "প্রকাশকের সাইট থেকে ডাউনলোড")} ↗
+      </a>
+    );
 
   return (
     <section className="page-section" aria-labelledby="course-resources-h">
@@ -277,7 +321,12 @@ function CourseResources({
                 <button
                   type="button"
                   className="btn primary small"
-                  onClick={() => setViewing(r)}
+                  aria-expanded={viewing?.url === r.url}
+                  aria-controls="course-pdf-viewer"
+                  onClick={(e) => {
+                    triggerRef.current = e.currentTarget;
+                    setViewing(r);
+                  }}
                 >
                   {t(lang, "Read PDF here", "এখানে PDF পড়ুন")}
                 </button>
@@ -290,11 +339,7 @@ function CourseResources({
               >
                 {t(lang, "Open", "খুলুন")} ↗
               </a>
-              {r.kind === "pdf" ? (
-                <a className="btn small" href={r.url} download>
-                  {t(lang, "Download", "ডাউনলোড")}
-                </a>
-              ) : null}
+              {r.kind === "pdf" ? downloadLink(r) : null}
             </div>
           </article>
         ))}
@@ -319,6 +364,10 @@ function CourseResources({
 
       {viewing ? (
         <div
+          id="course-pdf-viewer"
+          ref={viewerRef}
+          tabIndex={-1}
+          style={{ scrollMarginTop: 96 }}
           className="p4-pdf-viewer"
           role="dialog"
           aria-modal="false"
@@ -335,10 +384,11 @@ function CourseResources({
               >
                 {t(lang, "Open in new tab", "নতুন ট্যাবে খুলুন")} ↗
               </a>
+              {downloadLink(viewing)}
               <button
                 type="button"
                 className="btn small"
-                onClick={() => setViewing(null)}
+                onClick={closeViewer}
               >
                 {t(lang, "Close", "বন্ধ করুন")} ✕
               </button>
@@ -391,7 +441,12 @@ export function QuotePage() {
   const [resetKey, setResetKey] = useState(0);
   const [state, setState] = useState<"idle" | "sending" | "done" | "error">("idle");
   const [error, setError] = useState("");
+  const successRef = useRef<HTMLDivElement>(null);
   const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
+
+  useEffect(() => {
+    if (state === "done") focusAndScroll(successRef.current);
+  }, [state]);
 
   const estimate = useMemo(
     () => estimateQuote({ siteType, pages, features }),
@@ -450,7 +505,13 @@ export function QuotePage() {
       leadBn="কাজের পরিধি বেছে নিন এবং সৎ পরিশ্রমের ধারণা দেখুন। এটি কোনো দাম নয় — আপনার কেন নিয়ে আলোচনার পর চূড়ান্ত কোট ঠিক হবে।"
     >
       {state === "done" ? (
-        <div className="p4-success" role="status">
+        <div
+          className="p4-success"
+          role="status"
+          ref={successRef}
+          tabIndex={-1}
+          style={{ scrollMarginTop: 96 }}
+        >
           <h2>{t(lang, "✓ Estimate sent", "✓ এস্টিমেট পাঠানো হয়েছে")}</h2>
           <p>
             {t(
@@ -615,7 +676,12 @@ function ApplicationForm({
   const [resetKey, setResetKey] = useState(0);
   const [state, setState] = useState<"idle" | "sending" | "done" | "error">("idle");
   const [error, setError] = useState("");
+  const successRef = useRef<HTMLDivElement>(null);
   const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
+
+  useEffect(() => {
+    if (state === "done") focusAndScroll(successRef.current);
+  }, [state]);
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -655,7 +721,13 @@ function ApplicationForm({
 
   if (state === "done") {
     return (
-      <div className="p4-success" role="status">
+      <div
+        className="p4-success"
+        role="status"
+        ref={successRef}
+        tabIndex={-1}
+        style={{ scrollMarginTop: 96 }}
+      >
         <h2>{t(lang, "✓ Application received", "✓ আবেদন পৌঁছেছে")}</h2>
         <p>{t(lang, successEn, successBn)}</p>
       </div>
