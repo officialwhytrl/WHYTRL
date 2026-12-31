@@ -21,12 +21,12 @@ export const roadmap: RoadmapStep[] = [
     "en": {
       "w": "Now · With URDHO",
       "t": "Products in public",
-      "x": "The URDHO website, the Encrypter and the official WHYTRL platform — with the WHYTRL product family taking shape: Cyberlocked, FIDARAR AI and FIDARAR Business."
+      "x": "The URDHO website, the Encrypter and the official WHYTRL platform — with the WHYTRL product family taking shape: Cyberlocked, FIDARAR AI, FIDARAR Business and WHYTRL Code."
     },
     "bn": {
       "w": "এখন · URDHO-র সাথে",
       "t": "সবার জন্য প্রোডাক্ট",
-      "x": "URDHO ওয়েবসাইট, Encrypter এবং অফিসিয়াল WHYTRL প্ল্যাটফর্ম — সাথে আকার নিচ্ছে WHYTRL প্রোডাক্ট পরিবার: Cyberlocked, FIDARAR AI ও FIDARAR Business।"
+      "x": "URDHO ওয়েবসাইট, Encrypter এবং অফিসিয়াল WHYTRL প্ল্যাটফর্ম — সাথে আকার নিচ্ছে WHYTRL প্রোডাক্ট পরিবার: Cyberlocked, FIDARAR AI, FIDARAR Business ও WHYTRL Code।"
     }
   },
   {

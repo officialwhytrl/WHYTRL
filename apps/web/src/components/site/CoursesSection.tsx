@@ -166,8 +166,8 @@ export function CoursesSection({
         <p className="course-hint">
           {t(
             lang,
-            "Tap a course and we will pre-fill the contact form below — then send it to us on WhatsApp or email.",
-            "একটি কোর্সে ট্যাপ করুন, নিচের যোগাযোগ ফর্মটি তৈরি করে দেব — তারপর WhatsApp বা ইমেইলে পাঠিয়ে দিন।",
+            "Tap any course to open its details page — with PDFs and learning resources inside.",
+            "যেকোনো কোর্সে চাপ দিলে তার details page খুলবে — ভিতরে PDF ও শেখার রিসোর্সসহ।",
           )}
         </p>
         <p className="course-note">

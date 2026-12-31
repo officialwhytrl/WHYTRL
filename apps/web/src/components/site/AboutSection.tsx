@@ -26,7 +26,7 @@ export function AboutSection({ lang }: { lang: Lang }) {
           </div>
           <div className={"fact-row"}>
             <small>{lang === "en" ? "Products" : "প্রোডাক্ট"}</small>
-            <b>Cyberlocked · FIDARAR AI · FIDARAR Business</b>
+            <b>Cyberlocked · FIDARAR AI · FIDARAR Business · WHYTRL Code</b>
           </div>
           <div className={"fact-row"}>
             <small>{lang === "en" ? "Partner" : "পার্টনার"}</small>

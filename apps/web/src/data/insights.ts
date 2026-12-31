@@ -47,9 +47,9 @@ export const insights: Insight[] = [
     en: {
       title: "One lab, a growing product family",
       summary:
-        "Cyberlocked, FIDARAR AI and FIDARAR Business: why WHYTRL builds products under one roof instead of one app at a time.",
+        "Cyberlocked, FIDARAR AI, FIDARAR Business and WHYTRL Code: why WHYTRL builds products under one roof instead of one app at a time.",
       body: [
-        "WHYTRL is building a family of products rather than a single app: Cyberlocked, an advanced security system platform; FIDARAR AI, our artificial intelligence project; and FIDARAR Business, a chat-first business communication platform. Our partner URDHO builds alongside us — two brands, one direction.",
+        "WHYTRL is building a family of products rather than a single app: Cyberlocked, an advanced security system platform; FIDARAR AI, our artificial intelligence project; FIDARAR Business, a chat-first business communication platform; and WHYTRL Code, our code editor for the web. Our partner URDHO builds alongside us — two brands, one direction.",
         "A family shares foundations. The account system, security thinking and design language we build for one product make the next one stronger. This very website runs on that shared platform: Google and Microsoft sign-in, bot protection, an admin panel and a bilingual interface, engineered once and reused.",
         "We are deliberately careful about promises. We do not publish feature lists, prices or launch dates for products until they can be judged on what they actually do. When there is something real to announce, it will appear in our newsroom first.",
       ],
@@ -57,9 +57,9 @@ export const insights: Insight[] = [
     bn: {
       title: "একটি ল্যাব, বেড়ে ওঠা প্রোডাক্ট পরিবার",
       summary:
-        "Cyberlocked, FIDARAR AI ও FIDARAR Business: WHYTRL কেন একটা একটা অ্যাপ না বানিয়ে এক ছাদের নিচে প্রোডাক্ট পরিবার গড়ছে।",
+        "Cyberlocked, FIDARAR AI, FIDARAR Business ও WHYTRL Code: WHYTRL কেন একটা একটা অ্যাপ না বানিয়ে এক ছাদের নিচে প্রোডাক্ট পরিবার গড়ছে।",
       body: [
-        "WHYTRL একটা অ্যাপ নয়, প্রোডাক্টের একটি পরিবার গড়ছে: Cyberlocked, একটি অ্যাডভান্সড সিকিউরিটি সিস্টেম প্ল্যাটফর্ম; FIDARAR AI, আমাদের কৃত্রিম বুদ্ধিমত্তা প্রজেক্ট; আর FIDARAR Business, চ্যাট-ফার্স্ট বিজনেস কমিউনিকেশন প্ল্যাটফর্ম। আমাদের পার্টনার URDHO পাশাপাশি বানাচ্ছে — দুটি ব্র্যান্ড, একটি দিক।",
+        "WHYTRL একটা অ্যাপ নয়, প্রোডাক্টের একটি পরিবার গড়ছে: Cyberlocked, একটি অ্যাডভান্সড সিকিউরিটি সিস্টেম প্ল্যাটফর্ম; FIDARAR AI, আমাদের কৃত্রিম বুদ্ধিমত্তা প্রজেক্ট; FIDARAR Business, চ্যাট-ফার্স্ট বিজনেস কমিউনিকেশন প্ল্যাটফর্ম; আর WHYTRL Code, ওয়েবের জন্য আমাদের কোড এডিটর। আমাদের পার্টনার URDHO পাশাপাশি বানাচ্ছে — দুটি ব্র্যান্ড, একটি দিক।",
         "পরিবার মানে ভাগ করা ভিত্তি। এক প্রোডাক্টের জন্য বানানো অ্যাকাউন্ট সিস্টেম, নিরাপত্তা-চিন্তা আর ডিজাইন ভাষা পরেরটাকে শক্তিশালী করে। এই ওয়েবসাইটটাই সেই ভাগ করা প্ল্যাটফর্মে চলে: Google ও Microsoft সাইন-ইন, বট সুরক্ষা, অ্যাডমিন প্যানেল আর দুই ভাষার ইন্টারফেস — একবার তৈরি, বারবার ব্যবহার।",
         "প্রতিশ্রুতির ব্যাপারে আমরা ইচ্ছা করেই সতর্ক। প্রোডাক্ট আসলে কী করতে পারে তার ভিত্তিতে বিচার করার মতো না হওয়া পর্যন্ত ফিচারের তালিকা, দাম বা লঞ্চের তারিখ প্রকাশ করি না। ঘোষণা করার মতো বাস্তব কিছু থাকলে তা প্রথমে আমাদের নিউজরুমেই আসবে।",
       ],

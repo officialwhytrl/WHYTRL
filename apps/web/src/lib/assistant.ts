@@ -97,8 +97,8 @@ export function answerQuestion(question: string, lang: Lang): AssistantAnswer {
   if (/(product|প্রোডাক্ট)/.test(q)) {
     return {
       text: bn
-        ? "WHYTRL প্রোডাক্ট পরিবারে আছে Cyberlocked (অ্যাডভান্সড সিকিউরিটি সিস্টেম প্ল্যাটফর্ম), FIDARAR AI (কৃত্রিম বুদ্ধিমত্তা প্রজেক্ট) ও FIDARAR Business (চ্যাট-ফার্স্ট বিজনেস প্ল্যাটফর্ম)। পার্টনার URDHO-ও আছে।"
-        : "The WHYTRL product family: Cyberlocked (advanced security system platform), FIDARAR AI (artificial intelligence project) and FIDARAR Business (chat-first business platform), plus our partner URDHO.",
+        ? "WHYTRL প্রোডাক্ট পরিবারে আছে Cyberlocked (অ্যাডভান্সড সিকিউরিটি সিস্টেম প্ল্যাটফর্ম), FIDARAR AI (কৃত্রিম বুদ্ধিমত্তা প্রজেক্ট), FIDARAR Business (চ্যাট-ফার্স্ট বিজনেস প্ল্যাটফর্ম) ও WHYTRL Code (ওয়েবের জন্য কোড এডিটর)। পার্টনার URDHO-ও আছে।"
+        : "The WHYTRL product family: Cyberlocked (advanced security system platform), FIDARAR AI (artificial intelligence project), FIDARAR Business (chat-first business platform) and WHYTRL Code (code editor for the web), plus our partner URDHO.",
       links: [{ href: "/products", label: bn ? "সব প্রোডাক্ট" : "All products" }],
       matched: true,
     };
@@ -116,8 +116,8 @@ export function answerQuestion(question: string, lang: Lang): AssistantAnswer {
     return {
       text: course
         ? bn
-          ? `হ্যাঁ, ${course.name} আমাদের ১৪৬টি কোর্স বিষয়ের তালিকায় আছে। কোর্স পেজে কার্ডে ট্যাপ করলেই জিজ্ঞাসার ফর্ম তৈরি হয়ে যাবে।`
-          : `Yes — ${course.name} is in our catalogue of 146 course subjects. Tap its card on the courses page and the enquiry form is pre-filled for you.`
+          ? `হ্যাঁ, ${course.name} আমাদের ১৪৬টি কোর্স বিষয়ের তালিকায় আছে। কার্ডে ট্যাপ করলে বিবরণ পেজ খুলবে — সেখানে ফ্রি PDF ও অফিসিয়াল রিসোর্স পড়তে পারবেন।`
+          : `Yes — ${course.name} is in our catalogue of 146 course subjects. Tap its card to open the detail page with free PDFs and official resources to read.`
         : bn
           ? "আমাদের তালিকায় ১৪৬টি কোর্স বিষয় আছে — প্রোগ্রামিং ভাষা থেকে ডিজাইন পর্যন্ত। কোর্স পেজে খুঁজে দেখুন, পছন্দেরটা সেভও করে রাখতে পারবেন।"
           : "Our catalogue lists 146 course subjects, from programming languages to design. Search the courses page — you can also bookmark subjects to your saved list.",

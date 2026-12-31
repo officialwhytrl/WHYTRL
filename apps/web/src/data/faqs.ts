@@ -56,11 +56,11 @@ export const faqs: Faq[] = [
   {
     "en": {
       "q": "What products is WHYTRL building?",
-      "a": "Three projects form the WHYTRL product ecosystem: Cyberlocked, an advanced security system platform; FIDARAR AI, our artificial intelligence project; and FIDARAR Business, a chat-first business communication platform. For the latest on any of them, message us on WhatsApp (01595-163116) or email officialwhytrl@gmail.com."
+      "a": "Four products form the WHYTRL product ecosystem: Cyberlocked, an advanced security system platform; FIDARAR AI, our artificial intelligence project; FIDARAR Business, a chat-first business communication platform; and WHYTRL Code, our code editor for the web with FIDARAR AI built in. For the latest on any of them, message us on WhatsApp (01595-163116) or email officialwhytrl@gmail.com."
     },
     "bn": {
       "q": "WHYTRL কী কী প্রোডাক্ট বানাচ্ছে?",
-      "a": "তিনটি প্রজেক্ট মিলে WHYTRL-এর প্রোডাক্ট ইকোসিস্টেম: Cyberlocked, একটি অ্যাডভান্সড সিকিউরিটি সিস্টেম প্ল্যাটফর্ম; FIDARAR AI, আমাদের কৃত্রিম বুদ্ধিমত্তা প্রজেক্ট; এবং FIDARAR Business, একটি চ্যাট-ফার্স্ট বিজনেস কমিউনিকেশন প্ল্যাটফর্ম। যেকোনোটি সম্পর্কে সর্বশেষ জানতে WhatsApp-এ (01595-163116) মেসেজ করুন বা officialwhytrl@gmail.com-এ ইমেইল করুন।"
+      "a": "চারটি প্রোডাক্ট মিলে WHYTRL-এর প্রোডাক্ট ইকোসিস্টেম: Cyberlocked, একটি অ্যাডভান্সড সিকিউরিটি সিস্টেম প্ল্যাটফর্ম; FIDARAR AI, আমাদের কৃত্রিম বুদ্ধিমত্তা প্রজেক্ট; FIDARAR Business, একটি চ্যাট-ফার্স্ট বিজনেস কমিউনিকেশন প্ল্যাটফর্ম; এবং WHYTRL Code, ওয়েবের জন্য আমাদের কোড এডিটর, যার ভিতরে FIDARAR AI আছে। যেকোনোটি সম্পর্কে সর্বশেষ জানতে WhatsApp-এ (01595-163116) মেসেজ করুন বা officialwhytrl@gmail.com-এ ইমেইল করুন।"
     }
   }
 ];
