@@ -40,7 +40,7 @@ export async function POST(req: Request) {
     return Response.json({ error: "Human verification failed. Please try again." }, { status: 403 });
   }
   const db = getDb();
-  if (!db) return Response.json({ error: "Booking storage is not configured yet. Please reach us on WhatsApp or email instead." }, { status: 503 });
+  if (!db) return Response.json({ error: "Booking storage is not configured yet. Please reach us by email at officialwhytrl@gmail.com instead." }, { status: 503 });
   const booking = await db.bookingRequest.create({
     data: { name: input.name, email: input.email.toLowerCase(), topic: input.topic, preferredAt: input.preferredAt, message: input.message, lang: input.lang, ipHash: hashIp(ip, authSecret()) },
     select: { id: true },

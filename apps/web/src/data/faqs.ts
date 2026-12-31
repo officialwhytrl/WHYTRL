@@ -16,21 +16,21 @@ export const faqs: Faq[] = [
   {
     "en": {
       "q": "What does it cost?",
-      "a": "Pricing depends on scope. We agree deliverables and price before starting — no surprise bills. Message us on WhatsApp (01595-163116) with what you need, and we will reply with a clear quote."
+      "a": "Pricing depends on scope. We agree deliverables and price before starting — no surprise bills. Email us at officialwhytrl@gmail.com with what you need, and we will reply with a clear quote."
     },
     "bn": {
       "q": "খরচ কত?",
-      "a": "দাম নির্ভর করে কাজের পরিধির ওপর। শুরু করার আগেই ডেলিভারেবল ও দাম ঠিক করি — হঠাৎ বাড়তি বিল নয়। কী দরকার তা WhatsApp-এ (01595-163116) পাঠান, স্পষ্ট একটি কোটেশন জানিয়ে দেব।"
+      "a": "দাম নির্ভর করে কাজের পরিধির ওপর। শুরু করার আগেই ডেলিভারেবল ও দাম ঠিক করি — হঠাৎ বাড়তি বিল নয়। কী দরকার তা officialwhytrl@gmail.com-এ ইমেইল করুন, স্পষ্ট একটি কোটেশন জানিয়ে দেব।"
     }
   },
   {
     "en": {
       "q": "How do we start?",
-      "a": "Send the brief from this page — it opens WhatsApp or email with everything pre-written. We reply, ask our কেন questions, show you a quick prototype, and only then build the full thing. You see progress at every step."
+      "a": "Send the brief from this page — it opens your email with everything pre-written. We reply, ask our কেন questions, show you a quick prototype, and only then build the full thing. You see progress at every step."
     },
     "bn": {
       "q": "কীভাবে শুরু করব?",
-      "a": "এই পেজ থেকে ব্রিফ পাঠান — সব তৈরি লেখাসহ WhatsApp বা ইমেইল খুলবে। আমরা উত্তর দেব, আমাদের কেন প্রশ্নগুলো করব, দ্রুত একটি প্রোটোটাইপ দেখাব, তারপরই পুরোটা বানাব। প্রতিটি ধাপে অগ্রগতি দেখতে পাবেন।"
+      "a": "এই পেজ থেকে ব্রিফ পাঠান — সব তৈরি লেখাসহ ইমেইল খুলবে। আমরা উত্তর দেব, আমাদের কেন প্রশ্নগুলো করব, দ্রুত একটি প্রোটোটাইপ দেখাব, তারপরই পুরোটা বানাব। প্রতিটি ধাপে অগ্রগতি দেখতে পাবেন।"
     }
   },
   {
@@ -56,11 +56,11 @@ export const faqs: Faq[] = [
   {
     "en": {
       "q": "What products is WHYTRL building?",
-      "a": "Four products form the WHYTRL product ecosystem: Cyberlocked, an advanced security system platform; FIDARAR AI, our artificial intelligence project; FIDARAR Business, a chat-first business communication platform; and WHYTRL Code, our code editor for the web with FIDARAR AI built in. For the latest on any of them, message us on WhatsApp (01595-163116) or email officialwhytrl@gmail.com."
+      "a": "Four products form the WHYTRL product ecosystem: Cyberlocked, an advanced security system platform; FIDARAR AI, our artificial intelligence project; FIDARAR Business, a chat-first business communication platform; and WHYTRL Code, our code editor for the web with FIDARAR AI built in. For the latest on any of them, email us at officialwhytrl@gmail.com."
     },
     "bn": {
       "q": "WHYTRL কী কী প্রোডাক্ট বানাচ্ছে?",
-      "a": "চারটি প্রোডাক্ট মিলে WHYTRL-এর প্রোডাক্ট ইকোসিস্টেম: Cyberlocked, একটি অ্যাডভান্সড সিকিউরিটি সিস্টেম প্ল্যাটফর্ম; FIDARAR AI, আমাদের কৃত্রিম বুদ্ধিমত্তা প্রজেক্ট; FIDARAR Business, একটি চ্যাট-ফার্স্ট বিজনেস কমিউনিকেশন প্ল্যাটফর্ম; এবং WHYTRL Code, ওয়েবের জন্য আমাদের কোড এডিটর, যার ভিতরে FIDARAR AI আছে। যেকোনোটি সম্পর্কে সর্বশেষ জানতে WhatsApp-এ (01595-163116) মেসেজ করুন বা officialwhytrl@gmail.com-এ ইমেইল করুন।"
+      "a": "চারটি প্রোডাক্ট মিলে WHYTRL-এর প্রোডাক্ট ইকোসিস্টেম: Cyberlocked, একটি অ্যাডভান্সড সিকিউরিটি সিস্টেম প্ল্যাটফর্ম; FIDARAR AI, আমাদের কৃত্রিম বুদ্ধিমত্তা প্রজেক্ট; FIDARAR Business, একটি চ্যাট-ফার্স্ট বিজনেস কমিউনিকেশন প্ল্যাটফর্ম; এবং WHYTRL Code, ওয়েবের জন্য আমাদের কোড এডিটর, যার ভিতরে FIDARAR AI আছে। যেকোনোটি সম্পর্কে সর্বশেষ জানতে officialwhytrl@gmail.com-এ ইমেইল করুন।"
     }
   }
 ];

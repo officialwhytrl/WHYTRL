@@ -137,8 +137,8 @@ export function ContactSection({
       if (!res.ok) {
         throw new Error(
           data.error ??
-            t(lang, "Submission failed. Please try WhatsApp instead.",
-              "পাঠানো যায়নি। WhatsApp-এ চেষ্টা করুন।"),
+            t(lang, "Submission failed. Please email us instead.",
+              "পাঠানো যায়নি। ইমেইলে চেষ্টা করুন।"),
         );
       }
       setStatus({
@@ -204,27 +204,6 @@ export function ContactSection({
             </p>
 
             <div className="contact-rows">
-              <a
-                className="c-row"
-                href="https://wa.me/8801595163116?text=Hello%20WHYTRL!%20I%20would%20like%20to%20start%20a%20project."
-                target="_blank"
-                rel="noopener"
-              >
-                <span className="c-ico green">
-                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2Zm0 18.13h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.24-8.23 4.54 0 8.23 3.69 8.23 8.23 0 4.54-3.69 8.24-8.23 8.24Zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29Z" />
-                  </svg>
-                </span>
-                <span>
-                  <small>WhatsApp</small>
-                  <b>01595-163116</b>
-                  <span className="sub2">
-                    {t(lang, "Fastest reply — tap to chat", "সবচেয়ে দ্রুত উত্তর — চ্যাট করতে ট্যাপ করুন")}
-                  </span>
-                </span>
-                <span className="arr">↗</span>
-              </a>
-
               <a className="c-row" href="mailto:officialwhytrl@gmail.com">
                 <span className="c-ico blue">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true">
@@ -236,27 +215,25 @@ export function ContactSection({
                   <small>{t(lang, "Email", "ইমেইল")}</small>
                   <b>officialwhytrl@gmail.com</b>
                   <span className="sub2">
-                    {t(lang, "For project details & documents", "প্রজেক্টের বিস্তারিত ও ডকুমেন্টের জন্য")}
+                    {t(lang, "For projects, questions & documents", "প্রজেক্ট, প্রশ্ন ও ডকুমেন্টের জন্য")}
                   </span>
                 </span>
                 <span className="arr">↗</span>
               </a>
 
-              <a className="c-row" href="tel:+8801595163116">
+              <div className="c-row">
                 <span className="c-ico">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true">
-                    <path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" />
+                    <path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z" />
+                    <circle cx="12" cy="10" r="2.6" />
                   </svg>
                 </span>
                 <span>
-                  <small>{t(lang, "Call", "কল করুন")}</small>
-                  <b>+880 1595-163116</b>
-                  <span className="sub2">
-                    {t(lang, "Dhaka, Bangladesh · বাংলা / English", "ঢাকা, বাংলাদেশ · বাংলা / English")}
-                  </span>
+                  <small>{t(lang, "Location", "অবস্থান")}</small>
+                  <b>{t(lang, "Dhaka, Bangladesh", "ঢাকা, বাংলাদেশ")}</b>
+                  <span className="sub2">বাংলা / English</span>
                 </span>
-                <span className="arr">↗</span>
-              </a>
+              </div>
 
               <a
                 className="c-row partner-row"
@@ -290,8 +267,8 @@ export function ContactSection({
             <p>
               {t(
                 lang,
-                "Fill this in once — then send it to WHYTRL, or straight to our WhatsApp or email, ready-written.",
-                "একবার পূরণ করুন — তারপর WHYTRL-কে পাঠান, অথবা তৈরি লেখাসহ সরাসরি আমাদের WhatsApp বা ইমেইলে পাঠিয়ে দিন।",
+                "Fill this in once — then send it to WHYTRL, or straight to our email, ready-written.",
+                "একবার পূরণ করুন — তারপর WHYTRL-কে পাঠান, অথবা তৈরি লেখাসহ সরাসরি আমাদের ইমেইলে পাঠিয়ে দিন।",
               )}
             </p>
 
@@ -397,14 +374,6 @@ export function ContactSection({
                   ? t(lang, "Sending…", "পাঠানো হচ্ছে…")
                   : t(lang, "Send to WHYTRL", "WHYTRL-কে পাঠান")}
               </button>
-              <a
-                className="btn wa"
-                href={`https://wa.me/8801595163116?text=${encodeURIComponent(briefText)}`}
-                target="_blank"
-                rel="noopener"
-              >
-                {t(lang, "Send via WhatsApp", "WhatsApp-এ পাঠান")}
-              </a>
               <div className="row2">
                 <a
                   className="btn"
@@ -433,8 +402,8 @@ export function ContactSection({
             <div className="brief-note">
               {t(
                 lang,
-                "Protected by Cloudflare Turnstile human verification. WhatsApp/email buttons open your app with the brief pre-written.",
-                "Cloudflare Turnstile মানব যাচাই দ্বারা সুরক্ষিত। WhatsApp/ইমেইল বাটনে ব্রিফ তৈরি অবস্থায় আপনার অ্যাপ খুলবে।",
+                "Protected by Cloudflare Turnstile human verification. The email button opens your app with the brief pre-written.",
+                "Cloudflare Turnstile মানব যাচাই দ্বারা সুরক্ষিত। ইমেইল বাটনে ব্রিফ তৈরি অবস্থায় আপনার অ্যাপ খুলবে।",
               )}
             </div>
           </form>

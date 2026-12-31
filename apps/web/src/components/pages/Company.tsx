@@ -253,8 +253,8 @@ export function NewsroomPage({ posts = [] }: { posts?: DbPostCard[] }) {
         <p>
           {t(
             lang,
-            "For interviews, quotes or background on WHYTRL, Cyberlocked, FIDARAR AI or FIDARAR Business, email officialwhytrl@gmail.com or message us on WhatsApp at 01595-163116.",
-            "WHYTRL, Cyberlocked, FIDARAR AI বা FIDARAR Business নিয়ে সাক্ষাৎকার, উদ্ধৃতি বা পটভূমির জন্য officialwhytrl@gmail.com-এ ইমেইল করুন বা WhatsApp-এ 01595-163116 নম্বরে মেসেজ করুন।",
+            "For interviews, quotes or background on WHYTRL, Cyberlocked, FIDARAR AI or FIDARAR Business, email officialwhytrl@gmail.com.",
+            "WHYTRL, Cyberlocked, FIDARAR AI বা FIDARAR Business নিয়ে সাক্ষাৎকার, উদ্ধৃতি বা পটভূমির জন্য officialwhytrl@gmail.com-এ ইমেইল করুন।",
           )}
         </p>
       </section>

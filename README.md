@@ -206,7 +206,7 @@ table: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 ## Contact
 
 - Email: officialwhytrl@gmail.com
-- WhatsApp / phone: 01595-163116
+- Email: officialwhytrl@gmail.com
 - Dhaka, Bangladesh
 
 All product names and logos in the course catalogue belong to their

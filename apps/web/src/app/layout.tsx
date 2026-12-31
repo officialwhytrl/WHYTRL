@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     template: "%s — WHYTRL",
   },
   description:
-    "WHYTRL (Why Technology And Research Labs) is a technology and research company building websites, software and digital products — including Cyberlocked, FIDARAR AI, FIDARAR Business and WHYTRL Code. Ask কেন, build কীভাবে. Email officialwhytrl@gmail.com, WhatsApp 01595-163116.",
+    "WHYTRL (Why Technology And Research Labs) is a technology and research company building websites, software and digital products — including Cyberlocked, FIDARAR AI, FIDARAR Business and WHYTRL Code. Ask কেন, build কীভাবে. Email officialwhytrl@gmail.com.",
   icons: { icon: "/assets/brand/whytrl-logo.jpg" },
   manifest: "/manifest.webmanifest",
   alternates: { canonical: "/", types: { "application/rss+xml": "/feed.xml" } },
@@ -54,7 +54,6 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         url: env.siteUrl,
         logo: `${env.siteUrl}/assets/brand/whytrl-logo.jpg`,
         email: "officialwhytrl@gmail.com",
-        telephone: "+8801595163116",
         address: {
           "@type": "PostalAddress",
           addressLocality: "Dhaka",

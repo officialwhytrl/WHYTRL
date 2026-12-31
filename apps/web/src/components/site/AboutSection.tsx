@@ -37,8 +37,8 @@ export function AboutSection({ lang }: { lang: Lang }) {
             <b><a href={"mailto:officialwhytrl@gmail.com"}>officialwhytrl@gmail.com</a></b>
           </div>
           <div className={"fact-row"}>
-            <small>{lang === "en" ? "Phone / WhatsApp" : "ফোন / WhatsApp"}</small>
-            <b><a href={"tel:+8801595163116"}>01595-163116</a></b>
+            <small>{lang === "en" ? "Location" : "অবস্থান"}</small>
+            <b>{lang === "en" ? "Dhaka, Bangladesh" : "ঢাকা, বাংলাদেশ"}</b>
           </div>
         </div>
       </div>

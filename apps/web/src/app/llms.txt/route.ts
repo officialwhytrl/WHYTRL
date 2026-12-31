@@ -28,7 +28,7 @@ ${products.map((p) => `- [${p.name}](${base}/products/${p.slug}): ${p.en.tagline
 - [Help center](${base}/help)
 - [Support](${base}/support)
 - [Developers](${base}/developers): public read-only API v1
-- [Contact](${base}/contact): officialwhytrl@gmail.com, WhatsApp 01595163116
+- [Contact](${base}/contact): officialwhytrl@gmail.com
 
 ## API
 - GET ${base}/api/v1/products

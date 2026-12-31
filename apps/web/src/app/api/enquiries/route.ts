@@ -97,7 +97,7 @@ export async function POST(req: Request) {
     return Response.json(
       {
         error:
-          "Enquiry storage is not configured yet. Please reach us on WhatsApp or email instead.",
+          "Enquiry storage is not configured yet. Please reach us by email at officialwhytrl@gmail.com instead.",
       },
       { status: 503 },
     );

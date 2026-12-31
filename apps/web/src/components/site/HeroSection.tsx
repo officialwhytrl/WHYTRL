@@ -27,7 +27,6 @@ export function HeroSection({ lang }: { lang: Lang }) {
       </div>
       <div className={"hero-contact"}>
         <a href={"mailto:officialwhytrl@gmail.com"}>officialwhytrl@gmail.com</a>
-        <a href={"https://wa.me/8801595163116"} target={"_blank"} rel={"noopener"}>WhatsApp · 01595-163116</a>
       </div>
       <div className={"stats"} aria-label={"WHYTRL in numbers"}>
         <div className={"stat"}><b>04</b><small>{lang === "en" ? "Team members" : "টিম সদস্য"}</small></div>

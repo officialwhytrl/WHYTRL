@@ -106,11 +106,11 @@ export function ProductDetail({ product }: { product: Product }) {
             )}
             <a
               className="btn wa"
-              href="https://wa.me/8801595163116"
+              href="mailto:officialwhytrl@gmail.com"
               target="_blank"
               rel="noopener"
             >
-              WhatsApp · 01595-163116
+              Email · officialwhytrl@gmail.com
             </a>
             <SavedButton
               item={{

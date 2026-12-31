@@ -120,10 +120,10 @@ export function SupportPage() {
       />
       <div className="card-grid" style={{ marginBottom: 48 }}>
         <article className="info-card">
-          <h2>WhatsApp</h2>
+          <h2>Email</h2>
           <p>{t(lang, "Fastest route. Message us any time; we reply as soon as we can.", "সবচেয়ে দ্রুত উপায়। যেকোনো সময় মেসেজ করুন; যত দ্রুত পারি উত্তর দেব।")}</p>
-          <a className="card-link" href="https://wa.me/8801595163116" target="_blank" rel="noopener">
-            01595-163116 ↗
+          <a className="card-link" href="mailto:officialwhytrl@gmail.com" target="_blank" rel="noopener">
+            officialwhytrl@gmail.com ↗
           </a>
         </article>
         <article className="info-card">
@@ -186,8 +186,8 @@ export function ContactPage({
       kickerBn="যোগাযোগ"
       titleEn="Start with your কেন"
       titleBn="আপনার কেন দিয়ে শুরু করুন"
-      leadEn="Email officialwhytrl@gmail.com, WhatsApp 01595-163116, or use the project brief builder below — it writes the message for you."
-      leadBn="officialwhytrl@gmail.com-এ ইমেইল করুন, WhatsApp-এ 01595-163116 নম্বরে মেসেজ করুন, অথবা নিচের প্রজেক্ট ব্রিফ বিল্ডার ব্যবহার করুন — এটি আপনার জন্য মেসেজ লিখে দেয়।"
+      leadEn="Email officialwhytrl@gmail.com, or use the project brief builder below — it writes the message for you."
+      leadBn="officialwhytrl@gmail.com-এ ইমেইল করুন, অথবা নিচের প্রজেক্ট ব্রিফ বিল্ডার ব্যবহার করুন — এটি আপনার জন্য মেসেজ লিখে দেয়।"
     >
       <ContactSection
         lang={lang}
@@ -363,11 +363,11 @@ export function PrivacyPage() {
             <h2>কুকি</h2>
             <p>আমরা শুধু প্রয়োজনীয় কুকি ব্যবহার করি: সাইন-ইন সেশন ও মানব যাচাইয়ের (Turnstile) জন্য। বিজ্ঞাপন বা ট্র্যাকিং কুকি ব্যবহার করি না, আর আপনার ডেটা বিক্রি করি না।</p>
             <h2>তৃতীয় পক্ষ</h2>
-            <p>সাইন-ইনের জন্য Google ও Microsoft, মানব যাচাইয়ের জন্য Cloudflare Turnstile, এবং হোস্টিং/ডেটাবেস প্রোভাইডার আপনার ডেটা প্রক্রিয়া করতে পারে তাদের নিজস্ব নীতিমালা অনুযায়ী। WhatsApp বা ইমেইল বাটনে ক্লিক করলে সেই সেবার নিয়ম প্রযোজ্য হয়।</p>
+            <p>সাইন-ইনের জন্য Google ও Microsoft, মানব যাচাইয়ের জন্য Cloudflare Turnstile, এবং হোস্টিং/ডেটাবেস প্রোভাইডার আপনার ডেটা প্রক্রিয়া করতে পারে তাদের নিজস্ব নীতিমালা অনুযায়ী। ইমেইল বাটনে ক্লিক করলে সেই সেবার নিয়ম প্রযোজ্য হয়।</p>
             <h2>আপনার অধিকার</h2>
             <p>সাইন-ইন করা ব্যবহারকারীরা যেকোনো সময় <Link href="/account/privacy">প্রাইভেসি সেন্টার</Link> থেকে ডেটা export বা মুছতে পারেন। officialwhytrl@gmail.com-এও লিখতে পারেন।</p>
             <h2>যোগাযোগ</h2>
-            <p>WHYTRL — Why Technology And Research Labs, ঢাকা, বাংলাদেশ। ইমেইল: officialwhytrl@gmail.com · WhatsApp: 01595-163116।</p>
+            <p>WHYTRL — Why Technology And Research Labs, ঢাকা, বাংলাদেশ। ইমেইল: officialwhytrl@gmail.com।</p>
           </>
         ) : (
           <>
@@ -387,11 +387,11 @@ export function PrivacyPage() {
             <h2>Cookies</h2>
             <p>We use only essential cookies: for your sign-in session and human verification (Turnstile). We do not use advertising or tracking cookies, and we do not sell your data.</p>
             <h2>Third parties</h2>
-            <p>Google and Microsoft (sign-in), Cloudflare Turnstile (human verification), and our hosting/database providers may process your data under their own policies. If you use the WhatsApp or email buttons, those services&apos; terms apply.</p>
+            <p>Google and Microsoft (sign-in), Cloudflare Turnstile (human verification), and our hosting/database providers may process your data under their own policies. If you use the email button, those services&apos; terms apply.</p>
             <h2>Your rights</h2>
             <p>Signed-in users can export or delete their data anytime in the <Link href="/account/privacy">privacy center</Link>. You can also write to officialwhytrl@gmail.com; we respond within a reasonable time.</p>
             <h2>Contact</h2>
-            <p>WHYTRL — Why Technology And Research Labs, Dhaka, Bangladesh. Email: officialwhytrl@gmail.com · WhatsApp: 01595-163116.</p>
+            <p>WHYTRL — Why Technology And Research Labs, Dhaka, Bangladesh. Email: officialwhytrl@gmail.com.</p>
           </>
         )}
       </div>
@@ -425,7 +425,7 @@ export function TermsPage() {
             <h2>দায় সীমাবদ্ধতা</h2>
             <p>সাইটটি “যেমন আছে” ভিত্তিতে দেওয়া হয়। আইন যতটা অনুমতি দেয়, সাইট ব্যবহার থেকে উদ্ভূত পরোক্ষ ক্ষতির জন্য WHYTRL দায়ী নয়।</p>
             <h2>যোগাযোগ</h2>
-            <p>প্রশ্ন থাকলে officialwhytrl@gmail.com-এ লিখুন বা WhatsApp-এ 01595-163116 নম্বরে মেসেজ করুন।</p>
+            <p>প্রশ্ন থাকলে officialwhytrl@gmail.com-এ লিখুন।</p>
           </>
         ) : (
           <>
@@ -440,7 +440,7 @@ export function TermsPage() {
             <h2>Limitation of liability</h2>
             <p>The site is provided “as is”. To the extent the law allows, WHYTRL is not liable for indirect losses arising from use of the site.</p>
             <h2>Contact</h2>
-            <p>Questions: officialwhytrl@gmail.com or WhatsApp 01595-163116.</p>
+            <p>Questions: officialwhytrl@gmail.com.</p>
           </>
         )}
       </div>
@@ -518,8 +518,8 @@ function SearchInner() {
         <p style={{ color: "var(--muted)", fontWeight: 600, marginTop: 24 }}>
           {t(
             lang,
-            "Nothing matched. Try a product name, a service, or a course subject — or ask us on WhatsApp.",
-            "কিছু মেলেনি। প্রোডাক্টের নাম, সেবা বা কোর্সের বিষয় চেষ্টা করুন — অথবা WhatsApp-এ জিজ্ঞেস করুন।",
+            "Nothing matched. Try a product name, a service, or a course subject — or ask us by email.",
+            "কিছু মেলেনি। প্রোডাক্টের নাম, সেবা বা কোর্সের বিষয় চেষ্টা করুন — অথবা ইমেইলে জিজ্ঞেস করুন।",
           )}
         </p>
       )}

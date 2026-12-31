@@ -24,7 +24,7 @@ export interface AssistantAnswer {
 
 const CONTACT_LINKS = (lang: Lang) => [
   { href: "/contact", label: lang === "bn" ? "যোগাযোগ পেজ" : "Contact page" },
-  { href: "https://wa.me/8801595163116", label: "WhatsApp · 01595-163116" },
+  { href: "mailto:officialwhytrl@gmail.com", label: "Email · officialwhytrl@gmail.com" },
 ];
 
 const STOPWORDS = new Set([
@@ -61,8 +61,8 @@ export function answerQuestion(question: string, lang: Lang): AssistantAnswer {
   if (/(contact|email|phone|whatsapp|যোগাযোগ|ইমেইল|ফোন)/.test(q)) {
     return {
       text: bn
-        ? "আমাদের ইমেইল officialwhytrl@gmail.com, আর WhatsApp 01595-163116। প্রজেক্টের ব্রিফ পাঠাতে যোগাযোগ পেজটাই সবচেয়ে সহজ।"
-        : "Email us at officialwhytrl@gmail.com or message WhatsApp 01595-163116. The contact page is the easiest way to send a project brief.",
+        ? "আমাদের ইমেইল officialwhytrl@gmail.com। প্রজেক্টের ব্রিফ পাঠাতে যোগাযোগ পেজটাই সবচেয়ে সহজ।"
+        : "Email us at officialwhytrl@gmail.com. The contact page is the easiest way to send a project brief.",
       links: CONTACT_LINKS(lang),
       matched: true,
     };

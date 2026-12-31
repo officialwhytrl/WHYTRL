@@ -111,11 +111,6 @@ export function SiteFooter({ lang: langProp }: { lang?: Lang } = {}) {
               <small className="foot-contact">
                 <a href="mailto:officialwhytrl@gmail.com">officialwhytrl@gmail.com</a>
               </small>
-              <small className="foot-contact">
-                <a href="https://wa.me/8801595163116" target="_blank" rel="noopener">
-                  WhatsApp · 01595-163116
-                </a>
-              </small>
             </div>
           </div>
           {cols.map((col) => (

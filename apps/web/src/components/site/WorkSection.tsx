@@ -190,7 +190,7 @@ export function WorkSection({ lang, onAsk }: { lang: Lang; onAsk?: (brief: strin
             <span className={"cat"}>{lang === "en" ? "Web Development" : "ওয়েব ডেভেলপমেন্ট"}</span>
           </div>
           <h3>{lang === "en" ? "WHYTRL — Official Website" : "WHYTRL — অফিসিয়াল ওয়েবসাইট"}</h3>
-          <p>{lang === "en" ? "The official home of Why Technology And Research Labs, designed around our blue-and-silver mark: blueprint paper, research entries, and কেন / কীভাবে as the visual language. Fully bilingual, with direct WhatsApp and email contact." : "Why Technology And Research Labs-এর অফিসিয়াল ঠিকানা, আমাদের নীল-সিলভার চিহ্ন ঘিরে ডিজাইন করা: ব্লুপ্রিন্ট কাগজ, গবেষণা এন্ট্রি, আর কেন / কীভাবে-ই দৃশ্যের ভাষা। পুরোপুরি দুই ভাষায়, সরাসরি WhatsApp ও ইমেইল যোগাযোগসহ।"}</p>
+          <p>{lang === "en" ? "The official home of Why Technology And Research Labs, designed around our blue-and-silver mark: blueprint paper, research entries, and কেন / কীভাবে as the visual language. Fully bilingual, with direct email contact." : "Why Technology And Research Labs-এর অফিসিয়াল ঠিকানা, আমাদের নীল-সিলভার চিহ্ন ঘিরে ডিজাইন করা: ব্লুপ্রিন্ট কাগজ, গবেষণা এন্ট্রি, আর কেন / কীভাবে-ই দৃশ্যের ভাষা। পুরোপুরি দুই ভাষায়, সরাসরি ইমেইল যোগাযোগসহ।"}</p>
           <div className={"tags"}><span>{lang === "en" ? "Web platforms" : "ওয়েব প্ল্যাটফর্ম"}</span><span>{lang === "en" ? "Software engineering" : "সফটওয়্যার ইঞ্জিনিয়ারিং"}</span><span>EN + বাংলা</span></div>
           <a className={"btn small"} href={"#home"}><span>{lang === "en" ? "You Are Here" : "আপনি এখানেই আছেন"}</span> ↑</a>
         </div>

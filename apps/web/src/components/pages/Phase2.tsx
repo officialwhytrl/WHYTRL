@@ -153,8 +153,8 @@ export function AccessibilityPage() {
         <p>
           {t(
             lang,
-            "If any part of WHYTRL is hard to use, email officialwhytrl@gmail.com or WhatsApp 01595-163116 and tell us the page and the problem. Accessibility feedback goes to the top of our list.",
-            "WHYTRL-এর কোনো অংশ ব্যবহারে কঠিন হলে officialwhytrl@gmail.com-এ ইমেইল করুন বা WhatsApp-এ 01595-163116 নম্বরে পেজ ও সমস্যাটা জানান। অ্যাক্সেসিবিলিটি মতামত আমাদের তালিকার সবার উপরে থাকে।",
+            "If any part of WHYTRL is hard to use, email officialwhytrl@gmail.com and tell us the page and the problem. Accessibility feedback goes to the top of our list.",
+            "WHYTRL-এর কোনো অংশ ব্যবহারে কঠিন হলে officialwhytrl@gmail.com-এ ইমেইল করে পেজ ও সমস্যাটা জানান। অ্যাক্সেসিবিলিটি মতামত আমাদের তালিকার সবার উপরে থাকে।",
           )}
         </p>
       </section>
@@ -300,8 +300,8 @@ export function StatusPage() {
         <p>
           {t(
             lang,
-            "Something not working? Tell us on WhatsApp 01595-163116 or officialwhytrl@gmail.com.",
-            "কিছু কাজ না করলে WhatsApp-এ 01595-163116 বা officialwhytrl@gmail.com-এ জানান।",
+            "Something not working? Tell us at officialwhytrl@gmail.com.",
+            "কিছু কাজ না করলে officialwhytrl@gmail.com-এ জানান।",
           )}
         </p>
       </section>
@@ -327,8 +327,8 @@ const CHANGELOG: { date: string; en: string; bn: string }[] = [
   },
   {
     date: "December 2026",
-    en: "WHYTRL official website launched in English and বাংলা with the কেন / কীভাবে identity, product family, 146-course catalogue with real logos, and direct WhatsApp/email contact.",
-    bn: "কেন / কীভাবে পরিচয়, প্রোডাক্ট পরিবার, আসল লোগোসহ ১৪৬ কোর্সের তালিকা আর সরাসরি WhatsApp/ইমেইল যোগাযোগ নিয়ে ইংরেজি ও বাংলায় WHYTRL অফিসিয়াল ওয়েবসাইট চালু।",
+    en: "WHYTRL official website launched in English and বাংলা with the কেন / কীভাবে identity, product family, 146-course catalogue with real logos, and direct email contact.",
+    bn: "কেন / কীভাবে পরিচয়, প্রোডাক্ট পরিবার, আসল লোগোসহ ১৪৬ কোর্সের তালিকা আর সরাসরি ইমেইল যোগাযোগ নিয়ে ইংরেজি ও বাংলায় WHYTRL অফিসিয়াল ওয়েবসাইট চালু।",
   },
 ];
 
@@ -427,8 +427,8 @@ export function OfflinePage() {
         <p>
           {t(
             lang,
-            "Check your connection and try again. You can still reach us by phone/WhatsApp at 01595-163116, or email officialwhytrl@gmail.com when you are back online.",
-            "সংযোগ যাচাই করে আবার চেষ্টা করুন। ফোন/WhatsApp-এ 01595-163116 নম্বরে আমাদের পাবেন, অনলাইনে ফিরলে officialwhytrl@gmail.com-এ ইমেইলও করতে পারবেন।",
+            "Check your connection and try again. You can email us at officialwhytrl@gmail.com when you are back online.",
+            "সংযোগ যাচাই করে আবার চেষ্টা করুন। অনলাইনে ফিরলে officialwhytrl@gmail.com-এ ইমেইল করতে পারবেন।",
           )}
         </p>
         <p>

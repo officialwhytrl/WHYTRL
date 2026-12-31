@@ -61,7 +61,7 @@ export async function POST(req: Request) {
   const db = getDb();
   if (!db) {
     return Response.json(
-      { error: "Newsletter storage is not configured yet. Please reach us on WhatsApp or email instead." },
+      { error: "Newsletter storage is not configured yet. Please reach us by email at officialwhytrl@gmail.com instead." },
       { status: 503 },
     );
   }

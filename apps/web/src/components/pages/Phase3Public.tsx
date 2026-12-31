@@ -12,8 +12,8 @@ import { TurnstileWidget } from "@/components/auth/TurnstileWidget";
 /* ------------------------------------------------------------------ */
 
 const EMAIL = "officialwhytrl@gmail.com";
-const WHATSAPP = "01595163116";
-const WHATSAPP_LINK = "https://wa.me/8801595163116";
+const WHATSAPP = "officialwhytrl@gmail.com";
+const WHATSAPP_LINK = "mailto:officialwhytrl@gmail.com";
 
 function Honeypot({
   value,
@@ -83,9 +83,9 @@ const HELP_ARTICLES: HelpArticle[] = [
     titleEn: "How do I start a website or project with WHYTRL?",
     titleBn: "WHYTRL-এর সাথে ওয়েবসাইট বা প্রজেক্ট কীভাবে শুরু করব?",
     bodyEn:
-      "Tell us what you want to build and why. You can request a consultation, open a support ticket, email us, or message us on WhatsApp. We reply and discuss scope before anything is agreed — there is no automatic confirmation or payment on this website.",
+      "Tell us what you want to build and why. You can request a consultation, open a support ticket, or email us. We reply and discuss scope before anything is agreed — there is no automatic confirmation or payment on this website.",
     bodyBn:
-      "কী বানাতে চান এবং কেন, তা জানান। পরামর্শের অনুরোধ করতে পারেন, সাপোর্ট টিকিট খুলতে পারেন, ইমেইল করতে পারেন, অথবা WhatsApp-এ মেসেজ দিতে পারেন। কিছু চূড়ান্ত হওয়ার আগে আমরা উত্তর দিয়ে কাজের পরিধি নিয়ে আলোচনা করি — এই ওয়েবসাইটে স্বয়ংক্রিয় নিশ্চিতকরণ বা পেমেন্ট নেই।",
+      "কী বানাতে চান এবং কেন, তা জানান। পরামর্শের অনুরোধ করতে পারেন, সাপোর্ট টিকিট খুলতে পারেন, অথবা ইমেইল করতে পারেন। কিছু চূড়ান্ত হওয়ার আগে আমরা উত্তর দিয়ে কাজের পরিধি নিয়ে আলোচনা করি — এই ওয়েবসাইটে স্বয়ংক্রিয় নিশ্চিতকরণ বা পেমেন্ট নেই।",
     href: "/book",
     linkEn: "Request a consultation →",
     linkBn: "পরামর্শের অনুরোধ করুন →",
@@ -181,9 +181,9 @@ const HELP_ARTICLES: HelpArticle[] = [
     titleEn: "How do I enquire about a course?",
     titleBn: "কোর্স সম্পর্কে কীভাবে জিজ্ঞাসা করব?",
     bodyEn:
-      "Send a course enquiry from the course page, request a consultation with the Course guidance topic, or message us on WhatsApp with the course name. Tell us what you want to learn and why — that helps us guide you to the right subject instead of just selling a course.",
+      "Send a course enquiry from the course page, request a consultation with the Course guidance topic, or email us the course name. Tell us what you want to learn and why — that helps us guide you to the right subject instead of just selling a course.",
     bodyBn:
-      "কোর্স পেজ থেকে জিজ্ঞাসা পাঠান, Course guidance বিষয়ে পরামর্শের অনুরোধ করুন, অথবা কোর্সের নামসহ WhatsApp-এ মেসেজ দিন। কী শিখতে চান এবং কেন, তা জানান — তাহলে শুধু কোর্স বিক্রির বদলে সঠিক বিষয়ে পথ দেখাতে পারব।",
+      "কোর্স পেজ থেকে জিজ্ঞাসা পাঠান, Course guidance বিষয়ে পরামর্শের অনুরোধ করুন, অথবা কোর্সের নামসহ ইমেইল করুন। কী শিখতে চান এবং কেন, তা জানান — তাহলে শুধু কোর্স বিক্রির বদলে সঠিক বিষয়ে পথ দেখাতে পারব।",
     href: "/courses",
     linkEn: "Find a course →",
     linkBn: "কোর্স খুঁজুন →",
@@ -223,9 +223,9 @@ const HELP_ARTICLES: HelpArticle[] = [
     titleEn: "What is the human verification (Turnstile) check?",
     titleBn: "মানব যাচাই (Turnstile) চেক কী?",
     bodyEn:
-      "Some forms use Cloudflare Turnstile to confirm a human, not a bot, is submitting. It usually completes automatically; if a checkbox appears, tick it and wait a moment before submitting. If verification keeps failing, reload the page and try once more, or contact us by email or WhatsApp instead.",
+      "Some forms use Cloudflare Turnstile to confirm a human, not a bot, is submitting. It usually completes automatically; if a checkbox appears, tick it and wait a moment before submitting. If verification keeps failing, reload the page and try once more, or contact us by email instead.",
     bodyBn:
-      "কিছু ফর্মে Cloudflare Turnstile ব্যবহার করা হয় যাতে নিশ্চিত হওয়া যায় মানুষ জমা দিচ্ছেন, বট নয়। এটি সাধারণত নিজে নিজেই সম্পন্ন হয়; চেকবক্স এলে তাতে টিক দিয়ে জমা দেওয়ার আগে একটু অপেক্ষা করুন। যাচাই বারবার ব্যর্থ হলে পেজ রিলোড করে আরেকবার চেষ্টা করুন, অথবা ইমেইল বা WhatsApp-এ যোগাযোগ করুন।",
+      "কিছু ফর্মে Cloudflare Turnstile ব্যবহার করা হয় যাতে নিশ্চিত হওয়া যায় মানুষ জমা দিচ্ছেন, বট নয়। এটি সাধারণত নিজে নিজেই সম্পন্ন হয়; চেকবক্স এলে তাতে টিক দিয়ে জমা দেওয়ার আগে একটু অপেক্ষা করুন। যাচাই বারবার ব্যর্থ হলে পেজ রিলোড করে আরেকবার চেষ্টা করুন, অথবা ইমেইলে যোগাযোগ করুন।",
   },
   {
     id: "privacy-data",
@@ -247,8 +247,8 @@ const HELP_ARTICLES: HelpArticle[] = [
     categoryBn: "যোগাযোগ ও সাপোর্ট",
     titleEn: "Ways to contact WHYTRL",
     titleBn: "WHYTRL-এর সাথে যোগাযোগের মাধ্যম",
-    bodyEn: `Email ${EMAIL}, WhatsApp ${WHATSAPP}, open a support ticket on this site, or request a consultation. For anything you want tracked with a reference code, a ticket is best. For a quick question, WhatsApp is usually fastest.`,
-    bodyBn: `ইমেইল ${EMAIL}, WhatsApp ${WHATSAPP}, এই সাইটে সাপোর্ট টিকিট খুলুন, অথবা পরামর্শের অনুরোধ করুন। রেফারেন্স কোডসহ ট্র্যাক করতে চাইলে টিকিট সবচেয়ে ভালো। দ্রুত প্রশ্নের জন্য সাধারণত WhatsApp সবচেয়ে দ্রুত।`,
+    bodyEn: `Email ${EMAIL}, open a support ticket on this site, or request a consultation. For anything you want tracked with a reference code, a ticket is best. For a quick question, email is best.`,
+    bodyBn: `ইমেইল ${EMAIL}, এই সাইটে সাপোর্ট টিকিট খুলুন, অথবা পরামর্শের অনুরোধ করুন। রেফারেন্স কোডসহ ট্র্যাক করতে চাইলে টিকিট সবচেয়ে ভালো। দ্রুত প্রশ্নের জন্য ইমেইলই সবচেয়ে ভালো।`,
     href: "/contact",
     linkEn: "Contact page →",
     linkBn: "যোগাযোগ পেজ →",
@@ -405,8 +405,8 @@ export function HelpPage() {
             <p>
               {t(
                 lang,
-                `Email ${EMAIL} or WhatsApp ${WHATSAPP}.`,
-                `ইমেইল ${EMAIL} অথবা WhatsApp ${WHATSAPP}।`,
+                `Email ${EMAIL}.`,
+                `ইমেইল ${EMAIL}।`,
               )}
             </p>
             <Link className="card-link" href="/contact">
@@ -556,7 +556,7 @@ export function PressPage() {
           </li>
           <li>
             <strong>{t(lang, "Contact:", "যোগাযোগ:")}</strong> {EMAIL} ·{" "}
-            WhatsApp {WHATSAPP}
+            Email {EMAIL}
           </li>
         </ul>
         <p>
@@ -610,8 +610,8 @@ export function PressPage() {
             <p>
               {t(
                 lang,
-                `For interviews, quotes or asset requests, email ${EMAIL} with “Press” in the subject. You can also message us on WhatsApp at ${WHATSAPP}.`,
-                `সাক্ষাৎকার, উদ্ধৃতি বা অ্যাসেটের অনুরোধের জন্য বিষয়ে “Press” লিখে ${EMAIL}-এ ইমেইল করুন। ${WHATSAPP} নম্বরে WhatsApp-এও মেসেজ দিতে পারেন।`,
+                `For interviews, quotes or asset requests, email ${EMAIL} with “Press” in the subject.`,
+                `সাক্ষাৎকার, উদ্ধৃতি বা অ্যাসেটের অনুরোধের জন্য বিষয়ে “Press” লিখে ${EMAIL}-এ ইমেইল করুন।`,
               )}
             </p>
             <a className="card-link" href={`mailto:${EMAIL}?subject=Press`}>
@@ -802,10 +802,10 @@ export function BookPage() {
         <h2>{t(lang, "Prefer another route?", "অন্য মাধ্যম পছন্দ?")}</h2>
         <div className="card-grid">
           <article className="info-card">
-            <h3>WhatsApp</h3>
+            <h3>Email</h3>
             <p>{t(lang, `Message us at ${WHATSAPP}.`, `${WHATSAPP} নম্বরে মেসেজ দিন।`)}</p>
             <a className="card-link" href={WHATSAPP_LINK} target="_blank" rel="noopener">
-              WhatsApp · {WHATSAPP} →
+              Email · {EMAIL} →
             </a>
           </article>
           <article className="info-card">
@@ -1150,8 +1150,8 @@ export function TicketsPage() {
           <p className="form-error" role="alert">
             {t(
               lang,
-              "Status check failed. Please try again, or contact us by email or WhatsApp.",
-              "অবস্থা দেখা ব্যর্থ হয়েছে। আবার চেষ্টা করুন, অথবা ইমেইল বা WhatsApp-এ যোগাযোগ করুন।",
+              "Status check failed. Please try again, or contact us by email.",
+              "অবস্থা দেখা ব্যর্থ হয়েছে। আবার চেষ্টা করুন, অথবা ইমেইলে যোগাযোগ করুন।",
             )}
           </p>
         )}
@@ -1173,10 +1173,10 @@ export function TicketsPage() {
             </Link>
           </article>
           <article className="info-card">
-            <h3>WhatsApp</h3>
+            <h3>Email</h3>
             <p>{t(lang, `Quick questions: ${WHATSAPP}.`, `দ্রুত প্রশ্ন: ${WHATSAPP}।`)}</p>
             <a className="card-link" href={WHATSAPP_LINK} target="_blank" rel="noopener">
-              WhatsApp · {WHATSAPP} →
+              Email · {EMAIL} →
             </a>
           </article>
           <article className="info-card">
