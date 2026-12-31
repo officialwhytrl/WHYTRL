@@ -171,7 +171,11 @@ Full details: [docs/SECURITY.md](docs/SECURITY.md).
   2FA enabled. Secrets are AES-256-GCM-encrypted at rest.
 - **Course detail pages** (`/courses/<slug>`, all 146): logo, category,
   related courses, ask-prefill to `/contact`, share buttons, honest
-  Course JSON-LD (no price/duration claims), sitemap entries.
+  Course JSON-LD (no price/duration claims), sitemap entries. Each page
+  lists free PDFs & learning resources (444 verified links to official
+  documentation and legally-free PDFs/books at their original publishers,
+  never mirrored) with an in-page PDF viewer, plus a WHYTRL course
+  outline PDF generated per course at `/api/courses/<slug>/outline.pdf`.
 - **Applications**: general career application
   (`/company/careers/apply` — explicitly no open roles claimed) and
   partner application (`/partners`), stored with admin review

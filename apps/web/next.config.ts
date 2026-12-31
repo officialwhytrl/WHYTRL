@@ -4,6 +4,9 @@ import type { NextConfig } from "next";
  * Security headers are applied to every response. The CSP allows:
  * - Google Fonts (site typography)
  * - Cloudflare Turnstile (script + iframe)
+ * - https: frames for the in-page course PDF viewer (external publisher
+ *   PDFs); scripts/objects stay locked down, and publishers may still
+ *   block embedding themselves (viewer shows an open-in-new-tab fallback)
  * - same-origin images (brand/course logos) and data: URIs for tiny icons
  * Inline styles are required by React style props; inline scripts are
  * required by Next.js hydration. Everything else is locked to 'self'.
@@ -19,7 +22,7 @@ const contentSecurityPolicy = [
   "font-src 'self' https://fonts.gstatic.com",
   "img-src 'self' data: https://lh3.googleusercontent.com https://graph.microsoft.com",
   "connect-src 'self' https://challenges.cloudflare.com",
-  "frame-src https://challenges.cloudflare.com",
+  "frame-src 'self' https:",
   "upgrade-insecure-requests",
 ].join("; ");
 
@@ -44,7 +47,23 @@ const nextConfig: NextConfig = {
   transpilePackages: ["@whytrl/shared"],
   poweredByHeader: false,
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      {
+        // The WHYTRL outline PDF is embedded by our own course pages.
+        source: "/api/courses/:slug/outline.pdf",
+        headers: [
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          {
+            key: "Content-Security-Policy",
+            value: contentSecurityPolicy.replace(
+              "frame-ancestors 'none'",
+              "frame-ancestors 'self'",
+            ),
+          },
+        ],
+      },
+    ];
   },
 };
 

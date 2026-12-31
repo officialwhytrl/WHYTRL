@@ -29,6 +29,10 @@ import {
   estimateQuote,
 } from "@/lib/quote";
 import type { EnquiryPrefill } from "@/components/site/ContactSection";
+import {
+  resourcesForCourse,
+  type CourseResource,
+} from "@/data/course-resources";
 
 function Honeypot({
   value,
@@ -168,6 +172,8 @@ export function CourseDetail({ course }: { course: Course }) {
         </div>
       </div>
 
+      <CourseResources course={course} slug={slug} />
+
       <section className="page-section">
         <h2>{t(lang, "Related courses", "সম্পর্কিত কোর্স")}</h2>
         <div className="p4-related-grid">
@@ -202,6 +208,132 @@ export function CourseDetail({ course }: { course: Course }) {
         bodyBn="কী বানাতে চান জানান। আমরা একটি শেখার পথ সাজিয়ে দেব — আগে কেন, তারপর কীভাবে।"
       />
     </PageShell>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Course PDFs & learning resources                                    */
+/* ------------------------------------------------------------------ */
+
+function CourseResources({
+  course,
+  slug,
+}: {
+  course: Course;
+  slug: string;
+}) {
+  const { lang } = useLang();
+  const [viewing, setViewing] = useState<CourseResource | null>(null);
+  const outline: CourseResource = {
+    title: t(
+      lang,
+      `WHYTRL ${course.name} course outline`,
+      `WHYTRL ${course.name} কোর্স আউটলাইন`,
+    ),
+    url: `/api/courses/${slug}/outline.pdf`,
+    kind: "pdf",
+    source: "WHYTRL",
+    language: "English",
+  };
+  const resources = [outline, ...resourcesForCourse(course.name)];
+  const kindLabel = (k: CourseResource["kind"]) =>
+    k === "pdf" ? "PDF" : k === "book" ? t(lang, "Book", "বই") : t(lang, "Docs", "ডক্স");
+
+  return (
+    <section className="page-section" aria-labelledby="course-resources-h">
+      <h2 id="course-resources-h">
+        {t(lang, "PDFs & learning resources", "PDF ও শেখার রিসোর্স")}
+      </h2>
+      <p className="p4-muted">
+        {t(
+          lang,
+          `Free ${course.name} PDFs, official documentation and books — linked to their original publishers. Tap a PDF to read it here.`,
+          `${course.name}-এর ফ্রি PDF, অফিসিয়াল ডকুমেন্টেশন ও বই — মূল প্রকাশকের লিংকসহ। PDF-তে চাপ দিলে এখানেই পড়তে পারবেন।`,
+        )}
+      </p>
+      <div className="p4-resource-grid">
+        {resources.map((r) => (
+          <article key={r.url} className="p4-resource-card">
+            <div className="p4-resource-meta">
+              <span className={`p4-resource-badge ${r.kind}`}>
+                {kindLabel(r.kind)}
+              </span>
+              <span>{r.language}</span>
+            </div>
+            <h3>{r.title}</h3>
+            <p>{r.source}</p>
+            <div className="p4-resource-actions">
+              {r.kind === "pdf" ? (
+                <button
+                  type="button"
+                  className="btn primary small"
+                  onClick={() => setViewing(r)}
+                >
+                  {t(lang, "Read PDF here", "এখানে PDF পড়ুন")}
+                </button>
+              ) : null}
+              <a
+                className="btn small"
+                href={r.url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {t(lang, "Open", "খুলুন")} ↗
+              </a>
+              {r.kind === "pdf" ? (
+                <a className="btn small" href={r.url} download>
+                  {t(lang, "Download", "ডাউনলোড")}
+                </a>
+              ) : null}
+            </div>
+          </article>
+        ))}
+      </div>
+
+      {viewing ? (
+        <div
+          className="p4-pdf-viewer"
+          role="dialog"
+          aria-modal="false"
+          aria-label={viewing.title}
+        >
+          <div className="p4-pdf-bar">
+            <strong>{viewing.title}</strong>
+            <span className="p4-pdf-bar-actions">
+              <a
+                className="btn small"
+                href={viewing.url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {t(lang, "Open in new tab", "নতুন ট্যাবে খুলুন")} ↗
+              </a>
+              <button
+                type="button"
+                className="btn small"
+                onClick={() => setViewing(null)}
+              >
+                {t(lang, "Close", "বন্ধ করুন")} ✕
+              </button>
+            </span>
+          </div>
+          <iframe
+            key={viewing.url}
+            src={viewing.url}
+            title={viewing.title}
+            className="p4-pdf-frame"
+            loading="lazy"
+          />
+          <p className="p4-muted">
+            {t(
+              lang,
+              "If the PDF does not appear above, the publisher blocks embedding — use “Open in new tab”.",
+              "উপরে PDF না দেখা গেলে প্রকাশক embed ব্লক করেছে — “নতুন ট্যাবে খুলুন” ব্যবহার করুন।",
+            )}
+          </p>
+        </div>
+      ) : null}
+    </section>
   );
 }
 
