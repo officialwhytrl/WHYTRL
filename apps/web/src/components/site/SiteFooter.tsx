@@ -6,6 +6,7 @@ import { t, type Lang } from "@/lib/i18n";
 import { useLang } from "@/lib/language";
 import { products } from "@/data/products";
 import { NewsletterForm } from "@/components/widgets/NewsletterForm";
+import { InstallAppButton } from "@/components/widgets/InstallApp";
 
 interface FootCol {
   en: string;
@@ -111,6 +112,9 @@ export function SiteFooter({ lang: langProp }: { lang?: Lang } = {}) {
               <small>{t(lang, "Dhaka, Bangladesh", "ঢাকা, বাংলাদেশ")}</small>
               <small className="foot-contact">
                 <a href="mailto:officialwhytrl@gmail.com">{t(lang, "Email us ↗", "ইমেইল করুন ↗")}</a>
+              </small>
+              <small className="foot-contact">
+                <InstallAppButton variant="footer" />
               </small>
             </div>
           </div>

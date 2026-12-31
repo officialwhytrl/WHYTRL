@@ -11,7 +11,9 @@ export default function manifest(): MetadataRoute.Manifest {
     short_name: "WHYTRL",
     description:
       "Ask why, build how. WHYTRL products, services and courses in English and Bangla.",
+    id: "/",
     start_url: "/",
+    scope: "/",
     display: "standalone",
     background_color: "#0b1220",
     theme_color: "#0b1220",

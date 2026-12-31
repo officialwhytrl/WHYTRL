@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { ENQUIRY_TIMELINES, ENQUIRY_TYPES } from "@whytrl/shared";
 import { t, type Lang } from "@/lib/i18n";
 import { TurnstileWidget } from "@/components/auth/TurnstileWidget";
@@ -66,6 +66,28 @@ export function ContactSection({
   const [status, setStatus] = useState<
     { kind: "ok" | "err"; text: string } | null
   >(null);
+  const [errors, setErrors] = useState<Record<string, string>>({});
+  const statusRef = useRef<HTMLDivElement>(null);
+  const errorSummaryRef = useRef<HTMLDivElement>(null);
+
+  // Move focus to the outcome so keyboard / screen-reader users hear it.
+  useEffect(() => {
+    if (status) statusRef.current?.focus();
+  }, [status]);
+  useEffect(() => {
+    if (Object.keys(errors).length) errorSummaryRef.current?.focus();
+  }, [errors]);
+
+  function validate(): Record<string, string> {
+    const next: Record<string, string> = {};
+    if (name.trim().length < 2)
+      next.bfName = t(lang, "Please enter your name (at least 2 characters).", "আপনার নাম লিখুন (কমপক্ষে ২ অক্ষর)।");
+    if (email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()))
+      next.bfEmail = t(lang, "That email does not look complete — check it, or leave it empty.", "ইমেইলটি সম্পূর্ণ মনে হচ্ছে না — দেখুন, অথবা খালি রাখুন।");
+    if (message.trim().length < 5)
+      next.bfMsg = t(lang, "Tell us a little more (at least 5 characters) so we can reply usefully.", "আরেকটু বিস্তারিত বলুন (কমপক্ষে ৫ অক্ষর), যাতে কাজের উত্তর দিতে পারি।");
+    return next;
+  }
 
   useEffect(() => {
     if (!prefill) return;
@@ -98,6 +120,9 @@ export function ContactSection({
   async function onSubmit(event: FormEvent) {
     event.preventDefault();
     setStatus(null);
+    const found = validate();
+    setErrors(found);
+    if (Object.keys(found).length) return;
 
     if (turnstileSiteKey && !turnstileToken) {
       setStatus({
@@ -262,7 +287,7 @@ export function ContactSection({
             </div>
           </div>
 
-          <form className="brief" onSubmit={onSubmit} noValidate>
+          <form className="brief" onSubmit={onSubmit} noValidate aria-busy={submitting}>
             <h3>{t(lang, "Project Brief Builder", "প্রজেক্ট ব্রিফ বিল্ডার")}</h3>
             <p>
               {t(
@@ -272,7 +297,18 @@ export function ContactSection({
               )}
             </p>
 
-            <label htmlFor="bfName">{t(lang, "Your name", "আপনার নাম")}</label>
+            {Object.keys(errors).length > 0 && (
+              <div className="form-status err" role="alert" tabIndex={-1} ref={errorSummaryRef}>
+                <strong>{t(lang, "Please fix:", "অনুগ্রহ করে ঠিক করুন:")}</strong>
+                <ul className="error-summary-list">
+                  {Object.entries(errors).map(([id, text]) => (
+                    <li key={id}><a href={`#${id}`}>{text}</a></li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            <p className="field-required-note">{t(lang, "* Required. Email and phone are optional — we only use them to reply.", "* আবশ্যক। ইমেইল ও ফোন ঐচ্ছিক — শুধু উত্তর দেওয়ার জন্য ব্যবহার করি।")}</p>
+            <label htmlFor="bfName">{t(lang, "Your name", "আপনার নাম")} <span aria-hidden="true">*</span></label>
             <input
               id="bfName"
               type="text"
@@ -283,7 +319,11 @@ export function ContactSection({
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="e.g. Rahim Uddin"
+              aria-invalid={!!errors.bfName}
+              aria-describedby={errors.bfName ? "bfName-error" : undefined}
+              onBlur={() => setErrors(validate())}
             />
+            {errors.bfName && <p className="field-error" id="bfName-error">{errors.bfName}</p>}
 
             <div className="row2">
               <div>
@@ -296,7 +336,11 @@ export function ContactSection({
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@example.com"
+                  aria-invalid={!!errors.bfEmail}
+                  aria-describedby={errors.bfEmail ? "bfEmail-error" : undefined}
+                  onBlur={() => setErrors(validate())}
                 />
+                {errors.bfEmail && <p className="field-error" id="bfEmail-error">{errors.bfEmail}</p>}
               </div>
               <div>
                 <label htmlFor="bfPhone">{t(lang, "Phone / WhatsApp (optional)", "ফোন / WhatsApp (ঐচ্ছিক)")}</label>
@@ -334,7 +378,7 @@ export function ContactSection({
               ))}
             </select>
 
-            <label htmlFor="bfMsg">{t(lang, "Tell us about it", "বিস্তারিত বলুন")}</label>
+            <label htmlFor="bfMsg">{t(lang, "Tell us about it", "বিস্তারিত বলুন")} <span aria-hidden="true">*</span></label>
             <textarea
               id="bfMsg"
               required
@@ -347,7 +391,12 @@ export function ContactSection({
                 "What should it do? Who is it for?",
                 "এটি কী করবে? কার জন্য?",
               )}
+              aria-invalid={!!errors.bfMsg}
+              aria-describedby={errors.bfMsg ? "bfMsg-error bfMsg-count" : "bfMsg-count"}
+              onBlur={() => setErrors(validate())}
             />
+            {errors.bfMsg && <p className="field-error" id="bfMsg-error">{errors.bfMsg}</p>}
+            <p className="field-count" id="bfMsg-count" aria-live="off">{message.length} / 4000</p>
 
             {/* Honeypot: invisible to humans, bots fill it and get rejected. */}
             <div className="hp-field" aria-hidden="true">
@@ -392,8 +441,10 @@ export function ContactSection({
             {status ? (
               <div
                 className={`form-status ${status.kind}`}
-                role="status"
+                role={status.kind === "err" ? "alert" : "status"}
                 aria-live="polite"
+                tabIndex={-1}
+                ref={statusRef}
               >
                 {status.text}
               </div>

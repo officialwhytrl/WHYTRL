@@ -50,6 +50,14 @@ const nextConfig: NextConfig = {
     return [
       { source: "/:path*", headers: securityHeaders },
       {
+        // Brand/course assets: cache a day, revalidate in background.
+        // (Not immutable — a logo file may be replaced under the same name.)
+        source: "/assets/:path*",
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" },
+        ],
+      },
+      {
         // The WHYTRL outline PDF is embedded by our own course pages.
         source: "/api/courses/:slug/outline.pdf",
         headers: [

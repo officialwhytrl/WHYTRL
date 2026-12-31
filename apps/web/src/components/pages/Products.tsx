@@ -12,7 +12,7 @@ function ProductLogo({ product, large = false }: { product: Product; large?: boo
   if (product.logo) {
     return (
       // eslint-disable-next-line @next/next/no-img-element
-      <img src={product.logo} alt={product.logoAlt ?? `${product.name} logo`} width={512} height={512} loading={large ? "eager" : "lazy"} decoding="async" />
+      <img src={product.logo} alt={product.logoAlt ?? `${product.name} logo`} width={512} height={512} loading={large ? "eager" : "lazy"} decoding="async" fetchPriority={large ? "high" : "auto"} />
     );
   }
   return (
@@ -195,6 +195,41 @@ export function ProductDetail({ product }: { product: Product }) {
           <ProductLogo product={product} large />
         </div>
       </div>
+
+      <section className="page-section product-trust" aria-label={t(lang, "Status and fit", "অবস্থা ও পরিবারে জায়গা")}>
+        <div className="card-grid">
+          <article className="info-card">
+            <p className="launcher-status">{t(lang, "Honest status", "সৎ অবস্থা")}</p>
+            <h2>{copy.status}</h2>
+            <p>{t(lang,
+              "This badge is the whole claim. If it is not live, we do not publish a price, launch date or feature list we cannot yet demonstrate.",
+              "এই ব্যাজই পুরো দাবি। Live না হলে, যা এখনো দেখাতে পারি না এমন দাম, লঞ্চের তারিখ বা ফিচারের তালিকা আমরা প্রকাশ করি না।")}</p>
+          </article>
+          <article className="info-card">
+            <p className="launcher-status">{t(lang, "In the family", "পরিবারে")}</p>
+            <h2>{t(lang, "Why it exists", "কেন এটি আছে")}</h2>
+            <p>{copy.relation}</p>
+          </article>
+          <article className="info-card">
+            <p className="launcher-status">{t(lang, "Next step", "পরের ধাপ")}</p>
+            <h2>{product.externalUrl ? t(lang, "See it live", "Live দেখুন") : t(lang, "Ask us directly", "সরাসরি জিজ্ঞেস করুন")}</h2>
+            <p>{product.slug === "whytrl-code"
+              ? t(lang, "WHYTRL Code v3.3.0 is live in your browser at whytrl-code.vercel.app — JavaScript and Python (standard library) run in the browser, with FIDARAR AI in Ask, Plan and Agent modes. No install needed.",
+                      "WHYTRL Code v3.3.0 ব্রাউজারেই live আছে whytrl-code.vercel.app-এ — JavaScript ও Python (standard library) ব্রাউজারে চলে, FIDARAR AI আছে Ask, Plan ও Agent mode-এ। Install লাগবে না।")
+              : product.externalUrl
+                ? t(lang, "Visit the live site and judge the work directly — then talk to us about yours.",
+                        "Live সাইট দেখে কাজ সরাসরি বিচার করুন — তারপর আপনার কাজ নিয়ে কথা বলুন।")
+                : t(lang, "Tell us your why and we will share where this product stands today — plainly, with no invented dates.",
+                        "আপনার কেন জানান, এই প্রোডাক্ট আজ কোথায় আছে সোজাসুজি জানিয়ে দেব — বানানো তারিখ ছাড়া।")}</p>
+            {product.externalUrl && (
+              <a className="card-link" href={product.externalUrl} target="_blank" rel="noopener"
+                 aria-label={product.slug === "whytrl-code" ? t(lang, "Open WHYTRL Code (opens in a new tab)", "WHYTRL Code খুলুন (নতুন ট্যাবে খুলবে)") : t(lang, "Visit the URDHO website (opens in a new tab)", "URDHO ওয়েবসাইট দেখুন (নতুন ট্যাবে খুলবে)")}>
+                {product.slug === "whytrl-code" ? t(lang, "Open WHYTRL Code ↗", "WHYTRL Code খুলুন ↗") : t(lang, "Visit the URDHO website ↗", "URDHO ওয়েবসাইট দেখুন ↗")}
+              </a>
+            )}
+          </article>
+        </div>
+      </section>
 
       <section className="page-section other-products">
         <h2>{t(lang, "One family — more from WHYTRL", "একটি পরিবার — WHYTRL থেকে আরও")}</h2>

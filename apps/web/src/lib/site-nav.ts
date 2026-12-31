@@ -284,20 +284,32 @@ export const SEARCH_INDEX: SearchEntry[] = [
 ];
 
 export function searchSite(query: string, limit = 8): SearchEntry[] {
-  const q = query.trim().toLowerCase();
+  const raw = query.trim();
+  const q = raw.toLowerCase();
   if (!q) return [];
+  const tokens = q.split(/\s+/).filter(Boolean);
   const scored = SEARCH_INDEX.map((entry) => {
     const title = entry.title.toLowerCase();
+    const hay = `${title} ${entry.keywords} ${entry.desc.toLowerCase()}`;
+    const hayBn = `${entry.titleBn} ${entry.descBn}`;
     let score = 0;
     if (title === q) score += 100;
     else if (title.startsWith(q)) score += 60;
     else if (title.includes(q)) score += 40;
-    if (entry.keywords.includes(q)) score += 20;
-    if (entry.desc.toLowerCase().includes(q)) score += 10;
-    if (entry.titleBn.includes(query.trim())) score += 40;
+    if (entry.titleBn.includes(raw)) score += 40;
+    if (hay.includes(q)) score += 20;
+    // Multi-word queries: every token should contribute (e.g. "python course",
+    // "website design"); a token that matches nothing sinks the entry.
+    for (const token of tokens) {
+      if (title.startsWith(token)) score += 18;
+      else if (title.includes(token)) score += 14;
+      else if (hay.includes(token) || hayBn.includes(token)) score += 8;
+      else if (token.length >= 4 && hay.split(/\s+/).some((w) => w.startsWith(token.slice(0, -1)))) score += 3;
+      else score -= 12;
+    }
     return { entry, score };
   }).filter((s) => s.score > 0);
-  scored.sort((a, b) => b.score - a.score);
+  scored.sort((a, b) => b.score - a.score || a.entry.title.localeCompare(b.entry.title));
   return scored.slice(0, limit).map((s) => s.entry);
 }
 

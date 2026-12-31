@@ -17,12 +17,8 @@ const AssistantWidget = dynamic(
   { ssr: false },
 );
 import { CookieNotice } from "./CookieNotice";
+import { promptInstall, useInstallState } from "./InstallApp";
 import { applyA11y, readA11y } from "./AccessibilitySettings";
-
-interface BeforeInstallPromptEvent extends Event {
-  prompt: () => Promise<void>;
-  userChoice: Promise<{ outcome: "accepted" | "dismissed" }>;
-}
 
 /**
  * Site-wide widgets mounted once in the root layout: command palette
@@ -33,7 +29,12 @@ interface BeforeInstallPromptEvent extends Event {
 export function GlobalWidgets() {
   const { lang } = useLang();
   const pathname = usePathname();
-  const [installEvent, setInstallEvent] = useState<BeforeInstallPromptEvent | null>(null);
+  // Shared install state (single beforeinstallprompt listener in
+  // InstallApp.tsx): the banner, header menu and footer all use the
+  // same deferred prompt. The banner is only a delayed nudge — the
+  // permanent path is the "Install app" menu item.
+  const { canPrompt, installed } = useInstallState();
+  const [bannerReady, setBannerReady] = useState(false);
   const [installDismissed, setInstallDismissed] = useState(false);
 
   useEffect(() => {
@@ -43,20 +44,20 @@ export function GlobalWidgets() {
         // PWA is progressive enhancement; failure must not break the site.
       });
     }
-    const onPrompt = (e: Event) => {
-      e.preventDefault();
-      // Do not cover content on arrival: only offer install after the
-      // visitor has had time to read, and remember a dismissal for 30 days.
-      try {
-        const until = Number(localStorage.getItem("whytrl-install-dismissed-until") ?? 0);
-        if (Date.now() < until) return;
-      } catch { /* storage unavailable: still delay */ }
-      const ev = e as BeforeInstallPromptEvent;
-      window.setTimeout(() => setInstallEvent(ev), 30000);
-    };
-    window.addEventListener("beforeinstallprompt", onPrompt);
-    return () => window.removeEventListener("beforeinstallprompt", onPrompt);
   }, []);
+
+  useEffect(() => {
+    if (!canPrompt || installed) return;
+    // Do not cover content on arrival: only offer install after the
+    // visitor has had time to read, and remember a dismissal for 30 days.
+    // (The menu item stays available even while the banner is dismissed.)
+    try {
+      const until = Number(localStorage.getItem("whytrl-install-dismissed-until") ?? 0);
+      if (Date.now() < until) return;
+    } catch { /* storage unavailable: still delay */ }
+    const id = window.setTimeout(() => setBannerReady(true), 30000);
+    return () => window.clearTimeout(id);
+  }, [canPrompt, installed]);
 
   const dismissInstall = () => {
     setInstallDismissed(true);
@@ -75,17 +76,15 @@ export function GlobalWidgets() {
       <CommandPalette />
       <AssistantWidget />
       <CookieNotice />
-      {installEvent && !installDismissed && (
+      {bannerReady && canPrompt && !installed && !installDismissed && (
         <div className="install-prompt" role="region" aria-label={t(lang, "Install WHYTRL app", "WHYTRL অ্যাপ ইনস্টল করুন")}>
           <span>{t(lang, "Install WHYTRL for offline reading.", "অফলাইন পড়ার জন্য WHYTRL ইনস্টল করুন।")}</span>
           <button
             type="button"
             className="btn small primary"
             onClick={async () => {
-              await installEvent.prompt();
-              const choice = await installEvent.userChoice;
-              if (choice.outcome === "accepted") setInstallEvent(null);
-              else dismissInstall();
+              const outcome = await promptInstall();
+              if (outcome === "dismissed") dismissInstall();
             }}
           >
             {t(lang, "Install", "ইনস্টল")}

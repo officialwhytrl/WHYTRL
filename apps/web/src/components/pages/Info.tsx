@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Suspense, useEffect, useMemo, useState } from "react";
+import { Suspense, useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { t } from "@/lib/i18n";
 import { useLang } from "@/lib/language";
 import { services } from "@/data/services";
@@ -475,10 +475,24 @@ export function TermsPage() {
   );
 }
 
+const SEARCH_SUGGESTIONS = [
+  { q: "WHYTRL Code", en: "WHYTRL Code", bn: "WHYTRL Code" },
+  { q: "Cyberlocked", en: "Cyberlocked", bn: "Cyberlocked" },
+  { q: "FIDARAR AI", en: "FIDARAR AI", bn: "FIDARAR AI" },
+  { q: "website", en: "Website services", bn: "ওয়েবসাইট সেবা" },
+  { q: "Python course", en: "Python course", bn: "Python কোর্স" },
+  { q: "security", en: "Security", bn: "নিরাপত্তা" },
+  { q: "courses", en: "All courses", bn: "সব কোর্স" },
+  { q: "contact", en: "Contact", bn: "যোগাযোগ" },
+];
+
 function SearchInner() {
   const { lang } = useLang();
   const params = useSearchParams();
+  const router = useRouter();
   const [query, setQuery] = useState(params.get("q") ?? "");
+  const [active, setActive] = useState(-1);
+  const inputRef = useRef<HTMLInputElement>(null);
   const results = useMemo(() => searchSite(query, 30), [query]);
   useEffect(() => {
     const initial = params.get("q");
@@ -490,6 +504,11 @@ function SearchInner() {
     const timer = setTimeout(() => logSearch(query, true), 1200);
     return () => clearTimeout(timer);
   }, [query, results.length]);
+  // Keep the query shareable / back-button friendly without a navigation.
+  useEffect(() => {
+    const url = query.trim() ? `/search?q=${encodeURIComponent(query.trim())}` : "/search";
+    window.history.replaceState(null, "", url);
+  }, [query]);
 
   const kindLabel = (kind: string) =>
     t(
@@ -497,6 +516,35 @@ function SearchInner() {
       { page: "Page", product: "Product", service: "Service", course: "Course" }[kind] ?? kind,
       { page: "পেজ", product: "প্রোডাক্ট", service: "সেবা", course: "কোর্স" }[kind] ?? kind,
     );
+
+  function onKeyDown(e: KeyboardEvent<HTMLInputElement>) {
+    if (e.key === "ArrowDown" && results.length) {
+      e.preventDefault();
+      setActive((a) => Math.min(a + 1, results.length - 1));
+    } else if (e.key === "ArrowUp" && results.length) {
+      e.preventDefault();
+      setActive((a) => Math.max(a - 1, -1));
+    } else if (e.key === "Enter" && active >= 0 && results[active]) {
+      e.preventDefault();
+      router.push(results[active].href);
+    } else if (e.key === "Escape") {
+      if (query) { setQuery(""); setActive(-1); }
+      else inputRef.current?.blur();
+    }
+  }
+
+  const suggestions = (
+    <div className="search-suggestions" aria-label={t(lang, "Popular searches", "জনপ্রিয় খোঁজা")}>
+      <p>{t(lang, "Popular right now", "এখন জনপ্রিয়")}</p>
+      <div>
+        {SEARCH_SUGGESTIONS.map((sug) => (
+          <button key={sug.q} type="button" onClick={() => { setQuery(sug.q); setActive(-1); inputRef.current?.focus(); }}>
+            {t(lang, sug.en, sug.bn)}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
 
   return (
     <PageShell
@@ -514,24 +562,40 @@ function SearchInner() {
           <path d="m20 20-3.8-3.8" />
         </svg>
         <input
+          ref={inputRef}
           type="search"
           value={query}
-          onChange={(e) => setQuery(e.target.value)}
+          onChange={(e) => { setQuery(e.target.value); setActive(-1); }}
+          onKeyDown={onKeyDown}
           placeholder={t(lang, "Try “Cyberlocked”, “website”, “Python”…", "চেষ্টা করুন “Cyberlocked”, “ওয়েবসাইট”, “Python”…")}
           aria-label={t(lang, "Search WHYTRL", "WHYTRL-এ খুঁজুন")}
+          aria-describedby="search-hint"
+          aria-controls="search-results"
+          aria-activedescendant={active >= 0 ? `search-result-${active}` : undefined}
+          autoComplete="off"
+          enterKeyHint="search"
           autoFocus
         />
+        {query && (
+          <button type="button" className="search-clear" aria-label={t(lang, "Clear search", "খোঁজা মুছুন")}
+            onClick={() => { setQuery(""); setActive(-1); inputRef.current?.focus(); }}>×</button>
+        )}
       </div>
-      {query.trim() && (
-        <p style={{ color: "var(--muted)", fontWeight: 700, marginTop: 20 }}>
-          {results.length}{" "}
-          {t(lang, results.length === 1 ? "result" : "results", "টি ফলাফল")} — “{query.trim()}”
-        </p>
-      )}
-      <ul className="search-page-results">
-        {results.map((r) => (
+      <p id="search-hint" className="search-hint">
+        {t(lang, "Use ↑ ↓ to move through results, Enter to open, Esc to clear.",
+                "ফলাফলে যেতে ↑ ↓, খুলতে Enter, মুছতে Esc ব্যবহার করুন।")}
+      </p>
+      {!query.trim() && suggestions}
+      <p className="search-count" role="status" aria-live="polite">
+        {query.trim()
+          ? `${results.length} ${t(lang, results.length === 1 ? "result" : "results", "টি ফলাফল")} — “${query.trim()}”`
+          : ""}
+      </p>
+      <ul className="search-page-results" id="search-results">
+        {results.map((r, i) => (
           <li key={r.href + r.title}>
-            <Link href={r.href}>
+            <Link id={`search-result-${i}`} href={r.href} className={i === active ? "active" : undefined}
+              aria-current={i === active ? "true" : undefined} onMouseEnter={() => setActive(i)}>
               <span className="search-kind" style={{ justifySelf: "start" }}>
                 {kindLabel(r.kind)}
               </span>
@@ -542,13 +606,20 @@ function SearchInner() {
         ))}
       </ul>
       {query.trim() && results.length === 0 && (
-        <p style={{ color: "var(--muted)", fontWeight: 600, marginTop: 24 }}>
-          {t(
-            lang,
-            "Nothing matched. Try a product name, a service, or a course subject — or ask us by email.",
-            "কিছু মেলেনি। প্রোডাক্টের নাম, সেবা বা কোর্সের বিষয় চেষ্টা করুন — অথবা ইমেইলে জিজ্ঞেস করুন।",
-          )}
-        </p>
+        <div className="empty-state" role="status">
+          <p className="empty-state-code" aria-hidden="true">?</p>
+          <h2>{t(lang, `Nothing matched “${query.trim()}”`, `“${query.trim()}” — কিছু মেলেনি`)}</h2>
+          <p>{t(lang,
+            "Check the spelling, try a shorter word, or start from a product, service or course below. Still stuck? Email us — a human will point you right.",
+            "বানান দেখুন, ছোট শব্দ চেষ্টা করুন, অথবা নিচের প্রোডাক্ট, সেবা বা কোর্স থেকে শুরু করুন। তবু আটকে গেলে ইমেইল করুন — মানুষই সঠিক পথ দেখিয়ে দেবে।")}</p>
+          {suggestions}
+          <div className="product-actions" style={{ justifyContent: "center" }}>
+            <button type="button" className="btn primary" onClick={() => { setQuery(""); inputRef.current?.focus(); }}>
+              {t(lang, "Clear search", "খোঁজা মুছুন")}
+            </button>
+            <a className="btn" href="mailto:officialwhytrl@gmail.com">{t(lang, "Email us", "ইমেইল করুন")}</a>
+          </div>
+        </div>
       )}
     </PageShell>
   );
@@ -564,6 +635,12 @@ export function SearchPage() {
 
 export function NotFoundContent() {
   const { lang } = useLang();
+  const popular = [
+    { href: "/products/whytrl-code", en: "WHYTRL Code — live editor", bn: "WHYTRL Code — live এডিটর", descEn: "Write and run code in your browser, v3.3.0.", descBn: "ব্রাউজারেই কোড লিখুন ও চালান, v3.3.0।" },
+    { href: "/products", en: "All products", bn: "সব প্রোডাক্ট", descEn: "Cyberlocked, FIDARAR AI, FIDARAR Business and more.", descBn: "Cyberlocked, FIDARAR AI, FIDARAR Business ও আরও।" },
+    { href: "/courses", en: "Our Courses", bn: "আমাদের কোর্সসমূহ", descEn: "186 subjects to learn with WHYTRL.", descBn: "WHYTRL-এর সাথে শেখার ১৮৬টি বিষয়।" },
+    { href: "/contact", en: "Contact", bn: "যোগাযোগ", descEn: "Start with your why — email or brief builder.", descBn: "আপনার কেন দিয়ে শুরু করুন — ইমেইল বা ব্রিফ বিল্ডার।" },
+  ];
   return (
     <PageShell
       trail={[{ en: "Page not found", bn: "পেজ পাওয়া যায়নি" }]}
@@ -571,20 +648,34 @@ export function NotFoundContent() {
       kickerBn="৪০৪"
       titleEn="This page asked why — and left."
       titleBn="এই পেজটি কেন জিজ্ঞেস করে চলে গেছে।"
-      leadEn="The page you are looking for does not exist, or may have moved as WHYTRL grows."
-      leadBn="আপনি যে পেজটি খুঁজছেন তা নেই, অথবা WHYTRL বাড়ার সাথে সাথে সরে গেছে।"
+      leadEn="The link may be mistyped, or the page may have moved as WHYTRL grows. Search for what you need, or start from a known place below."
+      leadBn="লিংকে ভুল থাকতে পারে, অথবা WHYTRL বাড়ার সাথে সাথে পেজটি সরে গেছে। যা দরকার খুঁজুন, অথবা নিচের পরিচিত জায়গা থেকে শুরু করুন।"
     >
+      <form className="search-page-box" role="search" action="/search" method="get">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" /><path d="m20 20-3.8-3.8" />
+        </svg>
+        <input type="search" name="q" enterKeyHint="search"
+          placeholder={t(lang, "Search WHYTRL…", "WHYTRL-এ খুঁজুন…")}
+          aria-label={t(lang, "Search WHYTRL", "WHYTRL-এ খুঁজুন")} />
+        <button type="submit" className="btn primary small">{t(lang, "Search", "খুঁজুন")}</button>
+      </form>
       <div className="product-actions">
-        <Link className="btn primary" href="/">
-          {t(lang, "Back to home", "হোমে ফিরুন")} →
-        </Link>
-        <Link className="btn" href="/search">
-          {t(lang, "Search the site", "সাইটে খুঁজুন")}
-        </Link>
-        <Link className="btn" href="/products">
-          {t(lang, "Explore products", "প্রোডাক্ট দেখুন")}
-        </Link>
+        <Link className="btn primary" href="/">{t(lang, "Back to home", "হোমে ফিরুন")} →</Link>
+        <a className="btn" href="mailto:officialwhytrl@gmail.com">{t(lang, "Email us", "ইমেইল করুন")}</a>
       </div>
+      <section className="page-section" aria-label={t(lang, "Popular pages", "জনপ্রিয় পেজ")}>
+        <h2>{t(lang, "Popular places to land", "যেখানে সবাই যায়")}</h2>
+        <div className="card-grid">
+          {popular.map((item) => (
+            <article key={item.href} className="info-card">
+              <h3>{t(lang, item.en, item.bn)}</h3>
+              <p>{t(lang, item.descEn, item.descBn)}</p>
+              <Link className="card-link" href={item.href}>{t(lang, "Go there →", "সেখানে যান →")}</Link>
+            </article>
+          ))}
+        </div>
+      </section>
     </PageShell>
   );
 }

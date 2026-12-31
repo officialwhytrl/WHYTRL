@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   },
   description:
     "WHYTRL (Why Technology And Research Labs) is a technology and research company building websites, software and digital products — including Cyberlocked, FIDARAR AI, FIDARAR Business and WHYTRL Code. Ask why, build how. Email officialwhytrl@gmail.com.",
-  icons: { icon: "/assets/brand/whytrl-logo.jpg" },
+  icons: { icon: "/assets/brand/whytrl-logo.jpg", apple: "/assets/brand/whytrl-icon-192.png" },
   manifest: "/manifest.webmanifest",
   alternates: { canonical: "/", types: { "application/rss+xml": "/feed.xml" } },
   openGraph: {

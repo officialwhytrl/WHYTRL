@@ -12,6 +12,7 @@ import {
 import { t, type Lang } from "@/lib/i18n";
 import { useLang } from "@/lib/language";
 import { NAV_GROUPS, searchSite, type SearchEntry } from "@/lib/site-nav";
+import { InstallAppButton } from "@/components/widgets/InstallApp";
 
 type Theme = "light" | "dark";
 
@@ -192,6 +193,7 @@ export function SiteHeader({
             <Link href="/courses" className="mega-plain">
               {t(lang, "Courses", "কোর্স")}
             </Link>
+            <InstallAppButton variant="nav" />
           </nav>
 
           <div className="header-actions">
@@ -356,6 +358,7 @@ export function SiteHeader({
           ))}
           <div className="mobile-group">
             <p className="mobile-group-title">{t(lang, "More", "আরও")}</p>
+            <InstallAppButton variant="mobile" onAction={() => setMenuOpen(false)} />
             <Link href="/courses" onClick={() => setMenuOpen(false)}>
               {t(lang, "Our Courses", "আমাদের কোর্সসমূহ")}
             </Link>
