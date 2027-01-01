@@ -92,8 +92,9 @@ export function WorkSection({ lang, onAsk }: { lang: Lang; onAsk?: (brief: strin
           <h3>FIDARAR AI</h3>
           <p><strong>{fidararAi.tagline}</strong></p>
           <p>{fidararAi.summary}</p>
-          <div className={"tags"}><span>WHYTRL</span><span>AI</span><span>{lang === "en" ? "Research" : "গবেষণা"}</span></div>
+          <div className={"tags"}><span>WHYTRL</span><span>AI</span><span>{lang === "en" ? "Live · Demo mode" : "লাইভ · ডেমো মোড"}</span></div>
           <button type={"button"} className={"btn primary small product-ask"} onClick={() => onAsk?.("FIDARAR AI enquiry", lang === "en" ? "I would like to know about FIDARAR AI." : "FIDARAR AI সম্পর্কে জানতে চাই।")}><span>{lang === "en" ? "Ask About FIDARAR AI" : "FIDARAR AI সম্পর্কে জিজ্ঞেস করুন"}</span> →</button>
+          <a className={"btn small"} href={"https://fidararai.vercel.app"} target={"_blank"} rel={"noopener"}><span>{lang === "en" ? "Open FIDARAR AI" : "FIDARAR AI খুলুন"}</span> ↗</a>
           <a className={"btn small"} href={"/products/fidarar-ai"}><span>{lang === "en" ? "Learn more" : "আরও জানুন"}</span> →</a>
         </div>
       </article>
@@ -211,7 +212,7 @@ export function WorkSection({ lang, onAsk }: { lang: Lang; onAsk?: (brief: strin
       </article>
     </div>
     <p className={"sub"} style={{ marginTop: 28 }}>
-      {lang === "en" ? "Status badges say exactly where each product stands — in development, web version, or live with our partner. No invented prices, dates or statistics. " : "স্ট্যাটাস ব্যাজে ঠিক লেখা থাকে প্রতিটি প্রোডাক্ট কোথায় আছে — তৈরি হচ্ছে, ওয়েব সংস্করণ, নাকি পার্টনারের সাথে লাইভ। বানানো দাম, তারিখ বা পরিসংখ্যান নেই। "}
+      {lang === "en" ? "Status badges say exactly where each product stands — in development, live on the web, or live with our partner. No invented prices, dates or statistics. " : "স্ট্যাটাস ব্যাজে ঠিক লেখা থাকে প্রতিটি প্রোডাক্ট কোথায় আছে — তৈরি হচ্ছে, ওয়েবে লাইভ, নাকি পার্টনারের সাথে লাইভ। বানানো দাম, তারিখ বা পরিসংখ্যান নেই। "}
       <a href={"/products"} style={{ color: "var(--blue)", fontWeight: 800 }}>{lang === "en" ? "See the full product family →" : "পুরো প্রোডাক্ট পরিবার দেখুন →"}</a>
     </p>
   </div>

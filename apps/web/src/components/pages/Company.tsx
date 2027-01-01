@@ -95,8 +95,8 @@ export function CompanyIndex() {
             <p>
               {t(
                 lang,
-                "Every product carries a status badge — in development, web version, or live with our partner. We publish no price, launch date or statistic we cannot stand behind.",
-                "প্রতিটি প্রোডাক্টে স্ট্যাটাস ব্যাজ আছে — তৈরি হচ্ছে, ওয়েব সংস্করণ, নাকি পার্টনারের সাথে লাইভ। যার পক্ষে দাঁড়াতে পারি না, এমন দাম, লঞ্চের তারিখ বা পরিসংখ্যান প্রকাশ করি না।",
+                "Every product carries a status badge — in development, live on the web, or live with our partner. We publish no price, launch date or statistic we cannot stand behind.",
+                "প্রতিটি প্রোডাক্টে স্ট্যাটাস ব্যাজ আছে — তৈরি হচ্ছে, ওয়েবে লাইভ, নাকি পার্টনারের সাথে লাইভ। যার পক্ষে দাঁড়াতে পারি না, এমন দাম, লঞ্চের তারিখ বা পরিসংখ্যান প্রকাশ করি না।",
               )}
             </p>
             <Link className="card-link" href="/products">

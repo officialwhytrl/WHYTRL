@@ -90,19 +90,19 @@ export function ProductsIndex() {
             <p>
               {t(
                 lang,
-                "Cyberlocked, FIDARAR AI and FIDARAR Business are WHYTRL projects under active work. Ask us and we will share where each one stands.",
-                "Cyberlocked, FIDARAR AI ও FIDARAR Business সক্রিয়ভাবে চলমান WHYTRL প্রজেক্ট। জিজ্ঞেস করলে প্রতিটি কোথায় আছে জানিয়ে দেব।",
+                "Cyberlocked and FIDARAR Business are WHYTRL projects under active work. Ask us and we will share where each one stands.",
+                "Cyberlocked ও FIDARAR Business সক্রিয়ভাবে চলমান WHYTRL প্রজেক্ট। জিজ্ঞেস করলে প্রতিটি কোথায় আছে জানিয়ে দেব।",
               )}
             </p>
           </article>
           <article className="info-card">
-            <p className="launcher-status">{t(lang, "Live · Web version v3.6.0", "লাইভ · ওয়েব সংস্করণ v3.6.0")}</p>
+            <p className="launcher-status">{t(lang, "Live on the web", "ওয়েবে লাইভ")}</p>
             <h3>{t(lang, "Real software, live today", "বাস্তব সফটওয়্যার, আজই লাইভ")}</h3>
             <p>
               {t(
                 lang,
-                "WHYTRL Code is a working browser editor at v3.6.0, live at whytrl-code.vercel.app — open it and start writing. The product page states its limits as plainly as its features.",
-                "WHYTRL Code v3.6.0-এ থাকা একটি কার্যকর ব্রাউজার এডিটর, লাইভ আছে whytrl-code.vercel.app-এ — খুলেই লেখা শুরু করুন। প্রোডাক্ট পেজে ফিচারের মতোই সীমাবদ্ধতাও সোজাসুজি লেখা আছে।",
+                "WHYTRL Code is a working browser editor at v3.6.0, live at whytrl-code.vercel.app, and FIDARAR AI is live at fidararai.vercel.app in a clearly labelled demo mode while live AI answers, accounts and payments are switched on step by step. Each product page states its limits as plainly as its features.",
+                "WHYTRL Code v3.6.0-এ থাকা একটি কার্যকর ব্রাউজার এডিটর, লাইভ আছে whytrl-code.vercel.app-এ, আর FIDARAR AI লাইভ আছে fidararai.vercel.app-এ পরিষ্কারভাবে চিহ্নিত ডেমো মোডে — আসল AI উত্তর, অ্যাকাউন্ট ও পেমেন্ট ধাপে ধাপে চালু হচ্ছে। প্রতিটি প্রোডাক্ট পেজে ফিচারের মতোই সীমাবদ্ধতাও সোজাসুজি লেখা আছে।",
               )}
             </p>
           </article>
@@ -198,7 +198,7 @@ export function ProductDetail({ product }: { product: Product }) {
             </button>
             {product.externalUrl && (
               <a className="btn" href={product.externalUrl} target="_blank" rel="noopener">
-                {product.slug === "whytrl-code" ? t(lang, "Open WHYTRL Code ↗", "WHYTRL Code খুলুন ↗") : t(lang, "Visit the URDHO website ↗", "URDHO ওয়েবসাইট দেখুন ↗")}
+                {product.slug === "whytrl-code" ? t(lang, "Open WHYTRL Code ↗", "WHYTRL Code খুলুন ↗") : product.slug === "fidarar-ai" ? t(lang, "Open FIDARAR AI ↗", "FIDARAR AI খুলুন ↗") : t(lang, "Visit the URDHO website ↗", "URDHO ওয়েবসাইট দেখুন ↗")}
               </a>
             )}
             <a className="btn wa" href="mailto:officialwhytrl@gmail.com">
@@ -240,15 +240,18 @@ export function ProductDetail({ product }: { product: Product }) {
             <p>{product.slug === "whytrl-code"
               ? t(lang, "WHYTRL Code v3.6.0 is live in your browser at whytrl-code.vercel.app — JavaScript and Python (standard library) run in the browser, with FIDARAR AI in Ask, Plan and Agent modes. No install needed.",
                       "WHYTRL Code v3.6.0 ব্রাউজারেই লাইভ আছে whytrl-code.vercel.app-এ — JavaScript ও Python (স্ট্যান্ডার্ড লাইব্রেরি) ব্রাউজারে চলে, FIDARAR AI আছে জিজ্ঞাসা, পরিকল্পনা ও এজেন্ট মোডে। ইনস্টল লাগবে না।")
-              : product.externalUrl
+              : product.slug === "fidarar-ai"
+                ? t(lang, "FIDARAR AI is live at fidararai.vercel.app — try the chat in English and Bangla. It runs in a clearly labelled demo mode for now, while live AI answers, accounts and payments are switched on step by step.",
+                        "FIDARAR AI লাইভ আছে fidararai.vercel.app-এ — ইংরেজি ও বাংলায় চ্যাট চেষ্টা করুন। আপাতত এটি পরিষ্কারভাবে চিহ্নিত ডেমো মোডে চলছে, আর আসল AI উত্তর, অ্যাকাউন্ট ও পেমেন্ট ধাপে ধাপে চালু হচ্ছে।")
+                : product.externalUrl
                 ? t(lang, "Visit the live site and judge the work directly — then talk to us about yours.",
                         "লাইভ সাইট দেখে কাজ সরাসরি বিচার করুন — তারপর আপনার কাজ নিয়ে কথা বলুন।")
                 : t(lang, "Tell us your why and we will share where this product stands today — plainly, with no invented dates.",
                         "আপনার কেন জানান, এই প্রোডাক্ট আজ কোথায় আছে সোজাসুজি জানিয়ে দেব — বানানো তারিখ ছাড়া।")}</p>
             {product.externalUrl && (
               <a className="card-link" href={product.externalUrl} target="_blank" rel="noopener"
-                 aria-label={product.slug === "whytrl-code" ? t(lang, "Open WHYTRL Code (opens in a new tab)", "WHYTRL Code খুলুন (নতুন ট্যাবে খুলবে)") : t(lang, "Visit the URDHO website (opens in a new tab)", "URDHO ওয়েবসাইট দেখুন (নতুন ট্যাবে খুলবে)")}>
-                {product.slug === "whytrl-code" ? t(lang, "Open WHYTRL Code ↗", "WHYTRL Code খুলুন ↗") : t(lang, "Visit the URDHO website ↗", "URDHO ওয়েবসাইট দেখুন ↗")}
+                 aria-label={product.slug === "whytrl-code" ? t(lang, "Open WHYTRL Code (opens in a new tab)", "WHYTRL Code খুলুন (নতুন ট্যাবে খুলবে)") : product.slug === "fidarar-ai" ? t(lang, "Open FIDARAR AI (opens in a new tab)", "FIDARAR AI খুলুন (নতুন ট্যাবে খুলবে)") : t(lang, "Visit the URDHO website (opens in a new tab)", "URDHO ওয়েবসাইট দেখুন (নতুন ট্যাবে খুলবে)")}>
+                {product.slug === "whytrl-code" ? t(lang, "Open WHYTRL Code ↗", "WHYTRL Code খুলুন ↗") : product.slug === "fidarar-ai" ? t(lang, "Open FIDARAR AI ↗", "FIDARAR AI খুলুন ↗") : t(lang, "Visit the URDHO website ↗", "URDHO ওয়েবসাইট দেখুন ↗")}
               </a>
             )}
           </article>

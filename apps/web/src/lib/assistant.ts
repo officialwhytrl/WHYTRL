@@ -89,7 +89,7 @@ export function answerQuestion(question: string, lang: Lang): AssistantAnswer {
       const copy = bn ? p.bn : p.en;
       return {
         text: `${p.name} — ${copy.summary}`,
-        links: [{ href: `/products/${p.slug}`, label: p.name }, ...CONTACT_LINKS(lang)],
+        links: [{ href: `/products/${p.slug}`, label: p.name }, ...(p.externalUrl ? [{ href: p.externalUrl, label: bn ? `${p.name} খুলুন` : `Open ${p.name}` }] : []), ...CONTACT_LINKS(lang)],
         matched: true,
       };
     }
@@ -97,8 +97,8 @@ export function answerQuestion(question: string, lang: Lang): AssistantAnswer {
   if (/(product|প্রোডাক্ট)/.test(q)) {
     return {
       text: bn
-        ? "WHYTRL প্রোডাক্ট পরিবারে আছে Cyberlocked (অ্যাডভান্সড সিকিউরিটি সিস্টেম প্ল্যাটফর্ম), FIDARAR AI (কৃত্রিম বুদ্ধিমত্তা প্রজেক্ট), FIDARAR Business (চ্যাট-ফার্স্ট বিজনেস প্ল্যাটফর্ম) ও WHYTRL Code (ওয়েবের জন্য কোড এডিটর)। পার্টনার URDHO-ও আছে।"
-        : "The WHYTRL product family: Cyberlocked (advanced security system platform), FIDARAR AI (artificial intelligence project), FIDARAR Business (chat-first business platform) and WHYTRL Code (code editor for the web), plus our partner URDHO.",
+        ? "WHYTRL প্রোডাক্ট পরিবারে আছে Cyberlocked (অ্যাডভান্সড সিকিউরিটি সিস্টেম প্ল্যাটফর্ম), FIDARAR AI (কৃত্রিম বুদ্ধিমত্তা প্রোডাক্ট, fidararai.vercel.app-এ ডেমো মোডে লাইভ), FIDARAR Business (চ্যাট-ফার্স্ট বিজনেস প্ল্যাটফর্ম) ও WHYTRL Code (ওয়েবের জন্য কোড এডিটর)। পার্টনার URDHO-ও আছে।"
+        : "The WHYTRL product family: Cyberlocked (advanced security system platform), FIDARAR AI (artificial intelligence product, live in demo mode at fidararai.vercel.app), FIDARAR Business (chat-first business platform) and WHYTRL Code (code editor for the web), plus our partner URDHO.",
       links: [{ href: "/products", label: bn ? "সব প্রোডাক্ট" : "All products" }],
       matched: true,
     };

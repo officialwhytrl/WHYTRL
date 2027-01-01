@@ -56,11 +56,11 @@ export const faqs: Faq[] = [
   {
     "en": {
       "q": "What products is WHYTRL building?",
-      "a": "Four products form the WHYTRL product ecosystem: Cyberlocked, an advanced security system platform; FIDARAR AI, our artificial intelligence project; FIDARAR Business, a chat-first business communication platform; and WHYTRL Code, our code editor for the web with FIDARAR AI built in. For the latest on any of them, reach us through the contact page."
+      "a": "Four products form the WHYTRL product ecosystem: Cyberlocked, an advanced security system platform; FIDARAR AI, our artificial intelligence product, live at fidararai.vercel.app in a clearly labelled demo mode; FIDARAR Business, a chat-first business communication platform; and WHYTRL Code, our code editor for the web with FIDARAR AI built in. For the latest on any of them, reach us through the contact page."
     },
     "bn": {
       "q": "WHYTRL কী কী প্রোডাক্ট বানাচ্ছে?",
-      "a": "চারটি প্রোডাক্ট মিলে WHYTRL-এর প্রোডাক্ট ইকোসিস্টেম: Cyberlocked, একটি অ্যাডভান্সড সিকিউরিটি সিস্টেম প্ল্যাটফর্ম; FIDARAR AI, আমাদের কৃত্রিম বুদ্ধিমত্তা প্রজেক্ট; FIDARAR Business, একটি চ্যাট-ফার্স্ট বিজনেস কমিউনিকেশন প্ল্যাটফর্ম; এবং WHYTRL Code, ওয়েবের জন্য আমাদের কোড এডিটর, যার ভিতরে FIDARAR AI আছে। যেকোনোটি সম্পর্কে সর্বশেষ জানতে যোগাযোগ পেজ দিয়ে আমাদের কাছে পৌঁছান।"
+      "a": "চারটি প্রোডাক্ট মিলে WHYTRL-এর প্রোডাক্ট ইকোসিস্টেম: Cyberlocked, একটি অ্যাডভান্সড সিকিউরিটি সিস্টেম প্ল্যাটফর্ম; FIDARAR AI, আমাদের কৃত্রিম বুদ্ধিমত্তা প্রোডাক্ট, fidararai.vercel.app-এ পরিষ্কারভাবে চিহ্নিত ডেমো মোডে লাইভ; FIDARAR Business, একটি চ্যাট-ফার্স্ট বিজনেস কমিউনিকেশন প্ল্যাটফর্ম; এবং WHYTRL Code, ওয়েবের জন্য আমাদের কোড এডিটর, যার ভিতরে FIDARAR AI আছে। যেকোনোটি সম্পর্কে সর্বশেষ জানতে যোগাযোগ পেজ দিয়ে আমাদের কাছে পৌঁছান।"
     }
   }
 ];

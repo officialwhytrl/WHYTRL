@@ -66,29 +66,30 @@ export const products: Product[] = [
     slug: "fidarar-ai",
     name: "FIDARAR AI",
     glyph: "✦",
+    externalUrl: "https://fidararai.vercel.app",
     en: {
       tagline: "Artificial intelligence — question first, model second",
       summary:
-        "FIDARAR AI is WHYTRL's artificial intelligence project — intelligence built the WHYTRL way: question first, model second.",
+        "FIDARAR AI is WHYTRL's artificial intelligence product, now live on the web — intelligence built the WHYTRL way: question first, model second.",
       body: [
         "FIDARAR AI is the artificial intelligence arm of the WHYTRL product family. True to the lab's name, it starts from why — what problem is actually worth solving with AI — before reaching for how.",
-        "We are deliberately not announcing capabilities, models or dates that we cannot yet demonstrate. If you have an AI problem you want researched and prototyped, bring us the why and we will explore it with you.",
+        "FIDARAR AI is live at fidararai.vercel.app — open it in your browser and try the chat in English and Bangla, no install needed. It currently runs in a clearly labelled demo mode while live AI answers, accounts and payments are switched on step by step, so what you see is exactly where it stands today. If you have an AI problem you want researched and prototyped, bring us the why and we will explore it with you.",
       ],
-      status: "WHYTRL Project · In development",
+      status: "WHYTRL Product · Live · Demo mode",
       relation:
-        "The intelligence arm of the family — and already at work as the assistant inside WHYTRL Code, so the research reaches a real product.",
+        "The intelligence arm of the family — live on its own at fidararai.vercel.app, and already at work as the assistant inside WHYTRL Code.",
     },
     bn: {
       tagline: "কৃত্রিম বুদ্ধিমত্তা — আগে প্রশ্ন, তারপর মডেল",
       summary:
-        "FIDARAR AI হলো WHYTRL-এর কৃত্রিম বুদ্ধিমত্তা প্রজেক্ট — WHYTRL পদ্ধতিতে তৈরি: আগে প্রশ্ন, তারপর মডেল।",
+        "FIDARAR AI হলো WHYTRL-এর কৃত্রিম বুদ্ধিমত্তা প্রোডাক্ট, এখন ওয়েবে লাইভ — WHYTRL পদ্ধতিতে তৈরি: আগে প্রশ্ন, তারপর মডেল।",
       body: [
         "FIDARAR AI হলো WHYTRL প্রোডাক্ট পরিবারের কৃত্রিম বুদ্ধিমত্তা শাখা। ল্যাবের নামের মতোই, এর শুরু কেন দিয়ে — AI দিয়ে আসলে কোন সমস্যাটা সমাধানের যোগ্য — তারপর আসে কীভাবে।",
-        "যা এখনো দেখাতে পারি না, এমন সক্ষমতা, মডেল বা তারিখ আমরা ইচ্ছা করেই ঘোষণা করছি না। AI নিয়ে কোনো সমস্যা গবেষণা ও প্রোটোটাইপ করতে চাইলে কেন-টা নিয়ে আসুন, একসাথে খুঁজে দেখব।",
+        "FIDARAR AI এখন লাইভ আছে fidararai.vercel.app-এ — ব্রাউজারে খুলে ইংরেজি ও বাংলায় চ্যাট চেষ্টা করুন, ইনস্টল লাগবে না। আপাতত এটি পরিষ্কারভাবে চিহ্নিত ডেমো মোডে চলছে, আর আসল AI উত্তর, অ্যাকাউন্ট ও পেমেন্ট ধাপে ধাপে চালু হচ্ছে — ফলে যা দেখছেন, আজ ঠিক সেখানেই আছে। AI নিয়ে কোনো সমস্যা গবেষণা ও প্রোটোটাইপ করতে চাইলে কেন-টা নিয়ে আসুন, একসাথে খুঁজে দেখব।",
       ],
-      status: "WHYTRL প্রজেক্ট · তৈরি হচ্ছে",
+      status: "WHYTRL প্রোডাক্ট · লাইভ · ডেমো মোড",
       relation:
-        "পরিবারের বুদ্ধিমত্তা শাখা — এবং ইতিমধ্যেই WHYTRL Code-এর ভেতরে assistant হিসেবে কাজ করছে, ফলে গবেষণা বাস্তব প্রোডাক্টে পৌঁছাচ্ছে।",
+        "পরিবারের বুদ্ধিমত্তা শাখা — নিজে লাইভ আছে fidararai.vercel.app-এ, আর ইতিমধ্যেই WHYTRL Code-এর ভেতরে সহায়ক হিসেবে কাজ করছে।",
     },
   },
   {
