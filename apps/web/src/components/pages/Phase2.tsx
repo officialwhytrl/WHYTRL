@@ -98,7 +98,7 @@ export function InsightsIndex({ posts = [] }: { posts?: DbInsightCard[] }) {
           const copy = lang === "bn" ? a.bn : a.en;
           return (
             <article key={a.slug} className="info-card">
-              <p className="launcher-status">{a.dateLabel}</p>
+              <p className="launcher-status">{t(lang, a.dateLabel, a.dateLabel.replace("December 2026", "ডিসেম্বর ২০২৬"))}</p>
               <h2>{copy.title}</h2>
               <p>{copy.summary}</p>
               <Link className="card-link" href={`/insights/${a.slug}`}>
@@ -123,7 +123,7 @@ export function InsightArticle({ article }: { article: Insight }) {
         { en: article.en.title, bn: article.bn.title },
       ]}
       kickerEn={`Insights · ${article.dateLabel} · WHYTRL`}
-      kickerBn={`ইনসাইটস · ${article.dateLabel} · WHYTRL`}
+      kickerBn={`ইনসাইটস · ${article.dateLabel.replace("December 2026", "ডিসেম্বর ২০২৬")} · WHYTRL`}
       titleEn={article.en.title}
       titleBn={article.bn.title}
       leadEn={article.en.summary}
@@ -142,7 +142,7 @@ export function InsightArticle({ article }: { article: Insight }) {
             const c = lang === "bn" ? a.bn : a.en;
             return (
               <article key={a.slug} className="info-card">
-                <p className="launcher-status">{a.dateLabel}</p>
+                <p className="launcher-status">{t(lang, a.dateLabel, a.dateLabel.replace("December 2026", "ডিসেম্বর ২০২৬"))}</p>
                 <h3>{c.title}</h3>
                 <p>{c.summary}</p>
                 <Link className="card-link" href={`/insights/${a.slug}`}>
@@ -382,24 +382,46 @@ export function StatusPage() {
   );
 }
 
-const CHANGELOG: { date: string; en: string; bn: string }[] = [
+const CHANGELOG: { date: string; dateBn: string; en: string; bn: string }[] = [
+  {
+    date: "January 2027",
+    dateBn: "জানুয়ারি ২০২৭",
+    en: "WHYTRL Code v3.6.0: import VS Code .vsix packages with an honest compatibility report, and the WHYTRL Extension Gallery grows to 21 extensions. On this site: self-hosted fonts, error pages, bilingual sign-in, and a full audit pass over every page in English and Bangla, light and dark.",
+    bn: "WHYTRL Code v3.6.0: সৎ সামঞ্জস্য প্রতিবেদনসহ VS Code-এর .vsix প্যাকেজ আমদানি, আর WHYTRL Extension Gallery বেড়ে ২১টি এক্সটেনশন। এই সাইটে: নিজস্ব হোস্ট করা ফন্ট, ত্রুটি পেজ, দ্বিভাষিক সাইন ইন, আর ইংরেজি ও বাংলা, হালকা ও গাঢ় — সব পেজের পূর্ণ যাচাই।",
+  },
   {
     date: "December 2026",
+    dateBn: "ডিসেম্বর ২০২৬",
+    en: "Course catalogue reaches 220 subjects with 906 learning resources and 355 PDFs, each course with its own detail page, levelled resources and an in-page PDF reader with a clear way back. WHYTRL Code goes live on the web with FIDARAR AI inside.",
+    bn: "কোর্স তালিকা পৌঁছেছে ২২০ বিষয়ে, ৯০৬টি শেখার রিসোর্স ও ৩৫৫টি PDF সহ; প্রতিটি কোর্সের নিজস্ব বিস্তারিত পেজ, স্তর অনুযায়ী রিসোর্স আর স্পষ্ট ফেরার পথসহ পেজের ভেতরেই PDF পড়ার ব্যবস্থা। WHYTRL Code ভেতরে FIDARAR AI নিয়ে ওয়েবে লাইভ।",
+  },
+  {
+    date: "December 2026",
+    dateBn: "ডিসেম্বর ২০২৬",
+    en: "Platform depth: admin analytics, content management, support tickets, privacy center, public API with API keys and signed webhooks, two-factor authentication, quote estimator, careers and partner applications, help center and consultation booking.",
+    bn: "প্ল্যাটফর্মের গভীরতা: অ্যাডমিন বিশ্লেষণ, কনটেন্ট ব্যবস্থাপনা, সাপোর্ট টিকিট, গোপনীয়তা কেন্দ্র, API কী ও স্বাক্ষরিত ওয়েবহুকসহ পাবলিক API, দুই-স্তরের যাচাই, কোট অনুমান, ক্যারিয়ার ও পার্টনার আবেদন, সাহায্য কেন্দ্র ও পরামর্শ বুকিং।",
+  },
+  {
+    date: "December 2026",
+    dateBn: "ডিসেম্বর ২০২৬",
     en: "Phase 2 features: command palette (Ctrl/Cmd+K), site assistant, PWA install + offline page, account page, newsletter signup, insights articles, accessibility settings, cookie notice, page feedback, saved courses/products, status and changelog pages.",
     bn: "Phase 2 ফিচার: command palette (Ctrl/Cmd+K), সাইট সহকারী, PWA ইনস্টল + অফলাইন পেজ, অ্যাকাউন্ট পেজ, নিউজলেটার সাইনআপ, ইনসাইটস লেখা, অ্যাক্সেসিবিলিটি সেটিংস, কুকি নোটিশ, পেজ মতামত, সেভ করা কোর্স/প্রোডাক্ট, স্ট্যাটাস ও changelog পেজ।",
   },
   {
     date: "December 2026",
+    dateBn: "ডিসেম্বর ২০২৬",
     en: "Multi-page company site: product pages for Cyberlocked, FIDARAR AI, FIDARAR Business and URDHO; services, courses, company, team, careers, newsroom, support, contact, security, developers, privacy and terms pages; mega menu, site search, dark mode and SEO structured data.",
     bn: "বহু-পেজের কোম্পানি সাইট: Cyberlocked, FIDARAR AI, FIDARAR Business ও URDHO-র প্রোডাক্ট পেজ; সেবা, কোর্স, কোম্পানি, টিম, ক্যারিয়ার, নিউজরুম, সাপোর্ট, যোগাযোগ, নিরাপত্তা, ডেভেলপার, গোপনীয়তা ও শর্ত পেজ; mega menu, সাইট সার্চ, ডার্ক মোড ও SEO structured data।",
   },
   {
     date: "December 2026",
+    dateBn: "ডিসেম্বর ২০২৬",
     en: "Professional platform: Next.js codebase with admin panel, Google/Microsoft sign-in, Turnstile bot protection, PostgreSQL database, and Vercel/Render deployment configuration. All 118 logo images uploaded to GitHub.",
     bn: "প্রফেশনাল প্ল্যাটফর্ম: অ্যাডমিন প্যানেল, Google/Microsoft সাইন-ইন, Turnstile বট সুরক্ষা, PostgreSQL ডেটাবেস ও Vercel/Render deployment কনফিগারেশনসহ Next.js কোডবেস। সব ১১৮টি লোগো ছবি GitHub-এ আপলোড।",
   },
   {
     date: "December 2026",
+    dateBn: "ডিসেম্বর ২০২৬",
     en: "WHYTRL official website launched in English and Bangla with the why / how identity, product family, 146-course catalogue with real logos, and direct email contact.",
     bn: "কেন / কীভাবে পরিচয়, প্রোডাক্ট পরিবার, আসল লোগোসহ ১৪৬ কোর্সের তালিকা আর সরাসরি ইমেইল যোগাযোগ নিয়ে ইংরেজি ও বাংলায় WHYTRL অফিসিয়াল ওয়েবসাইট চালু।",
   },
@@ -420,7 +442,7 @@ export function ChangelogPage() {
       <div className="card-grid">
         {CHANGELOG.map((entry, i) => (
           <article key={i} className="info-card">
-            <p className="launcher-status">{t(lang, entry.date, "ডিসেম্বর ২০২৬")}</p>
+            <p className="launcher-status">{t(lang, entry.date, entry.dateBn)}</p>
             <p>{t(lang, entry.en, entry.bn)}</p>
           </article>
         ))}
@@ -437,7 +459,7 @@ export function SitemapPage() {
     { href: "/account", en: "My account", bn: "আমার অ্যাকাউন্ট" },
     { href: "/accessibility", en: "Accessibility", bn: "অ্যাক্সেসিবিলিটি" },
     { href: "/status", en: "Status", bn: "স্ট্যাটাস" },
-    { href: "/changelog", en: "Changelog", bn: "Changelog" },
+    { href: "/changelog", en: "Changelog", bn: "পরিবর্তনের তালিকা" },
     { href: "/privacy", en: "Privacy Policy", bn: "গোপনীয়তা নীতি" },
     { href: "/terms", en: "Terms of Use", bn: "ব্যবহারের শর্ত" },
   ];

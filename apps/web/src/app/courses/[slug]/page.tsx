@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { courseBySlug, courseCategories, courseSlug, courses } from "@/data/courses";
 import { CourseDetail } from "@/components/pages/Phase4Public";
+import { resourcesForCourse } from "@/data/course-resources";
 import { env } from "@/lib/env";
 import { pageMetadata } from "@/lib/seo";
 
@@ -60,9 +61,9 @@ export default async function Page({
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
-      <CourseDetail course={course} />
+      <CourseDetail course={course} resources={resourcesForCourse(course.name)} />
     </>
   );
 }

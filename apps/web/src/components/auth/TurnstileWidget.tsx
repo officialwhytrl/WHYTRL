@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { useLang } from "@/lib/language";
+import { t } from "@/lib/i18n";
 
 /**
  * Cloudflare Turnstile widget (human vs bot check).
@@ -55,6 +57,7 @@ export function TurnstileWidget({
   onToken: (token: string | null) => void;
   resetKey?: number;
 }) {
+  const { lang } = useLang();
   const containerRef = useRef<HTMLDivElement>(null);
   const widgetIdRef = useRef<string | undefined>(undefined);
   const onTokenRef = useRef(onToken);
@@ -91,7 +94,7 @@ export function TurnstileWidget({
     return (
       <div className="turnstile-box">
         <p className="turnstile-missing">
-          Human verification is not configured yet (NEXT_PUBLIC_TURNSTILE_SITE_KEY).
+          {t(lang, "Human verification will appear here once it is switched on.", "মানুষ যাচাই চালু হলে এখানে দেখা যাবে।")}
         </p>
       </div>
     );

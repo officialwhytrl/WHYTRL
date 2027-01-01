@@ -68,8 +68,8 @@ export function ProductsIndex() {
         <p>
           {t(
             lang,
-            "These are not five unrelated bets. One lab researches each why, then engineers the how — so what we learn building security sharpens how we build intelligence, and FIDARAR AI already works inside WHYTRL Code as its assistant. Shared method, shared standards, one family — and URDHO as the partner we build alongside, not a product we claim as our own.",
-            "এগুলো পাঁচটি সম্পর্কহীন বাজি নয়। একটি ল্যাব প্রতিটি কেন গবেষণা করে, তারপর কীভাবে তৈরি করে — ফলে নিরাপত্তা বানাতে গিয়ে যা শিখি তা বুদ্ধিমত্তা বানানোকে তীক্ষ্ণ করে, আর FIDARAR AI ইতিমধ্যেই WHYTRL Code-এর ভেতরে assistant হিসেবে কাজ করছে। ভাগ করা পদ্ধতি, ভাগ করা মান, একটি পরিবার — আর URDHO সেই পার্টনার যার পাশাপাশি আমরা বানাই, নিজেদের প্রোডাক্ট বলে দাবি করি না।",
+            "These are not four unrelated bets. One lab researches each why, then engineers the how — so what we learn building security sharpens how we build intelligence, and FIDARAR AI already works inside WHYTRL Code as its assistant. Shared method, shared standards, one family — and URDHO as the partner we build alongside, not a product we claim as our own.",
+            "এগুলো চারটি সম্পর্কহীন বাজি নয়। একটি ল্যাব প্রতিটি কেন গবেষণা করে, তারপর কীভাবে তৈরি করে — ফলে নিরাপত্তা বানাতে গিয়ে যা শিখি তা বুদ্ধিমত্তা বানানোকে তীক্ষ্ণ করে, আর FIDARAR AI ইতিমধ্যেই WHYTRL Code-এর ভেতরে সহায়ক হিসেবে কাজ করছে। ভাগ করা পদ্ধতি, ভাগ করা মান, একটি পরিবার — আর URDHO সেই পার্টনার যার পাশাপাশি আমরা বানাই, নিজেদের প্রোডাক্ট বলে দাবি করি না।",
           )}
         </p>
       </section>
@@ -96,13 +96,13 @@ export function ProductsIndex() {
             </p>
           </article>
           <article className="info-card">
-            <p className="launcher-status">{t(lang, "Live · Web version v3.5.0", "Live · ওয়েব সংস্করণ v3.5.0")}</p>
-            <h3>{t(lang, "Real software, live today", "বাস্তব সফটওয়্যার, আজই live")}</h3>
+            <p className="launcher-status">{t(lang, "Live · Web version v3.6.0", "লাইভ · ওয়েব সংস্করণ v3.6.0")}</p>
+            <h3>{t(lang, "Real software, live today", "বাস্তব সফটওয়্যার, আজই লাইভ")}</h3>
             <p>
               {t(
                 lang,
-                "WHYTRL Code is a working browser editor at v3.5.0, live at whytrl-code.vercel.app — open it and start writing. The product page states its limits as plainly as its features.",
-                "WHYTRL Code v3.5.0-এ থাকা একটি কার্যকর ব্রাউজার এডিটর, live আছে whytrl-code.vercel.app-এ — খুলেই লেখা শুরু করুন। প্রোডাক্ট পেজে ফিচারের মতোই সীমাবদ্ধতাও সোজাসুজি লেখা আছে।",
+                "WHYTRL Code is a working browser editor at v3.6.0, live at whytrl-code.vercel.app — open it and start writing. The product page states its limits as plainly as its features.",
+                "WHYTRL Code v3.6.0-এ থাকা একটি কার্যকর ব্রাউজার এডিটর, লাইভ আছে whytrl-code.vercel.app-এ — খুলেই লেখা শুরু করুন। প্রোডাক্ট পেজে ফিচারের মতোই সীমাবদ্ধতাও সোজাসুজি লেখা আছে।",
               )}
             </p>
           </article>
@@ -227,7 +227,7 @@ export function ProductDetail({ product }: { product: Product }) {
             <h2>{copy.status}</h2>
             <p>{t(lang,
               "This badge is the whole claim. If it is not live, we do not publish a price, launch date or feature list we cannot yet demonstrate.",
-              "এই ব্যাজই পুরো দাবি। Live না হলে, যা এখনো দেখাতে পারি না এমন দাম, লঞ্চের তারিখ বা ফিচারের তালিকা আমরা প্রকাশ করি না।")}</p>
+              "এই ব্যাজই পুরো দাবি। লাইভ না হলে, যা এখনো দেখাতে পারি না এমন দাম, লঞ্চের তারিখ বা ফিচারের তালিকা আমরা প্রকাশ করি না।")}</p>
           </article>
           <article className="info-card">
             <p className="launcher-status">{t(lang, "In the family", "পরিবারে")}</p>
@@ -236,13 +236,13 @@ export function ProductDetail({ product }: { product: Product }) {
           </article>
           <article className="info-card">
             <p className="launcher-status">{t(lang, "Next step", "পরের ধাপ")}</p>
-            <h2>{product.externalUrl ? t(lang, "See it live", "Live দেখুন") : t(lang, "Ask us directly", "সরাসরি জিজ্ঞেস করুন")}</h2>
+            <h2>{product.externalUrl ? t(lang, "See it live", "লাইভ দেখুন") : t(lang, "Ask us directly", "সরাসরি জিজ্ঞেস করুন")}</h2>
             <p>{product.slug === "whytrl-code"
-              ? t(lang, "WHYTRL Code v3.5.0 is live in your browser at whytrl-code.vercel.app — JavaScript and Python (standard library) run in the browser, with FIDARAR AI in Ask, Plan and Agent modes. No install needed.",
-                      "WHYTRL Code v3.5.0 ব্রাউজারেই live আছে whytrl-code.vercel.app-এ — JavaScript ও Python (standard library) ব্রাউজারে চলে, FIDARAR AI আছে Ask, Plan ও Agent mode-এ। Install লাগবে না।")
+              ? t(lang, "WHYTRL Code v3.6.0 is live in your browser at whytrl-code.vercel.app — JavaScript and Python (standard library) run in the browser, with FIDARAR AI in Ask, Plan and Agent modes. No install needed.",
+                      "WHYTRL Code v3.6.0 ব্রাউজারেই লাইভ আছে whytrl-code.vercel.app-এ — JavaScript ও Python (স্ট্যান্ডার্ড লাইব্রেরি) ব্রাউজারে চলে, FIDARAR AI আছে জিজ্ঞাসা, পরিকল্পনা ও এজেন্ট মোডে। ইনস্টল লাগবে না।")
               : product.externalUrl
                 ? t(lang, "Visit the live site and judge the work directly — then talk to us about yours.",
-                        "Live সাইট দেখে কাজ সরাসরি বিচার করুন — তারপর আপনার কাজ নিয়ে কথা বলুন।")
+                        "লাইভ সাইট দেখে কাজ সরাসরি বিচার করুন — তারপর আপনার কাজ নিয়ে কথা বলুন।")
                 : t(lang, "Tell us your why and we will share where this product stands today — plainly, with no invented dates.",
                         "আপনার কেন জানান, এই প্রোডাক্ট আজ কোথায় আছে সোজাসুজি জানিয়ে দেব — বানানো তারিখ ছাড়া।")}</p>
             {product.externalUrl && (

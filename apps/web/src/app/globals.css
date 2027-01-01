@@ -14,11 +14,11 @@
   html{scroll-behavior:smooth;scroll-padding-top:88px}
   body{
     margin:0;background:var(--paper);color:var(--ink);
-    font-family:"Manrope","Hind Siliguri",system-ui,sans-serif;
+    font-family:var(--font-sans),"Manrope",var(--font-bn),"Hind Siliguri",system-ui,sans-serif;
     padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
     overflow-x:hidden;line-height:1.55;
   }
-  html[lang="bn"] body{font-family:"Hind Siliguri","Manrope",system-ui,sans-serif}
+  html[lang="bn"] body{font-family:var(--font-bn),"Hind Siliguri",var(--font-sans),"Manrope",system-ui,sans-serif}
   a{color:inherit}
   button{font:inherit;cursor:pointer}
   button,select,summary,input,textarea{min-height:2.25rem}
@@ -27,8 +27,8 @@
      target (section, main, heading) clears the sticky header once. */
   section{scroll-margin-top:0}
   ::selection{background:var(--sky);color:#fff}
-  .mono{font-family:"IBM Plex Mono","Hind Siliguri",monospace}
-  .disp{font-family:"Bricolage Grotesque","Hind Siliguri",sans-serif}
+  .mono{font-family:var(--font-mono),"IBM Plex Mono","Hind Siliguri",monospace}
+  .disp{font-family:var(--font-display),"Bricolage Grotesque","Hind Siliguri",sans-serif}
   #progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--blue),var(--sky),var(--silver));z-index:80}
 
   /* ---------- header ---------- */
@@ -36,8 +36,8 @@
   .nav{display:flex;align-items:center;gap:14px;height:68px}
   .brand{display:flex;align-items:center;gap:10px;flex:0 0 auto;text-decoration:none;min-height:44px}
   .brand img{width:64px;height:50px;flex:0 0 auto;object-fit:contain;padding:5px 7px;border-radius:12px;background:#fff;border:1px solid var(--line);display:block}
-  .brand .bname{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.32rem;letter-spacing:.06em;line-height:1;white-space:nowrap}
-  .brand .bsub{display:block;font-family:"IBM Plex Mono",monospace;font-size:.53rem;letter-spacing:.12em;color:var(--muted);margin-top:3px;text-transform:uppercase;white-space:nowrap}
+  .brand .bname{font-family:var(--font-display),"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.32rem;letter-spacing:.06em;line-height:1;white-space:nowrap}
+  .brand .bsub{display:block;font-family:var(--font-mono),"IBM Plex Mono",monospace;font-size:.53rem;letter-spacing:.12em;color:var(--muted);margin-top:3px;text-transform:uppercase;white-space:nowrap}
   nav.links{display:flex;gap:16px;flex:0 0 auto;margin-left:auto}
   nav.links a{text-decoration:none;color:var(--muted);font-weight:600;font-size:.9rem;padding:10px 2px;position:relative;white-space:nowrap}
   nav.links a::after{content:"";position:absolute;left:0;right:100%;bottom:4px;height:2px;background:var(--blue);transition:right .25s}
@@ -107,38 +107,38 @@
   .hero.ambient-paused::before,
   .hero.ambient-paused .glow,
   .hero.ambient-paused .hero-sweep{animation-play-state:paused}
-  .hero .ghost-q{position:absolute;right:-2%;top:2%;font-family:"Hind Siliguri",sans-serif;font-weight:700;
+  .hero .ghost-q{position:absolute;right:-2%;top:2%;font-family:var(--font-bn),"Hind Siliguri",sans-serif;font-weight:700;
     font-size:clamp(11rem,26vw,21rem);line-height:1;color:rgba(11,111,196,.07);pointer-events:none;user-select:none}
   .hero-in{position:relative;display:grid;grid-template-columns:1.18fr .82fr;gap:52px;align-items:center;padding-top:76px;padding-bottom:78px}
   .lab-tag{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line2);background:rgba(248,251,254,.8);
-    border-radius:999px;padding:8px 16px;font-family:"IBM Plex Mono","Hind Siliguri",monospace;font-size:.74rem;font-weight:600;color:var(--ink2)}
+    border-radius:999px;padding:8px 16px;font-family:var(--font-mono),"IBM Plex Mono","Hind Siliguri",monospace;font-size:.74rem;font-weight:600;color:var(--ink2)}
   .lab-tag i{width:8px;height:8px;border-radius:50%;background:var(--wa);box-shadow:0 0 0 4px rgba(18,140,75,.18)}
-  h1{font-family:"Bricolage Grotesque","Hind Siliguri",sans-serif;font-weight:800;
+  h1{font-family:var(--font-display),"Bricolage Grotesque","Hind Siliguri",sans-serif;font-weight:800;
     font-size:clamp(3.4rem,8.6vw,6.9rem);line-height:.98;margin:26px 0 6px;letter-spacing:-.015em}
-  h1 .bn-word{font-family:"Hind Siliguri",sans-serif;color:var(--blue)}
+  h1 .bn-word{font-family:var(--font-bn),"Hind Siliguri",sans-serif;color:var(--blue)}
   h1 .line2{display:block;color:transparent;-webkit-text-stroke:2.2px var(--ink)}
   h1 .line2 .bn-word{color:var(--sky);-webkit-text-stroke:0}
   html[lang="bn"] h1 .line2{color:var(--ink);-webkit-text-stroke:0}
   .hero p.lead{color:var(--muted);font-size:1.14rem;line-height:1.68;max-width:35rem;margin:20px 0 30px;font-weight:500}
   .hero p.lead b{color:var(--ink)}
   .cta{display:flex;gap:14px;flex-wrap:wrap}
-  .hero-contact{margin-top:24px;display:flex;gap:10px 26px;flex-wrap:wrap;font-family:"IBM Plex Mono",monospace;font-size:.88rem}
+  .hero-contact{margin-top:24px;display:flex;gap:10px 26px;flex-wrap:wrap;font-family:var(--font-mono),"IBM Plex Mono",monospace;font-size:.88rem}
   .hero-contact a{color:var(--ink2);font-weight:600;text-decoration:none;border-bottom:2px solid var(--silver);padding-bottom:2px}
   .hero-contact a:hover{border-color:var(--blue);color:var(--blue)}
   .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:44px;border:1px solid var(--line2);background:rgba(248,251,254,.75);border-radius:16px;overflow:hidden;max-width:36rem}
   .stat{padding:16px 14px;border-right:1px solid var(--line)}
   .stat:last-child{border-right:0}
-  .stat b{font-family:"Bricolage Grotesque",sans-serif;font-size:1.65rem;font-weight:800;display:block;line-height:1.05}
+  .stat b{font-family:var(--font-display),"Bricolage Grotesque",sans-serif;font-size:1.65rem;font-weight:800;display:block;line-height:1.05}
   .stat b em{font-style:normal;color:var(--blue)}
   .stat small{color:var(--muted);font-size:.74rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
   .fig{position:relative;background:var(--card);border:1.5px solid var(--ink);border-radius:20px;padding:26px 26px 18px;box-shadow:var(--shadow);margin:0}
-  .fig::before,.fig::after{content:"+";position:absolute;font-family:"IBM Plex Mono",monospace;color:var(--blue);font-size:1.1rem;line-height:1}
+  .fig::before,.fig::after{content:"+";position:absolute;font-family:var(--font-mono),"IBM Plex Mono",monospace;color:var(--blue);font-size:1.1rem;line-height:1}
   .fig::before{top:8px;left:12px}.fig::after{bottom:8px;right:12px}
-  .fig .fig-head{display:flex;justify-content:space-between;gap:12px;font-family:"IBM Plex Mono","Hind Siliguri",monospace;
+  .fig .fig-head{display:flex;justify-content:space-between;gap:12px;font-family:var(--font-mono),"IBM Plex Mono","Hind Siliguri",monospace;
     font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border-bottom:1px dashed var(--line2);padding-bottom:12px}
   .fig img{width:100%;height:auto;display:block;mix-blend-mode:multiply;padding:12px 10px 4px}
   .fig figcaption{border-top:1px dashed var(--line2);padding-top:13px;display:grid;gap:7px}
-  .fig .cap-name{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;letter-spacing:.3em;font-size:1.12rem;text-align:center}
+  .fig .cap-name{font-family:var(--font-display),"Bricolage Grotesque",sans-serif;font-weight:800;letter-spacing:.3em;font-size:1.12rem;text-align:center}
   .fig .legend{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;font-size:.85rem;color:var(--muted);font-weight:600}
   .fig .legend span{display:inline-flex;align-items:center;gap:7px}
   .dot-blue,.dot-silver{width:13px;height:13px;border-radius:4px;display:inline-block}
@@ -148,18 +148,18 @@
   /* ---------- marquee ---------- */
   .marquee{background:var(--dark);color:var(--on-dark);overflow:hidden;padding:15px 0;border-block:1.5px solid var(--ink)}
   .marquee-track{display:flex;gap:0;width:max-content;animation:slide 30s linear infinite}
-  .marquee-track span{font-family:"Bricolage Grotesque","Hind Siliguri",sans-serif;font-weight:700;font-size:1.05rem;letter-spacing:.08em;padding:0 22px;white-space:nowrap}
+  .marquee-track span{font-family:var(--font-display),"Bricolage Grotesque","Hind Siliguri",sans-serif;font-weight:700;font-size:1.05rem;letter-spacing:.08em;padding:0 22px;white-space:nowrap}
   .marquee-track span i{font-style:normal;color:var(--sky);padding-right:44px}
   @keyframes slide{to{transform:translateX(-50%)}}
 
   /* ---------- generic sections ---------- */
   .sec{padding:100px 0}
   .sec.tint{background:linear-gradient(180deg,var(--paper),#e6eef7 55%,var(--paper))}
-  .entry{display:flex;align-items:center;gap:14px;font-family:"IBM Plex Mono","Hind Siliguri",monospace;
+  .entry{display:flex;align-items:center;gap:14px;font-family:var(--font-mono),"IBM Plex Mono","Hind Siliguri",monospace;
     font-size:.78rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--blue)}
   .entry::before{content:"";width:36px;height:2px;background:var(--blue)}
   .entry .no{border:1px solid var(--line2);border-radius:6px;padding:2px 8px;color:var(--ink2);background:var(--card);letter-spacing:.08em}
-  h2.title{font-family:"Bricolage Grotesque","Hind Siliguri",sans-serif;font-weight:800;
+  h2.title{font-family:var(--font-display),"Bricolage Grotesque","Hind Siliguri",sans-serif;font-weight:800;
     font-size:clamp(2.15rem,4.9vw,3.6rem);line-height:1.08;margin:20px 0 16px;letter-spacing:-.01em;max-width:20ch}
   h2.title .hl{color:var(--blue)}
   .sub{color:var(--muted);font-size:1.08rem;line-height:1.72;max-width:44rem;font-weight:500;margin:0}
@@ -173,7 +173,7 @@
   .fact-table{margin-top:30px;border:1px solid var(--line2);border-radius:16px;overflow:hidden;background:var(--card)}
   .fact-row{display:grid;grid-template-columns:170px 1fr;gap:16px;padding:16px 20px;border-bottom:1px solid var(--line)}
   .fact-row:last-child{border-bottom:0}
-  .fact-row small{font-family:"IBM Plex Mono","Hind Siliguri",monospace;font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);padding-top:3px}
+  .fact-row small{font-family:var(--font-mono),"IBM Plex Mono","Hind Siliguri",monospace;font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);padding-top:3px}
   .fact-row b{font-size:1rem}
   .fact-row a{color:var(--blue);text-decoration:none}
   .fact-row a:hover{text-decoration:underline}
@@ -181,30 +181,30 @@
   .principle{background:var(--card);color:var(--ink);border:1.5px solid var(--ink);border-radius:18px;padding:26px 28px;box-shadow:6px 6px 0 rgba(11,111,196,.12)}
   .principle .p-no{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:13px;margin-bottom:16px;
     background:#eaf4ff;border:1px solid rgba(11,111,196,.35);color:var(--blue);
-    font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:.98rem;letter-spacing:.08em;line-height:1}
-  .principle h3{margin:0 0 10px;font-size:1.22rem;line-height:1.35;font-family:"Bricolage Grotesque","Hind Siliguri",sans-serif}
+    font-family:var(--font-mono),"IBM Plex Mono",monospace;font-weight:600;font-size:.98rem;letter-spacing:.08em;line-height:1}
+  .principle h3{margin:0 0 10px;font-size:1.22rem;line-height:1.35;font-family:var(--font-display),"Bricolage Grotesque","Hind Siliguri",sans-serif}
   .principle p{color:var(--muted);line-height:1.68;margin:0;font-weight:500;max-width:34rem}
 
   /* ---------- lab method ---------- */
   .method{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border:1.5px solid var(--ink);border-radius:20px;overflow:hidden;background:var(--card);box-shadow:var(--shadow)}
   .m-step{padding:28px 22px 30px;border-right:1px solid var(--line);position:relative}
   .m-step:last-child{border-right:0}
-  .m-step .m-no{font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--blue);font-size:.85rem}
-  .m-step .m-q{font-family:"Hind Siliguri",sans-serif;font-weight:700;font-size:1.5rem;color:var(--ink);margin:12px 0 2px;line-height:1.25}
-  .m-step h3{margin:0 0 10px;font-size:1.08rem;font-family:"Bricolage Grotesque","Hind Siliguri",sans-serif}
+  .m-step .m-no{font-family:var(--font-mono),"IBM Plex Mono",monospace;font-weight:600;color:var(--blue);font-size:.85rem}
+  .m-step .m-q{font-family:var(--font-bn),"Hind Siliguri",sans-serif;font-weight:700;font-size:1.5rem;color:var(--ink);margin:12px 0 2px;line-height:1.25}
+  .m-step h3{margin:0 0 10px;font-size:1.08rem;font-family:var(--font-display),"Bricolage Grotesque","Hind Siliguri",sans-serif}
   .m-step p{color:var(--muted);font-size:.93rem;line-height:1.62;margin:0;font-weight:500}
   .m-step::after{content:"→";position:absolute;top:22px;right:16px;width:28px;height:28px;border-radius:50%;
     background:var(--ink);color:#fff;display:grid;place-items:center;font-size:.85rem;z-index:2}
   .m-step:last-child::after{display:none}
   .bench{margin-top:26px;border:1px solid var(--line2);border-radius:20px;background:var(--card);overflow:hidden}
   .bench-head{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:18px 24px;border-bottom:1px solid var(--line);flex-wrap:wrap}
-  .bench-head h3{margin:0;font-family:"Bricolage Grotesque","Hind Siliguri",sans-serif;font-size:1.2rem}
-  .bench-head span{font-family:"IBM Plex Mono","Hind Siliguri",monospace;font-size:.76rem;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
+  .bench-head h3{margin:0;font-family:var(--font-display),"Bricolage Grotesque","Hind Siliguri",sans-serif;font-size:1.2rem}
+  .bench-head span{font-family:var(--font-mono),"IBM Plex Mono","Hind Siliguri",monospace;font-size:.76rem;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
   .bench-row{display:grid;grid-template-columns:1.1fr 1fr auto;gap:16px;align-items:center;padding:16px 24px;border-bottom:1px solid var(--line)}
   .bench-row:last-child{border-bottom:0}
   .bench-row b{font-size:1rem}
   .bench-row .who{color:var(--muted);font-weight:600;font-size:.94rem}
-  .tag{font-family:"IBM Plex Mono","Hind Siliguri",monospace;font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+  .tag{font-family:var(--font-mono),"IBM Plex Mono","Hind Siliguri",monospace;font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
     border:1px solid rgba(18,140,75,.5);color:var(--wa);border-radius:999px;padding:5px 12px;white-space:nowrap}
   .tag.blue{border-color:rgba(11,111,196,.5);color:var(--blue)}
 
@@ -218,10 +218,10 @@
     transition:border-color .18s,transform .18s,box-shadow .18s}
   .member-btn:hover{border-color:var(--ink);transform:translate(-2px,-2px);box-shadow:4px 4px 0 rgba(10,33,66,.8)}
   .member-btn.on{border-color:var(--ink);background:var(--ink);color:#fff;box-shadow:5px 5px 0 rgba(11,111,196,.45)}
-  .member-btn .idx{font-family:"IBM Plex Mono",monospace;font-size:.8rem;color:var(--blue);font-weight:600}
+  .member-btn .idx{font-family:var(--font-mono),"IBM Plex Mono",monospace;font-size:.8rem;color:var(--blue);font-weight:600}
   .member-btn.on .idx{color:var(--sky)}
   .avatar{flex:0 0 52px;width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-weight:800;
-    font-family:"Bricolage Grotesque",sans-serif;background:linear-gradient(140deg,var(--sky),var(--blue));color:#fff}
+    font-family:var(--font-display),"Bricolage Grotesque",sans-serif;background:linear-gradient(140deg,var(--sky),var(--blue));color:#fff}
   .member-btn b{display:block;font-size:1rem;line-height:1.3}
   .member-btn small{color:var(--muted);font-size:.86rem;font-weight:600}
   .member-btn.on small{color:var(--on-dark-mut)}
@@ -234,14 +234,14 @@
   .detail::before{content:"";position:absolute;inset:0;
     background-image:linear-gradient(rgba(140,195,245,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(140,195,245,.09) 1px,transparent 1px);background-size:40px 40px}
   .detail>*{position:relative}
-  .detail .big-init{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:5.6rem;line-height:1;
+  .detail .big-init{font-family:var(--font-display),"Bricolage Grotesque",sans-serif;font-weight:800;font-size:5.6rem;line-height:1;
     background:linear-gradient(160deg,#fff,#8fd2ff 60%,var(--sky));-webkit-background-clip:text;background-clip:text;color:transparent}
   .role-pill{display:inline-block;align-self:flex-start;background:var(--sky);color:#04233f;font-weight:800;
     font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;border-radius:999px;padding:8px 16px;margin-top:22px}
-  .detail h3{font-family:"Bricolage Grotesque","Hind Siliguri",sans-serif;font-size:clamp(1.9rem,3.4vw,2.6rem);line-height:1.14;margin:18px 0 14px}
+  .detail h3{font-family:var(--font-display),"Bricolage Grotesque","Hind Siliguri",sans-serif;font-size:clamp(1.9rem,3.4vw,2.6rem);line-height:1.14;margin:18px 0 14px}
   .detail p{color:var(--on-dark-mut);line-height:1.72;margin:0 0 12px;font-weight:500;max-width:34rem}
   .detail .focus{margin-top:auto;padding-top:22px;border-top:1px dashed rgba(160,205,250,.35);display:grid;gap:6px}
-  .detail .focus small{font-family:"IBM Plex Mono","Hind Siliguri",monospace;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--sky)}
+  .detail .focus small{font-family:var(--font-mono),"IBM Plex Mono","Hind Siliguri",monospace;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--sky)}
   .detail .focus b{font-size:1.02rem}
   .detail .where{color:#cfe5f8;font-weight:700}
 
@@ -261,31 +261,31 @@
     background-image:linear-gradient(rgba(140,195,245,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(140,195,245,.13) 1px,transparent 1px);background-size:36px 36px}
   .thumb.light{background:radial-gradient(420px 260px at 50% 0%,rgba(46,163,242,.25),transparent 70%),#e8f1fa}
   .thumb.light::before{background-image:linear-gradient(rgba(11,90,170,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(11,90,170,.12) 1px,transparent 1px)}
-  .thumb .glyph{position:relative;font-family:"Bricolage Grotesque",sans-serif;font-size:clamp(2.8rem,5vw,4rem);font-weight:800;color:#fff;letter-spacing:-.01em}
+  .thumb .glyph{position:relative;font-family:var(--font-display),"Bricolage Grotesque",sans-serif;font-size:clamp(2.8rem,5vw,4rem);font-weight:800;color:#fff;letter-spacing:-.01em}
   .thumb .glyph i{font-style:normal;color:var(--sky)}
   .thumb img{position:relative;width:min(280px,78%);height:auto;mix-blend-mode:multiply}
   .thumb.urdho-panel{background:#0f1a2c}
   .thumb.urdho-panel::before{background-image:none}
   .thumb img.urdho-logo{width:min(224px,72%);height:auto;aspect-ratio:470/478;object-fit:contain;mix-blend-mode:normal;display:block}
-  .thumb .fig-no{position:absolute;top:16px;left:18px;font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.14em;color:#9cccf5;text-transform:uppercase}
+  .thumb .fig-no{position:absolute;top:16px;left:18px;font-family:var(--font-mono),"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.14em;color:#9cccf5;text-transform:uppercase}
   .thumb.light .fig-no{color:var(--blue)}
   .proj .body{padding:34px 36px;display:flex;flex-direction:column}
   .proj .meta{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
   .status{border:1px solid rgba(18,140,75,.55);color:var(--wa);border-radius:999px;padding:5px 14px;font-size:.78rem;font-weight:800}
   .status.live{border-color:rgba(11,111,196,.55);color:var(--blue)}
   .cat{border:1px solid var(--line2);color:var(--muted);border-radius:999px;padding:5px 14px;font-size:.78rem;font-weight:700}
-  .proj h3{margin:0 0 12px;font-family:"Bricolage Grotesque","Hind Siliguri",sans-serif;font-size:1.65rem;line-height:1.2}
+  .proj h3{margin:0 0 12px;font-family:var(--font-display),"Bricolage Grotesque","Hind Siliguri",sans-serif;font-size:1.65rem;line-height:1.2}
   .proj p{color:var(--muted);line-height:1.7;margin:0 0 22px;font-weight:500;flex:1}
   .tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
-  .tags span{font-family:"IBM Plex Mono",monospace;border:1px solid var(--line2);background:#eef4fb;color:var(--ink2);
+  .tags span{font-family:var(--font-mono),"IBM Plex Mono",monospace;border:1px solid var(--line2);background:#eef4fb;color:var(--ink2);
     border-radius:8px;padding:5px 11px;font-size:.76rem;font-weight:600}
   .proj .btn{align-self:flex-start}
 
   /* ---------- WHYTRL product family ---------- */
   .eco-bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border:1.5px solid var(--ink);border-radius:16px;
     background:var(--ink);color:#fff;padding:16px 20px;margin:-14px 0 28px;box-shadow:6px 6px 0 rgba(11,111,196,.22)}
-  .eco-bar .eco-label{font-family:"IBM Plex Mono","Hind Siliguri",monospace;font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--sky)}
-  .eco-bar .eco-names{font-family:"Bricolage Grotesque","Hind Siliguri",sans-serif;font-weight:700;letter-spacing:.02em}
+  .eco-bar .eco-label{font-family:var(--font-mono),"IBM Plex Mono","Hind Siliguri",monospace;font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--sky)}
+  .eco-bar .eco-names{font-family:var(--font-display),"Bricolage Grotesque","Hind Siliguri",sans-serif;font-weight:700;letter-spacing:.02em}
   .eco-bar .eco-names i{font-style:normal;color:var(--sky);padding:0 8px}
   .status.product{border-color:rgba(11,111,196,.6);color:var(--blue);background:#eaf4ff}
   .thumb.product-cyber{background:#fff}
@@ -300,10 +300,10 @@
   .thumb.product-code{background:radial-gradient(430px 280px at 50% -8%,rgba(46,163,242,.38),transparent 68%),linear-gradient(165deg,#0a2a52,#04182e 80%)}
   .product-visual{position:relative;display:grid;justify-items:center;gap:16px;text-align:center;color:#fff;width:min(380px,94%)}
   .product-visual svg{width:min(215px,72%);height:auto;display:block}
-  .product-kicker{font-family:"IBM Plex Mono","Hind Siliguri",monospace;font-size:.68rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:#9cccf5}
+  .product-kicker{font-family:var(--font-mono),"IBM Plex Mono","Hind Siliguri",monospace;font-size:.68rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:#9cccf5}
   .product-biz .product-kicker{color:#8fe6c8}
   .product-ai .product-kicker{color:#c4b5fd}
-  .product-name{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:clamp(1.65rem,3.4vw,2.35rem);line-height:1.05;letter-spacing:.045em}
+  .product-name{font-family:var(--font-display),"Bricolage Grotesque",sans-serif;font-weight:800;font-size:clamp(1.65rem,3.4vw,2.35rem);line-height:1.05;letter-spacing:.045em}
   .product-name span{color:var(--sky)}
   .product-biz .product-name span{color:#34d399}
   .product-ai .product-name span{color:#a78bfa}
@@ -315,8 +315,8 @@
   .svc-head{display:grid;grid-template-columns:64px 1fr auto;gap:18px;align-items:center;width:100%;text-align:left;
     background:transparent;border:0;padding:22px 26px;color:var(--ink);min-height:72px}
   .svc-head:hover{background:#eef4fb}
-  .svc-head .s-no{font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--blue)}
-  .svc-head h3{margin:0;font-family:"Bricolage Grotesque","Hind Siliguri",sans-serif;font-size:1.22rem;line-height:1.3}
+  .svc-head .s-no{font-family:var(--font-mono),"IBM Plex Mono",monospace;font-weight:600;color:var(--blue)}
+  .svc-head h3{margin:0;font-family:var(--font-display),"Bricolage Grotesque","Hind Siliguri",sans-serif;font-size:1.22rem;line-height:1.3}
   .svc-head .s-x{color:var(--muted);font-weight:500;font-size:.95rem;margin-top:3px;line-height:1.5}
   .svc-head .plus{width:38px;height:38px;border:1.5px solid var(--ink);border-radius:50%;display:grid;place-items:center;font-size:1.2rem;font-weight:700;transition:transform .25s,background .25s;flex:0 0 auto}
   .svc.open .plus{transform:rotate(45deg);background:var(--ink);color:#fff}
@@ -346,14 +346,14 @@
     border-radius:999px;padding:10px 18px;min-height:44px;font-size:.9rem}
   .course-chips button:hover{border-color:var(--sky)}
   .course-chips button.on{background:var(--sky);border-color:var(--sky);color:#04233f}
-  .course-count{font-family:"IBM Plex Mono","Hind Siliguri",monospace;font-size:.8rem;color:#8fb8dd;letter-spacing:.06em;margin:0 0 22px}
+  .course-count{font-family:var(--font-mono),"IBM Plex Mono","Hind Siliguri",monospace;font-size:.8rem;color:#8fb8dd;letter-spacing:.06em;margin:0 0 22px}
   .course-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
   .course-card{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:13px;text-align:center;
     background:rgba(13,42,78,.55);border:1px solid rgba(160,205,250,.18);border-radius:20px;padding:24px 10px 20px;
     color:#fff;min-height:132px;width:100%;transition:border-color .16s,transform .16s,background .16s}
   .course-card:hover{border-color:rgba(143,210,255,.65);background:rgba(16,52,96,.7);transform:translateY(-3px)}
   .course-tile{flex:0 0 auto;width:60px;height:60px;border-radius:17px;display:grid;place-items:center;
-    font-family:"IBM Plex Mono",monospace;font-weight:600;line-height:1;padding:6px}
+    font-family:var(--font-mono),"IBM Plex Mono",monospace;font-weight:600;line-height:1;padding:6px}
   .course-tile.light{background:#eef3f9}
   .course-tile img{max-width:48px;max-height:48px;width:auto;height:auto;object-fit:contain;display:block}
   .course-tile svg{width:31px;height:31px}
@@ -380,12 +380,12 @@
   .road{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin-top:8px}
   .r-step{border:1px solid rgba(160,205,250,.3);border-radius:18px;padding:26px 22px;background:rgba(10,36,70,.55);position:relative}
   .r-step.now{border-color:var(--sky);background:rgba(13,58,110,.65)}
-  .r-step .r-no{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:2.4rem;line-height:1;color:rgba(143,210,255,.35)}
+  .r-step .r-no{font-family:var(--font-display),"Bricolage Grotesque",sans-serif;font-weight:800;font-size:2.4rem;line-height:1;color:rgba(143,210,255,.35)}
   .r-step.now .r-no{color:var(--sky)}
-  .r-step .when{display:inline-block;margin:16px 0 10px;font-family:"IBM Plex Mono","Hind Siliguri",monospace;font-size:.7rem;font-weight:600;
+  .r-step .when{display:inline-block;margin:16px 0 10px;font-family:var(--font-mono),"IBM Plex Mono","Hind Siliguri",monospace;font-size:.7rem;font-weight:600;
     letter-spacing:.14em;text-transform:uppercase;color:#9cccf5;border:1px solid rgba(160,205,250,.4);border-radius:999px;padding:5px 12px}
   .r-step.now .when{background:var(--sky);color:#04233f;border-color:var(--sky)}
-  .r-step h3{margin:0 0 10px;font-family:"Bricolage Grotesque","Hind Siliguri",sans-serif;font-size:1.18rem;line-height:1.3}
+  .r-step h3{margin:0 0 10px;font-family:var(--font-display),"Bricolage Grotesque","Hind Siliguri",sans-serif;font-size:1.18rem;line-height:1.3}
   .r-step p{color:var(--on-dark-mut);line-height:1.66;margin:0;font-size:.94rem;font-weight:500}
 
   /* ---------- faq ---------- */
@@ -393,7 +393,7 @@
   .faq{border:1.5px solid var(--line2);border-radius:16px;background:var(--card);overflow:hidden}
   .faq.open{border-color:var(--ink);box-shadow:5px 5px 0 rgba(11,111,196,.16)}
   .faq-head{display:flex;justify-content:space-between;align-items:center;gap:18px;width:100%;text-align:left;background:transparent;border:0;
-    padding:20px 24px;color:var(--ink);font-weight:800;font-size:1.05rem;min-height:64px;font-family:"Bricolage Grotesque","Hind Siliguri",sans-serif}
+    padding:20px 24px;color:var(--ink);font-weight:800;font-size:1.05rem;min-height:64px;font-family:var(--font-display),"Bricolage Grotesque","Hind Siliguri",sans-serif}
   .faq-head .plus{width:34px;height:34px;flex:0 0 auto;border:1.5px solid var(--ink);border-radius:50%;display:grid;place-items:center;font-size:1.1rem;transition:transform .25s,background .25s}
   .faq.open .plus{transform:rotate(45deg);background:var(--ink);color:#fff}
   .faq-body{display:none;padding:0 24px 24px;color:var(--muted);line-height:1.72;font-weight:500;max-width:46rem}
@@ -416,14 +416,14 @@
   .urdho-plate{background:#0f1a2c;border-radius:15px;padding:10px;display:grid;place-items:center}
   .urdho-plate img{width:112px;max-width:100%;height:auto;aspect-ratio:470/478;object-fit:contain;display:block}
   .c-row.partner-row small{margin-bottom:7px}
-  .c-row.partner-row .partner-name{display:block;font-family:"Bricolage Grotesque","Hind Siliguri",sans-serif;font-size:1.55rem;line-height:1.1;letter-spacing:.01em;margin:0 0 7px;word-break:normal}
+  .c-row.partner-row .partner-name{display:block;font-family:var(--font-display),"Bricolage Grotesque","Hind Siliguri",sans-serif;font-size:1.55rem;line-height:1.1;letter-spacing:.01em;margin:0 0 7px;word-break:normal}
   .c-row.partner-row .sub2{font-size:1rem;line-height:1.55;margin-top:0;max-width:34ch}
-  .c-row small{display:block;font-family:"IBM Plex Mono","Hind Siliguri",monospace;font-size:.7rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-bottom:3px}
+  .c-row small{display:block;font-family:var(--font-mono),"IBM Plex Mono","Hind Siliguri",monospace;font-size:.7rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-bottom:3px}
   .c-row b{font-size:1.08rem;word-break:break-all}
   .c-row .sub2{display:block;color:var(--muted);font-size:.88rem;font-weight:600;margin-top:2px}
   .c-row .arr{margin-left:auto;color:var(--blue);font-size:1.25rem;flex:0 0 auto}
   form.brief{background:var(--card);border:1.5px solid var(--ink);border-radius:22px;padding:32px;box-shadow:var(--shadow)}
-  form.brief h3{margin:0 0 8px;font-family:"Bricolage Grotesque","Hind Siliguri",sans-serif;font-size:1.45rem}
+  form.brief h3{margin:0 0 8px;font-family:var(--font-display),"Bricolage Grotesque","Hind Siliguri",sans-serif;font-size:1.45rem}
   form.brief>p{color:var(--muted);line-height:1.65;margin:0 0 24px;font-weight:500;font-size:.97rem}
   label{display:block;font-weight:800;font-size:.88rem;margin:0 0 8px}
   input,select,textarea{width:100%;background:#fff;border:1.5px solid var(--line2);border-radius:13px;
@@ -433,21 +433,21 @@
   .brief-actions{display:grid;gap:12px}
   .brief-actions .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   .copy-status{color:var(--wa);font-weight:800;min-height:1.4em;margin-top:14px}
-  .brief-note{font-family:"IBM Plex Mono","Hind Siliguri",monospace;font-size:.74rem;color:var(--faint);margin-top:10px;line-height:1.6}
+  .brief-note{font-family:var(--font-mono),"IBM Plex Mono","Hind Siliguri",monospace;font-size:.74rem;color:var(--faint);margin-top:10px;line-height:1.6}
 
   /* ---------- footer ---------- */
   footer{background:var(--dark);color:var(--on-dark);padding:64px 0 44px;border-top:1.5px solid var(--ink)}
   .foot-top{display:grid;grid-template-columns:1.2fr .8fr .8fr;gap:44px;padding-bottom:44px;border-bottom:1px solid rgba(160,205,250,.22)}
   .foot-brand{display:flex;gap:16px;align-items:flex-start}
   .foot-brand img{width:88px;height:68px;flex:0 0 auto;object-fit:contain;padding:6px 9px;background:#fff;border-radius:14px}
-  .foot-brand .fname{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;letter-spacing:.14em;font-size:1.5rem;line-height:1.1}
+  .foot-brand .fname{font-family:var(--font-display),"Bricolage Grotesque",sans-serif;font-weight:800;letter-spacing:.14em;font-size:1.5rem;line-height:1.1}
   .foot-brand small{color:var(--on-dark-mut);display:block;margin-top:6px;line-height:1.6;font-weight:500}
-  footer h4{margin:0 0 16px;font-family:"IBM Plex Mono","Hind Siliguri",monospace;font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:var(--sky)}
+  footer h4{margin:0 0 16px;font-family:var(--font-mono),"IBM Plex Mono","Hind Siliguri",monospace;font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:var(--sky)}
   .foot-links{display:grid;gap:4px}
   .foot-links a{color:var(--on-dark-mut);text-decoration:none;font-weight:600;padding:7px 0;word-break:break-all}
   .foot-links a:hover{color:#fff}
   .foot-bottom{display:flex;gap:18px;flex-wrap:wrap;align-items:center;padding-top:28px;color:var(--on-dark-mut);font-size:.9rem;font-weight:600}
-  .foot-bottom .motto{font-family:"Hind Siliguri",sans-serif;color:#cfe5f8}
+  .foot-bottom .motto{font-family:var(--font-bn),"Hind Siliguri",sans-serif;color:#cfe5f8}
   .foot-bottom a{margin-left:auto;color:var(--sky);text-decoration:none;font-weight:800;padding:10px 2px}
 
   /* ---------- floating email ---------- */

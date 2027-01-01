@@ -26,11 +26,11 @@ export const faqs: Faq[] = [
   {
     "en": {
       "q": "How do we start?",
-      "a": "Send the brief from this page — it opens your email with everything pre-written. We reply, ask our why questions, show you a quick prototype, and only then build the full thing. You see progress at every step."
+      "a": "Send the brief through the contact page — it reaches us directly, and you can also email it instead. We reply, ask our why questions, agree the scope in writing, and only then build. You see progress at every step."
     },
     "bn": {
       "q": "কীভাবে শুরু করব?",
-      "a": "এই পেজ থেকে ব্রিফ পাঠান — সব তৈরি লেখাসহ ইমেইল খুলবে। আমরা উত্তর দেব, আমাদের কেন প্রশ্নগুলো করব, দ্রুত একটি প্রোটোটাইপ দেখাব, তারপরই পুরোটা বানাব। প্রতিটি ধাপে অগ্রগতি দেখতে পাবেন।"
+      "a": "যোগাযোগ পেজ দিয়ে ব্রিফ পাঠান — এটি সরাসরি আমাদের কাছে পৌঁছায়, চাইলে ইমেইলেও পাঠাতে পারেন। আমরা উত্তর দেব, আমাদের কেন প্রশ্নগুলো করব, লিখিতভাবে পরিধি ঠিক করব, তারপরই বানাব। প্রতিটি ধাপে অগ্রগতি দেখতে পাবেন।"
     }
   },
   {
@@ -60,7 +60,7 @@ export const faqs: Faq[] = [
     },
     "bn": {
       "q": "WHYTRL কী কী প্রোডাক্ট বানাচ্ছে?",
-      "a": "চারটি প্রোডাক্ট মিলে WHYTRL-এর প্রোডাক্ট ইকোসিস্টেম: Cyberlocked, একটি অ্যাডভান্সড সিকিউরিটি সিস্টেম প্ল্যাটফর্ম; FIDARAR AI, আমাদের কৃত্রিম বুদ্ধিমত্তা প্রজেক্ট; FIDARAR Business, একটি চ্যাট-ফার্স্ট বিজনেস কমিউনিকেশন প্ল্যাটফর্ম; এবং WHYTRL Code, ওয়েবের জন্য আমাদের কোড এডিটর, যার ভিতরে FIDARAR AI আছে। যেকোনোটি সম্পর্কে সর্বশেষ জানতে আমাদের ইমেইল করুন।"
+      "a": "চারটি প্রোডাক্ট মিলে WHYTRL-এর প্রোডাক্ট ইকোসিস্টেম: Cyberlocked, একটি অ্যাডভান্সড সিকিউরিটি সিস্টেম প্ল্যাটফর্ম; FIDARAR AI, আমাদের কৃত্রিম বুদ্ধিমত্তা প্রজেক্ট; FIDARAR Business, একটি চ্যাট-ফার্স্ট বিজনেস কমিউনিকেশন প্ল্যাটফর্ম; এবং WHYTRL Code, ওয়েবের জন্য আমাদের কোড এডিটর, যার ভিতরে FIDARAR AI আছে। যেকোনোটি সম্পর্কে সর্বশেষ জানতে যোগাযোগ পেজ দিয়ে আমাদের কাছে পৌঁছান।"
     }
   }
 ];

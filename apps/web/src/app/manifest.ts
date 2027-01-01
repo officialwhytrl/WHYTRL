@@ -16,7 +16,14 @@ export default function manifest(): MetadataRoute.Manifest {
     scope: "/",
     display: "standalone",
     background_color: "#0b1220",
-    theme_color: "#0b1220",
+    theme_color: "#07182f",
+    categories: ["productivity", "education", "developer tools"],
+    shortcuts: [
+      { name: "Products", short_name: "Products", url: "/products", icons: [{ src: "/assets/brand/whytrl-icon-192.png", sizes: "192x192" }] },
+      { name: "Courses", short_name: "Courses", url: "/courses", icons: [{ src: "/assets/brand/whytrl-icon-192.png", sizes: "192x192" }] },
+      { name: "WHYTRL Code", short_name: "Code", url: "/products/whytrl-code", icons: [{ src: "/assets/brand/whytrl-icon-192.png", sizes: "192x192" }] },
+      { name: "Contact", short_name: "Contact", url: "/contact", icons: [{ src: "/assets/brand/whytrl-icon-192.png", sizes: "192x192" }] },
+    ],
     lang: "en",
     icons: [
       {

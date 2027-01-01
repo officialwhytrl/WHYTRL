@@ -191,7 +191,7 @@ export function courseOutlineLines(
   lines.push(
     { text: "Talk to WHYTRL", size: 15, bold: true, gapBefore: 22 },
     {
-      text: "Email: officialwhytrl@gmail.com  |  ইমেইল: officialwhytrl@gmail.com  |  Web: whytrl.vercel.app",
+      text: "Contact: whytrl.vercel.app/contact  |  Web: whytrl.vercel.app",
       size: 11,
       gapBefore: 8,
     },

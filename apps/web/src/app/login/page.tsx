@@ -2,11 +2,12 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { auth, configuredProviders } from "@/lib/auth";
-import { env, features } from "@/lib/env";
+import { env } from "@/lib/env";
 import { LoginPanel } from "@/components/auth/LoginPanel";
+import { BackHomeLink, LoginError, LoginHeading, LoginNotConfigured } from "@/components/auth/AuthCopy";
 
 export const metadata: Metadata = {
-  title: "Log in — WHYTRL",
+  title: "Log in",
   robots: { index: false, follow: false },
 };
 
@@ -33,7 +34,7 @@ export default async function LoginPage({
   const providers = configuredProviders.map((p) => ({ id: p.id, name: p.name }));
 
   return (
-    <main className="auth-shell">
+    <main id="main-content" className="auth-shell">
       <div className="auth-card">
         <Link className="brand" href="/" aria-label="WHYTRL home">
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -50,28 +51,12 @@ export default async function LoginPage({
           </span>
         </Link>
 
-        <h1>Welcome back</h1>
-        <p>
-          Sign in with your Google or Microsoft account. WHYTRL never sees or
-          stores your password.
-        </p>
+        <LoginHeading />
 
-        {params.error ? (
-          <div className="auth-error" role="alert">
-            Sign-in could not be completed. Please try again, or contact{" "}
-            <a href="mailto:officialwhytrl@gmail.com">
-              us by email
-            </a>
-            .
-          </div>
-        ) : null}
+        {params.error ? <LoginError /> : null}
 
         {providers.length === 0 ? (
-          <div className="auth-setup">
-            Login is not configured yet. The site owner needs to set the
-            Google/Microsoft OAuth environment variables — see
-            docs/DEPLOYMENT.md.
-          </div>
+          <LoginNotConfigured />
         ) : (
           <LoginPanel
             providers={providers}
@@ -80,16 +65,8 @@ export default async function LoginPage({
           />
         )}
 
-        {!features.turnstile ? (
-          <p className="auth-note">
-            Note for the site owner: Cloudflare Turnstile keys are not set, so
-            human verification is inactive outside production.
-          </p>
-        ) : null}
 
-        <p className="auth-note">
-          <Link href="/">← Back to whytrl home</Link>
-        </p>
+        <BackHomeLink />
       </div>
     </main>
   );

@@ -1,24 +1,17 @@
-import Link from "next/link";
 import type { Metadata } from "next";
+import { BackHomeLink, UnauthorizedCopy } from "@/components/auth/AuthCopy";
 
 export const metadata: Metadata = {
-  title: "Access denied — WHYTRL",
+  title: "Access denied",
   robots: { index: false, follow: false },
 };
 
 export default function UnauthorizedPage() {
   return (
-    <main className="auth-shell">
+    <main id="main-content" className="auth-shell">
       <div className="auth-card">
-        <h1>Access denied</h1>
-        <p>
-          Your account does not have permission to open the WHYTRL admin panel.
-          If you believe this is a mistake, contact{" "}
-          <a href="mailto:officialwhytrl@gmail.com">us by email</a>.
-        </p>
-        <p className="auth-note">
-          <Link href="/">← Back to WHYTRL home</Link>
-        </p>
+        <UnauthorizedCopy />
+        <BackHomeLink />
       </div>
     </main>
   );

@@ -6,9 +6,10 @@ import { redirect } from "next/navigation";
 import { signOut } from "@/lib/auth";
 import { adminStepUpSatisfied, requireRolePage } from "@/lib/authz";
 import { NotificationBell } from "@/components/admin/Phase4Admin";
+import "../phase3-admin.css";
 
 export const metadata: Metadata = {
-  title: "Admin — WHYTRL",
+  title: "Admin",
   robots: { index: false, follow: false },
 };
 
@@ -98,7 +99,7 @@ export default async function AdminLayout({
         </div>
       </aside>
 
-      <main className="admin-main">
+      <main id="main-content" className="admin-main">
         <div className="p4-admin-topbar">
           <NotificationBell />
         </div>

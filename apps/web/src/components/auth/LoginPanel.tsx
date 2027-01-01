@@ -3,6 +3,8 @@
 import { useState } from "react";
 import { signIn } from "next-auth/react";
 import { TurnstileWidget } from "./TurnstileWidget";
+import { useLang } from "@/lib/language";
+import { t } from "@/lib/i18n";
 
 /**
  * Login panel: human verification first, then Google/Microsoft OAuth.
@@ -18,6 +20,7 @@ export function LoginPanel({
   turnstileSiteKey: string | undefined;
   callbackUrl: string;
 }) {
+  const { lang } = useLang();
   const [token, setToken] = useState<string | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -37,18 +40,16 @@ export function LoginPanel({
           body: JSON.stringify({ turnstileToken: token }),
         });
         if (!res.ok) {
-          const data = (await res.json().catch(() => ({}))) as {
-            error?: string;
-          };
+          await res.json().catch(() => ({}));
           throw new Error(
-            data.error ?? "Human verification failed. Please try again.",
+            t(lang, "Human verification failed. Please try again.", "মানুষ যাচাই ব্যর্থ হয়েছে। আবার চেষ্টা করুন।"),
           );
         }
       }
       await signIn(providerId, { callbackUrl });
-    } catch (err) {
+    } catch {
       setError(
-        err instanceof Error ? err.message : "Sign-in failed. Please try again.",
+        t(lang, "Sign-in failed. Please try again.", "সাইন ইন ব্যর্থ হয়েছে। আবার চেষ্টা করুন।"),
       );
       setBusy(null);
       setToken(null);
@@ -81,16 +82,15 @@ export function LoginPanel({
           >
             {provider.id === "google" ? <GoogleMark /> : <MicrosoftMark />}
             {busy === provider.id
-              ? "Redirecting…"
-              : `Continue with ${provider.name}`}
+              ? t(lang, "Redirecting…", "নিয়ে যাওয়া হচ্ছে…")
+              : t(lang, `Continue with ${provider.name}`, `${provider.name} দিয়ে চালিয়ে যান`)}
           </button>
         ))}
       </div>
 
       {needsTurnstile && !token ? (
         <p className="auth-note">
-          Complete the human verification above to enable sign-in. This keeps
-          robots and bots away from WHYTRL accounts.
+          {t(lang, "Complete the human verification above to enable sign-in. This keeps robots and bots away from WHYTRL accounts.", "সাইন ইন চালু করতে উপরের মানুষ যাচাই সম্পন্ন করুন। এতে রোবট ও বট WHYTRL অ্যাকাউন্ট থেকে দূরে থাকে।")}
         </p>
       ) : null}
     </div>

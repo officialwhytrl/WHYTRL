@@ -29,10 +29,9 @@ import {
   estimateQuote,
 } from "@/lib/quote";
 import type { EnquiryPrefill } from "@/components/site/ContactSection";
-import {
-  resourcesForCourse,
-  type CourseResource,
-} from "@/data/course-resources";
+// Type-only import: the 906-resource catalogue stays on the server and
+// only this course's resources are passed in as props (bundle size).
+import type { CourseResource } from "@/data/course-resources";
 
 function Honeypot({
   value,
@@ -71,7 +70,7 @@ function focusAndScroll(el: HTMLElement | null) {
 /* Course detail                                                       */
 /* ------------------------------------------------------------------ */
 
-export function CourseDetail({ course }: { course: Course }) {
+export function CourseDetail({ course, resources }: { course: Course; resources: CourseResource[] }) {
   const { lang } = useLang();
   const router = useRouter();
   const [logoFailed, setLogoFailed] = useState(false);
@@ -180,7 +179,7 @@ export function CourseDetail({ course }: { course: Course }) {
         </div>
       </div>
 
-      <CourseResources course={course} slug={slug} />
+      <CourseResources course={course} slug={slug} externalResources={resources} />
 
       <section className="page-section">
         <h2>{t(lang, "Related courses", "সম্পর্কিত কোর্স")}</h2>
@@ -193,7 +192,7 @@ export function CourseDetail({ course }: { course: Course }) {
             >
               {rel.logo ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={rel.logo} alt="" width={72} height={72} loading="lazy" decoding="async" />
+                <img src={rel.logo} alt="" aria-hidden="true" width={72} height={72} loading="lazy" decoding="async" />
               ) : (
                 <span className="p4-related-glyph" style={{ color: rel.color }} aria-hidden="true">
                   {rel.symbol}
@@ -226,9 +225,11 @@ export function CourseDetail({ course }: { course: Course }) {
 function CourseResources({
   course,
   slug,
+  externalResources,
 }: {
   course: Course;
   slug: string;
+  externalResources: CourseResource[];
 }) {
   const { lang } = useLang();
   const [viewing, setViewing] = useState<CourseResource | null>(null);
@@ -282,7 +283,7 @@ function CourseResources({
     level: "beginner",
   };
   const levelOrder = { beginner: 0, intermediate: 1, advanced: 2 } as const;
-  const resources = [outline, ...resourcesForCourse(course.name)].sort(
+  const resources = [outline, ...externalResources].sort(
     (a, b) => levelOrder[a.level] - levelOrder[b.level],
   );
   const levelLabel = (l: CourseResource["level"]) =>

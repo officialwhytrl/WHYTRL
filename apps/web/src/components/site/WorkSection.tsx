@@ -154,7 +154,7 @@ export function WorkSection({ lang, onAsk }: { lang: Lang; onAsk?: (brief: strin
           <h3>WHYTRL Code</h3>
           <p><strong>{whytrlCode.tagline}</strong></p>
           <p>{whytrlCode.summary}</p>
-          <div className={"tags"}><span>WHYTRL</span><span>FIDARAR AI</span><span>{lang === "en" ? "Web version v3.5.0" : "ওয়েব সংস্করণ v3.5.0"}</span></div>
+          <div className={"tags"}><span>WHYTRL</span><span>FIDARAR AI</span><span>{lang === "en" ? "Web version v3.6.0" : "ওয়েব সংস্করণ v3.6.0"}</span></div>
           <button type={"button"} className={"btn primary small product-ask"} onClick={() => onAsk?.("WHYTRL Code enquiry", lang === "en" ? "I would like to know about WHYTRL Code." : "WHYTRL Code সম্পর্কে জানতে চাই।")}><span>{lang === "en" ? "Ask About WHYTRL Code" : "WHYTRL Code সম্পর্কে জিজ্ঞেস করুন"}</span> →</button>
           <a className={"btn small"} href={"https://whytrl-code.vercel.app"} target={"_blank"} rel={"noopener"}><span>{lang === "en" ? "Open WHYTRL Code" : "WHYTRL Code খুলুন"}</span> ↗</a>
           <a className={"btn small"} href={"/products/whytrl-code"}><span>{lang === "en" ? "Learn more" : "আরও জানুন"}</span> →</a>

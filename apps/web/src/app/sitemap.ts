@@ -26,7 +26,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/developers",
     "/privacy",
     "/terms",
-    "/search",
+    // /search is a thin utility page — kept out of the sitemap.
     // /login is noindex — it must not be advertised in the sitemap.
     "/insights",
     ...insights.map((a) => `/insights/${a.slug}`),

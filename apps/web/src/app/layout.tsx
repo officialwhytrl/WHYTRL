@@ -1,4 +1,5 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { Bricolage_Grotesque, Hind_Siliguri, IBM_Plex_Mono, Manrope } from "next/font/google";
 import type { ReactNode } from "react";
 import { env } from "@/lib/env";
 import { LanguageProvider } from "@/lib/language";
@@ -7,12 +8,29 @@ import "./globals.css";
 import "./platform.css";
 import "./pages.css";
 import "./phase3.css";
-import "./phase3-admin.css";
 import "./phase4.css";
 import "./polish.css";
 import { ScrollReveal } from "@/components/widgets/ScrollReveal";
 import { announcementBanner } from "@/lib/phase3";
 import { AnnouncementBanner } from "@/components/pages/Phase3Public";
+
+
+// Self-hosted fonts (next/font): preloaded, no render-blocking Google
+// stylesheet, no visitor IP sent to a font CDN, minimal layout shift.
+const manrope = Manrope({ subsets: ["latin"], weight: ["400","500","600","700","800"], variable: "--font-sans", display: "swap" });
+const bricolage = Bricolage_Grotesque({ subsets: ["latin"], weight: ["500","700","800"], variable: "--font-display", display: "swap" });
+const plexMono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400","500","600"], variable: "--font-mono", display: "swap" });
+const hindSiliguri = Hind_Siliguri({ subsets: ["bengali","latin"], weight: ["400","500","600","700"], variable: "--font-bn", display: "swap" });
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  colorScheme: "light dark",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#edf2f8" },
+    { media: "(prefers-color-scheme: dark)", color: "#07182f" },
+  ],
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(env.siteUrl),
@@ -21,10 +39,12 @@ export const metadata: Metadata = {
     template: "%s — WHYTRL",
   },
   description:
-    "WHYTRL (Why Technology And Research Labs) is a technology and research company building websites, software and digital products — including Cyberlocked, FIDARAR AI, FIDARAR Business and WHYTRL Code. Ask why, build how. Email officialwhytrl@gmail.com.",
-  icons: { icon: "/assets/brand/whytrl-logo.jpg", apple: "/assets/brand/whytrl-icon-192.png" },
+    "WHYTRL (Why Technology And Research Labs) builds websites, software and digital products — Cyberlocked, FIDARAR AI, FIDARAR Business and WHYTRL Code. Ask why, build how.",
+  icons: { icon: [{ url: "/assets/brand/whytrl-icon-192.png", sizes: "192x192", type: "image/png" }], apple: [{ url: "/assets/brand/whytrl-icon-192.png", sizes: "180x180", type: "image/png" }] },
+  appleWebApp: { capable: true, title: "WHYTRL", statusBarStyle: "default" },
+  ...(process.env.NEXT_PUBLIC_GSC_VERIFICATION ? { verification: { google: process.env.NEXT_PUBLIC_GSC_VERIFICATION } } : {}),
   manifest: "/manifest.webmanifest",
-  alternates: { canonical: "/", types: { "application/rss+xml": "/feed.xml" } },
+  alternates: { types: { "application/rss+xml": "/feed.xml" } },
   openGraph: {
     title: "WHYTRL — Why Technology And Research Labs",
     description:
@@ -65,7 +85,9 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         name: "WHYTRL — Why Technology And Research Labs",
         url: env.siteUrl,
         logo: `${env.siteUrl}/assets/brand/whytrl-logo.jpg`,
-        email: "officialwhytrl@gmail.com",
+        "@id": `${env.siteUrl}/#organization`,
+        sameAs: ["https://github.com/officialwhytrl/WHYTRL"],
+        contactPoint: { "@type": "ContactPoint", contactType: "customer support", url: `${env.siteUrl}/contact`, availableLanguage: ["en", "bn"] },
         address: {
           "@type": "PostalAddress",
           addressLocality: "Dhaka",
@@ -87,22 +109,12 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   };
 
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning className={`${manrope.variable} ${bricolage.variable} ${plexMono.variable} ${hindSiliguri.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT }} />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Hind+Siliguri:wght@400;500;600;700&display=swap"
-          rel="stylesheet"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
         />
       </head>
       <body>

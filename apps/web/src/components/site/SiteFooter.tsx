@@ -45,7 +45,7 @@ export function SiteFooter({ lang: langProp }: { lang?: Lang } = {}) {
         { href: "/company/newsroom", en: "Newsroom", bn: "নিউজরুম" },
         { href: "/insights", en: "Insights", bn: "ইনসাইটস" },
         { href: "/company/press", en: "Press & brand kit", bn: "প্রেস ও ব্র্যান্ড কিট" },
-        { href: "/changelog", en: "Changelog", bn: "Changelog" },
+        { href: "/changelog", en: "Changelog", bn: "পরিবর্তনের তালিকা" },
       ],
     },
     {
@@ -142,7 +142,7 @@ export function SiteFooter({ lang: langProp }: { lang?: Lang } = {}) {
           <NewsletterForm source="footer" />
         </div>
         <div className="foot-bottom">
-          <span>© 2026 WHYTRL</span>
+          <span>© {new Date().getFullYear()} WHYTRL</span>
           <span className="motto">{t(lang, "Ask why. Learn how. Build.", "কেন জিজ্ঞেস করো। কীভাবে শেখো। বানাও।")}</span>
           <span>
             {t(lang, "This site is available in English and Bangla.", "এই সাইট ইংরেজি ও বাংলায় পাওয়া যায়।")}

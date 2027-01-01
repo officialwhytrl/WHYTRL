@@ -182,8 +182,8 @@ export function CoursesSection({
         <p className="course-hint">
           {t(
             lang,
-            "Tap any course to open its details page — with PDFs and learning resources inside.",
-            "যেকোনো কোর্সে চাপ দিলে তার details page খুলবে — ভিতরে PDF ও শেখার রিসোর্সসহ।",
+            "Tap any course to open its বিস্তারিত পেজ — with PDFs and learning resources inside.",
+            "যেকোনো কোর্সে চাপ দিলে তার বিস্তারিত পেজ খুলবে — ভিতরে PDF ও শেখার রিসোর্সসহ।",
           )}
         </p>
         <p className="course-note">
@@ -233,7 +233,7 @@ function CourseCard({ course, lang }: { course: Course; lang: Lang }) {
           // eslint-disable-next-line @next/next/no-img-element
           <img
             src={course.logo}
-            alt=""
+            alt="" aria-hidden="true"
             width={96}
             height={96}
             loading="lazy"

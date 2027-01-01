@@ -236,7 +236,7 @@ const PAGE_ENTRIES: SearchEntry[] = [
   { title: "Saved", titleBn: "সেভ করা", href: "/saved", kind: "page", desc: "Bookmarked courses and products", descBn: "বুকমার্ক করা কোর্স ও প্রোডাক্ট", keywords: "saved bookmarks favourites" },
   { title: "My account", titleBn: "আমার অ্যাকাউন্ট", href: "/account", kind: "page", desc: "Profile, role and enquiries", descBn: "প্রোফাইল, ভূমিকা ও জিজ্ঞাসা", keywords: "account profile role enquiries" },
   { title: "Status", titleBn: "স্ট্যাটাস", href: "/status", kind: "page", desc: "Live platform status", descBn: "লাইভ প্ল্যাটফর্ম স্ট্যাটাস", keywords: "status health uptime operational" },
-  { title: "Changelog", titleBn: "Changelog", href: "/changelog", kind: "page", desc: "WHYTRL platform milestones", descBn: "WHYTRL প্ল্যাটফর্মের মাইলফলক", keywords: "changelog updates whats new releases" },
+  { title: "Changelog", titleBn: "পরিবর্তনের তালিকা", href: "/changelog", kind: "page", desc: "WHYTRL platform milestones", descBn: "WHYTRL প্ল্যাটফর্মের মাইলফলক", keywords: "changelog updates whats new releases" },
   { title: "Sitemap", titleBn: "সাইটম্যাপ", href: "/sitemap", kind: "page", desc: "All WHYTRL pages", descBn: "WHYTRL-এর সব পেজ", keywords: "sitemap all pages" },
   { title: "Help center", titleBn: "হেল্প সেন্টার", href: "/help", kind: "page", desc: "Guides by topic", descBn: "বিষয় অনুযায়ী গাইড", keywords: "help guides knowledge base articles" },
   { title: "Press & brand kit", titleBn: "প্রেস ও ব্র্যান্ড কিট", href: "/company/press", kind: "page", desc: "Logos, facts, media contact", descBn: "লোগো, তথ্য, মিডিয়া যোগাযোগ", keywords: "press media brand logos kit fact sheet" },

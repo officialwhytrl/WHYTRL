@@ -387,3 +387,22 @@ html[data-theme="dark"] .form-error-inline { color: #f6c9c9; }
   outline-offset: 2px;
   border-radius: 6px;
 }
+
+/* ===== Professional audit pass (2027-01-01) ===== */
+/* Contrast: footer verification note + status labels meet WCAG AA */
+.turnstile-missing{color:var(--muted)}
+.launcher-status{color:var(--blue-dark,#0b4f8a)}
+html[data-theme="dark"] .launcher-status{color:#8ec9ff}
+/* Tap targets >= 44px for inline action links */
+.hero-contact a,.card-link{min-height:44px;display:inline-flex;align-items:center}
+.share-buttons button,.share-buttons a{min-width:44px;justify-content:center}
+.main-nav a{padding-top:12px;padding-bottom:12px}
+/* Floating buttons must not cover card text on mobile: reserve space */
+@media (max-width:760px){
+  footer{padding-bottom:96px}
+  .assistant{bottom:calc(84px + env(safe-area-inset-bottom))}
+}
+/* Long Bangla headings: avoid ugly hyphen breaks */
+h1{overflow-wrap:break-word;hyphens:none}
+/* Search input placeholder fits mobile */
+@media (max-width:480px){.search-input::placeholder{font-size:.92rem}}

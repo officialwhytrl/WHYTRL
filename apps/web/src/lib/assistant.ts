@@ -24,7 +24,7 @@ export interface AssistantAnswer {
 
 const CONTACT_LINKS = (lang: Lang) => [
   { href: "/contact", label: lang === "bn" ? "যোগাযোগ পেজ" : "Contact page" },
-  { href: "mailto:officialwhytrl@gmail.com", label: "Email us" },
+  { href: "mailto:officialwhytrl@gmail.com", label: lang === "bn" ? "ইমেইল করুন" : "Email us" },
 ];
 
 const STOPWORDS = new Set([
@@ -191,7 +191,7 @@ export function answerQuestion(question: string, lang: Lang): AssistantAnswer {
         : "The public API v1 works without a key (120 requests/minute). Sign in and create a scoped API key for 600 requests/minute.",
       links: [
         { href: "/developers", label: bn ? "ডেভেলপার" : "Developers" },
-        { href: "/account/api-keys", label: "API keys" },
+        { href: "/account/api-keys", label: bn ? "API কী" : "API keys" },
       ],
       matched: true,
     };

@@ -2,7 +2,7 @@ import type { NextConfig } from "next";
 
 /**
  * Security headers are applied to every response. The CSP allows:
- * - Google Fonts (site typography)
+ * - Self-hosted fonts via next/font (no font CDN)
  * - Cloudflare Turnstile (script + iframe)
  * - https: frames for the in-page course PDF viewer (external publisher
  *   PDFs); scripts/objects stay locked down, and publishers may still
@@ -18,8 +18,8 @@ const contentSecurityPolicy = [
   "frame-ancestors 'none'",
   "object-src 'none'",
   "script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com",
-  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-  "font-src 'self' https://fonts.gstatic.com",
+  "style-src 'self' 'unsafe-inline'",
+  "font-src 'self' data:",
   "img-src 'self' data: https://lh3.googleusercontent.com https://graph.microsoft.com",
   "connect-src 'self' https://challenges.cloudflare.com",
   "frame-src 'self' https:",
@@ -46,9 +46,21 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   transpilePackages: ["@whytrl/shared"],
   poweredByHeader: false,
+  images: {
+    formats: ["image/avif", "image/webp"],
+    remotePatterns: [
+      { protocol: "https", hostname: "lh3.googleusercontent.com" },
+      { protocol: "https", hostname: "graph.microsoft.com" },
+    ],
+  },
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },
+      {
+        // Service worker must never be cached, or updates never arrive.
+        source: "/sw.js",
+        headers: [{ key: "Cache-Control", value: "no-cache, no-store, must-revalidate" }],
+      },
       {
         // Brand/course assets: cache a day, revalidate in background.
         // (Not immutable — a logo file may be replaced under the same name.)

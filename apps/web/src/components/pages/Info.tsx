@@ -373,7 +373,7 @@ export function DevelopersPage() {
     >
       <div className="card-grid">
         <article className="info-card">
-          <h3>GitHub</h3>
+          <h2>GitHub</h2>
           <p>
             {t(
               lang,
@@ -386,7 +386,7 @@ export function DevelopersPage() {
           </a>
         </article>
         <article className="info-card">
-          <h3>{t(lang, "Architecture", "আর্কিটেকচার")}</h3>
+          <h2>{t(lang, "Architecture", "আর্কিটেকচার")}</h2>
           <p>
             {t(
               lang,
@@ -396,7 +396,7 @@ export function DevelopersPage() {
           </p>
         </article>
         <article className="info-card">
-          <h3>{t(lang, "Security model", "নিরাপত্তা মডেল")}</h3>
+          <h2>{t(lang, "Security model", "নিরাপত্তা মডেল")}</h2>
           <p>
             {t(
               lang,
@@ -638,7 +638,7 @@ function SearchInner() {
           value={query}
           onChange={(e) => { setQuery(e.target.value); setActive(-1); }}
           onKeyDown={onKeyDown}
-          placeholder={t(lang, "Try “Cyberlocked”, “website”, “Python”…", "চেষ্টা করুন “Cyberlocked”, “ওয়েবসাইট”, “Python”…")}
+          placeholder={t(lang, "Try “Cyberlocked”, “website”, “Python”…", "খুঁজুন: Cyberlocked, Python…")}
           aria-label={t(lang, "Search WHYTRL", "WHYTRL-এ খুঁজুন")}
           aria-describedby="search-hint"
           aria-controls="search-results"
@@ -707,7 +707,7 @@ export function SearchPage() {
 export function NotFoundContent() {
   const { lang } = useLang();
   const popular = [
-    { href: "/products/whytrl-code", en: "WHYTRL Code — live editor", bn: "WHYTRL Code — live এডিটর", descEn: "Write and run code in your browser, v3.5.0.", descBn: "ব্রাউজারেই কোড লিখুন ও চালান, v3.5.0।" },
+    { href: "/products/whytrl-code", en: "WHYTRL Code — live editor", bn: "WHYTRL Code — লাইভ এডিটর", descEn: "Write and run code in your browser, v3.6.0.", descBn: "ব্রাউজারেই কোড লিখুন ও চালান, v3.6.0।" },
     { href: "/products", en: "All products", bn: "সব প্রোডাক্ট", descEn: "Cyberlocked, FIDARAR AI, FIDARAR Business and more.", descBn: "Cyberlocked, FIDARAR AI, FIDARAR Business ও আরও।" },
     { href: "/courses", en: "Our Courses", bn: "আমাদের কোর্সসমূহ", descEn: "220 subjects to learn with WHYTRL.", descBn: "WHYTRL-এর সাথে শেখার ২২০টি বিষয়।" },
     { href: "/contact", en: "Contact", bn: "যোগাযোগ", descEn: "Start with your why — email or brief builder.", descBn: "আপনার কেন দিয়ে শুরু করুন — ইমেইল বা ব্রিফ বিল্ডার।" },
