@@ -707,7 +707,7 @@ export function SearchPage() {
 export function NotFoundContent() {
   const { lang } = useLang();
   const popular = [
-    { href: "/products/whytrl-code", en: "WHYTRL Code — live editor", bn: "WHYTRL Code — live এডিটর", descEn: "Write and run code in your browser, v3.3.0.", descBn: "ব্রাউজারেই কোড লিখুন ও চালান, v3.3.0।" },
+    { href: "/products/whytrl-code", en: "WHYTRL Code — live editor", bn: "WHYTRL Code — live এডিটর", descEn: "Write and run code in your browser, v3.5.0.", descBn: "ব্রাউজারেই কোড লিখুন ও চালান, v3.5.0।" },
     { href: "/products", en: "All products", bn: "সব প্রোডাক্ট", descEn: "Cyberlocked, FIDARAR AI, FIDARAR Business and more.", descBn: "Cyberlocked, FIDARAR AI, FIDARAR Business ও আরও।" },
     { href: "/courses", en: "Our Courses", bn: "আমাদের কোর্সসমূহ", descEn: "220 subjects to learn with WHYTRL.", descBn: "WHYTRL-এর সাথে শেখার ২২০টি বিষয়।" },
     { href: "/contact", en: "Contact", bn: "যোগাযোগ", descEn: "Start with your why — email or brief builder.", descBn: "আপনার কেন দিয়ে শুরু করুন — ইমেইল বা ব্রিফ বিল্ডার।" },

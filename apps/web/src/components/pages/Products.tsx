@@ -96,13 +96,13 @@ export function ProductsIndex() {
             </p>
           </article>
           <article className="info-card">
-            <p className="launcher-status">{t(lang, "Live · Web version v3.3.0", "Live · ওয়েব সংস্করণ v3.3.0")}</p>
+            <p className="launcher-status">{t(lang, "Live · Web version v3.5.0", "Live · ওয়েব সংস্করণ v3.5.0")}</p>
             <h3>{t(lang, "Real software, live today", "বাস্তব সফটওয়্যার, আজই live")}</h3>
             <p>
               {t(
                 lang,
-                "WHYTRL Code is a working browser editor at v3.3.0, live at whytrl-code.vercel.app — open it and start writing. The product page states its limits as plainly as its features.",
-                "WHYTRL Code v3.3.0-এ থাকা একটি কার্যকর ব্রাউজার এডিটর, live আছে whytrl-code.vercel.app-এ — খুলেই লেখা শুরু করুন। প্রোডাক্ট পেজে ফিচারের মতোই সীমাবদ্ধতাও সোজাসুজি লেখা আছে।",
+                "WHYTRL Code is a working browser editor at v3.5.0, live at whytrl-code.vercel.app — open it and start writing. The product page states its limits as plainly as its features.",
+                "WHYTRL Code v3.5.0-এ থাকা একটি কার্যকর ব্রাউজার এডিটর, live আছে whytrl-code.vercel.app-এ — খুলেই লেখা শুরু করুন। প্রোডাক্ট পেজে ফিচারের মতোই সীমাবদ্ধতাও সোজাসুজি লেখা আছে।",
               )}
             </p>
           </article>
@@ -238,8 +238,8 @@ export function ProductDetail({ product }: { product: Product }) {
             <p className="launcher-status">{t(lang, "Next step", "পরের ধাপ")}</p>
             <h2>{product.externalUrl ? t(lang, "See it live", "Live দেখুন") : t(lang, "Ask us directly", "সরাসরি জিজ্ঞেস করুন")}</h2>
             <p>{product.slug === "whytrl-code"
-              ? t(lang, "WHYTRL Code v3.3.0 is live in your browser at whytrl-code.vercel.app — JavaScript and Python (standard library) run in the browser, with FIDARAR AI in Ask, Plan and Agent modes. No install needed.",
-                      "WHYTRL Code v3.3.0 ব্রাউজারেই live আছে whytrl-code.vercel.app-এ — JavaScript ও Python (standard library) ব্রাউজারে চলে, FIDARAR AI আছে Ask, Plan ও Agent mode-এ। Install লাগবে না।")
+              ? t(lang, "WHYTRL Code v3.5.0 is live in your browser at whytrl-code.vercel.app — JavaScript and Python (standard library) run in the browser, with FIDARAR AI in Ask, Plan and Agent modes. No install needed.",
+                      "WHYTRL Code v3.5.0 ব্রাউজারেই live আছে whytrl-code.vercel.app-এ — JavaScript ও Python (standard library) ব্রাউজারে চলে, FIDARAR AI আছে Ask, Plan ও Agent mode-এ। Install লাগবে না।")
               : product.externalUrl
                 ? t(lang, "Visit the live site and judge the work directly — then talk to us about yours.",
                         "Live সাইট দেখে কাজ সরাসরি বিচার করুন — তারপর আপনার কাজ নিয়ে কথা বলুন।")
