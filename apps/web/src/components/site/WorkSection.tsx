@@ -92,7 +92,7 @@ export function WorkSection({ lang, onAsk }: { lang: Lang; onAsk?: (brief: strin
           <h3>FIDARAR AI</h3>
           <p><strong>{fidararAi.tagline}</strong></p>
           <p>{fidararAi.summary}</p>
-          <div className={"tags"}><span>WHYTRL</span><span>AI</span><span>{lang === "en" ? "Live · Demo mode" : "লাইভ · ডেমো মোড"}</span></div>
+          <div className={"tags"}><span>WHYTRL</span><span>AI</span><span>{lang === "en" ? "Live · Live AI" : "লাইভ · লাইভ AI"}</span></div>
           <button type={"button"} className={"btn primary small product-ask"} onClick={() => onAsk?.("FIDARAR AI enquiry", lang === "en" ? "I would like to know about FIDARAR AI." : "FIDARAR AI সম্পর্কে জানতে চাই।")}><span>{lang === "en" ? "Ask About FIDARAR AI" : "FIDARAR AI সম্পর্কে জিজ্ঞেস করুন"}</span> →</button>
           <a className={"btn small"} href={"https://fidararai.vercel.app"} target={"_blank"} rel={"noopener"}><span>{lang === "en" ? "Open FIDARAR AI" : "FIDARAR AI খুলুন"}</span> ↗</a>
           <a className={"btn small"} href={"/products/fidarar-ai"}><span>{lang === "en" ? "Learn more" : "আরও জানুন"}</span> →</a>

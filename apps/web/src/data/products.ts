@@ -73,9 +73,9 @@ export const products: Product[] = [
         "FIDARAR AI is WHYTRL's artificial intelligence product, now live on the web — intelligence built the WHYTRL way: question first, model second.",
       body: [
         "FIDARAR AI is the artificial intelligence arm of the WHYTRL product family. True to the lab's name, it starts from why — what problem is actually worth solving with AI — before reaching for how.",
-        "FIDARAR AI is live at fidararai.vercel.app — open it in your browser and try the chat in English and Bangla, no install needed. It currently runs in a clearly labelled demo mode while live AI answers, accounts and payments are switched on step by step, so what you see is exactly where it stands today. If you have an AI problem you want researched and prototyped, bring us the why and we will explore it with you.",
+        "FIDARAR AI is live at fidararai.vercel.app — open it in your browser and try the chat in English and Bangla, no install needed. Live AI answers are on; accounts and payments are being switched on step by step, so what you see is exactly where it stands today. If you have an AI problem you want researched and prototyped, bring us the why and we will explore it with you.",
       ],
-      status: "WHYTRL Product · Live · Demo mode",
+      status: "WHYTRL Product · Live · Live AI",
       relation:
         "The intelligence arm of the family — live on its own at fidararai.vercel.app, and already at work as the assistant inside WHYTRL Code.",
     },
@@ -85,9 +85,9 @@ export const products: Product[] = [
         "FIDARAR AI হলো WHYTRL-এর কৃত্রিম বুদ্ধিমত্তা প্রোডাক্ট, এখন ওয়েবে লাইভ — WHYTRL পদ্ধতিতে তৈরি: আগে প্রশ্ন, তারপর মডেল।",
       body: [
         "FIDARAR AI হলো WHYTRL প্রোডাক্ট পরিবারের কৃত্রিম বুদ্ধিমত্তা শাখা। ল্যাবের নামের মতোই, এর শুরু কেন দিয়ে — AI দিয়ে আসলে কোন সমস্যাটা সমাধানের যোগ্য — তারপর আসে কীভাবে।",
-        "FIDARAR AI এখন লাইভ আছে fidararai.vercel.app-এ — ব্রাউজারে খুলে ইংরেজি ও বাংলায় চ্যাট চেষ্টা করুন, ইনস্টল লাগবে না। আপাতত এটি পরিষ্কারভাবে চিহ্নিত ডেমো মোডে চলছে, আর আসল AI উত্তর, অ্যাকাউন্ট ও পেমেন্ট ধাপে ধাপে চালু হচ্ছে — ফলে যা দেখছেন, আজ ঠিক সেখানেই আছে। AI নিয়ে কোনো সমস্যা গবেষণা ও প্রোটোটাইপ করতে চাইলে কেন-টা নিয়ে আসুন, একসাথে খুঁজে দেখব।",
+        "FIDARAR AI এখন লাইভ আছে fidararai.vercel.app-এ — ব্রাউজারে খুলে ইংরেজি ও বাংলায় চ্যাট চেষ্টা করুন, ইনস্টল লাগবে না। আসল AI উত্তর এখন চালু আছে; অ্যাকাউন্ট ও পেমেন্ট ধাপে ধাপে চালু হচ্ছে — ফলে যা দেখছেন, আজ ঠিক সেখানেই আছে। AI নিয়ে কোনো সমস্যা গবেষণা ও প্রোটোটাইপ করতে চাইলে কেন-টা নিয়ে আসুন, একসাথে খুঁজে দেখব।",
       ],
-      status: "WHYTRL প্রোডাক্ট · লাইভ · ডেমো মোড",
+      status: "WHYTRL প্রোডাক্ট · লাইভ · লাইভ AI",
       relation:
         "পরিবারের বুদ্ধিমত্তা শাখা — নিজে লাইভ আছে fidararai.vercel.app-এ, আর ইতিমধ্যেই WHYTRL Code-এর ভেতরে সহায়ক হিসেবে কাজ করছে।",
     },

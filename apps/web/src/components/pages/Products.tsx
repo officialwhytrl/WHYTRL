@@ -101,8 +101,8 @@ export function ProductsIndex() {
             <p>
               {t(
                 lang,
-                "WHYTRL Code is a working browser editor at v3.6.0, live at whytrl-code.vercel.app, and FIDARAR AI is live at fidararai.vercel.app in a clearly labelled demo mode while live AI answers, accounts and payments are switched on step by step. Each product page states its limits as plainly as its features.",
-                "WHYTRL Code v3.6.0-এ থাকা একটি কার্যকর ব্রাউজার এডিটর, লাইভ আছে whytrl-code.vercel.app-এ, আর FIDARAR AI লাইভ আছে fidararai.vercel.app-এ পরিষ্কারভাবে চিহ্নিত ডেমো মোডে — আসল AI উত্তর, অ্যাকাউন্ট ও পেমেন্ট ধাপে ধাপে চালু হচ্ছে। প্রতিটি প্রোডাক্ট পেজে ফিচারের মতোই সীমাবদ্ধতাও সোজাসুজি লেখা আছে।",
+                "WHYTRL Code is a working browser editor at v3.6.0, live at whytrl-code.vercel.app, and FIDARAR AI is live at fidararai.vercel.app with live AI answers on, while accounts and payments are switched on step by step. Each product page states its limits as plainly as its features.",
+                "WHYTRL Code v3.6.0-এ থাকা একটি কার্যকর ব্রাউজার এডিটর, লাইভ আছে whytrl-code.vercel.app-এ, আর FIDARAR AI লাইভ আছে fidararai.vercel.app-এ আসল AI উত্তরসহ — অ্যাকাউন্ট ও পেমেন্ট ধাপে ধাপে চালু হচ্ছে। প্রতিটি প্রোডাক্ট পেজে ফিচারের মতোই সীমাবদ্ধতাও সোজাসুজি লেখা আছে।",
               )}
             </p>
           </article>
@@ -241,8 +241,8 @@ export function ProductDetail({ product }: { product: Product }) {
               ? t(lang, "WHYTRL Code v3.6.0 is live in your browser at whytrl-code.vercel.app — JavaScript and Python (standard library) run in the browser, with FIDARAR AI in Ask, Plan and Agent modes. No install needed.",
                       "WHYTRL Code v3.6.0 ব্রাউজারেই লাইভ আছে whytrl-code.vercel.app-এ — JavaScript ও Python (স্ট্যান্ডার্ড লাইব্রেরি) ব্রাউজারে চলে, FIDARAR AI আছে জিজ্ঞাসা, পরিকল্পনা ও এজেন্ট মোডে। ইনস্টল লাগবে না।")
               : product.slug === "fidarar-ai"
-                ? t(lang, "FIDARAR AI is live at fidararai.vercel.app — try the chat in English and Bangla. It runs in a clearly labelled demo mode for now, while live AI answers, accounts and payments are switched on step by step.",
-                        "FIDARAR AI লাইভ আছে fidararai.vercel.app-এ — ইংরেজি ও বাংলায় চ্যাট চেষ্টা করুন। আপাতত এটি পরিষ্কারভাবে চিহ্নিত ডেমো মোডে চলছে, আর আসল AI উত্তর, অ্যাকাউন্ট ও পেমেন্ট ধাপে ধাপে চালু হচ্ছে।")
+                ? t(lang, "FIDARAR AI is live at fidararai.vercel.app — try the chat in English and Bangla. Live AI answers are on; accounts and payments are being switched on step by step.",
+                        "FIDARAR AI লাইভ আছে fidararai.vercel.app-এ — ইংরেজি ও বাংলায় চ্যাট চেষ্টা করুন। আসল AI উত্তর এখন চালু আছে; অ্যাকাউন্ট ও পেমেন্ট ধাপে ধাপে চালু হচ্ছে।")
                 : product.externalUrl
                 ? t(lang, "Visit the live site and judge the work directly — then talk to us about yours.",
                         "লাইভ সাইট দেখে কাজ সরাসরি বিচার করুন — তারপর আপনার কাজ নিয়ে কথা বলুন।")
